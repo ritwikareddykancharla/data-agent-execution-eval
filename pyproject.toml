@@ -1,0 +1,49 @@
+[project]
+name = "data-agent-execution-eval"
+version = "0.1.0"
+description = "Grading a data-analysis agent by running its code in a sandbox against the expected result, compared with grading by reading its answer (string match and LLM judges), on InfiAgent-DABench."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.44.23",
+    "botocore[crt]>=1.44.23",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    "scipy>=1.14.0",
+    "scikit-learn>=1.5.0",
+    "psutil>=6.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataexec"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/*" = ["E501"]
+"doc/*" = ["E501", "I001"]
+"src/dataexec/escapes.py" = ["E501"]
