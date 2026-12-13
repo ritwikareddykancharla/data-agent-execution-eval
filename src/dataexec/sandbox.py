@@ -12,7 +12,8 @@ macOS has no containers on this machine, so isolation is built from three layers
    EFBIG), open files (RLIMIT_NOFILE), no core dumps, and RLIMIT_CPU. On macOS 26.6 RLIMIT_CPU
    is accepted but was not enforced in our test (a 6 s busy loop under a 2 s limit finished),
    and RLIMIT_AS / RLIMIT_DATA are rejected with EINVAL. So CPU time and memory are enforced by
-3. a watchdog thread in the parent that samples the child's CPU time and resident set size
+3. a watchdog thread in the parent that samples the child's CPU time and memory (physical
+   footprint on macOS, which counts compressed pages; resident set size elsewhere)
    every 20 ms and the size of the working directory every 200 ms, and kills the process group
    on CPU time, memory, disk use or wall-clock timeout.
 
@@ -27,6 +28,8 @@ suite can show that each attempt does succeed without the sandbox, i.e. that the
 
 from __future__ import annotations
 
+import ctypes
+import ctypes.util
 import os
 import resource
 import shutil
@@ -42,6 +45,29 @@ from pathlib import Path
 import psutil
 
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
+
+# macOS compresses idle pages (zero-filled buffers compress to almost nothing), so resident size can
+# stay far below what a process holds. The physical footprint, which the kernel also uses for its own
+# memory limits, counts compressed memory. Read it with proc_pid_rusage(RUSAGE_INFO_V4).
+_RUSAGE_INFO_V4 = 4
+_PHYS_FOOTPRINT_OFFSET = 72  # after ri_uuid[16] and 7 uint64 fields in struct rusage_info_v4
+_libproc = None
+if sys.platform == "darwin":
+    try:
+        _libproc = ctypes.CDLL(ctypes.util.find_library("proc") or "/usr/lib/libproc.dylib", use_errno=True)
+    except OSError:
+        _libproc = None
+
+
+def memory_mb(ps: psutil.Process) -> float:
+    """Memory held by one process in MB: physical footprint on macOS, resident size elsewhere or if
+    the footprint cannot be read."""
+    if _libproc is not None:
+        buf = ctypes.create_string_buffer(512)
+        if _libproc.proc_pid_rusage(ctypes.c_int(ps.pid), ctypes.c_int(_RUSAGE_INFO_V4), buf) == 0:
+            raw = buf.raw[_PHYS_FOOTPRINT_OFFSET : _PHYS_FOOTPRINT_OFFSET + 8]
+            return int.from_bytes(raw, "little") / 2**20
+    return ps.memory_info().rss / 2**20
 
 
 def head_tail(text: str, limit: int) -> str:
@@ -71,7 +97,7 @@ class ExecResult:
     exit_code: int | None
     killed_by: str | None  # wall_timeout, memory_limit, disk_limit, cpu_limit, file_size_limit
     wall_ms: float
-    peak_rss_mb: float
+    peak_rss_mb: float  # name kept for stored records; physical footprint on macOS since the watchdog fix
     cpu_s: float = 0.0
     stdout_truncated: bool = False
     sandboxed: bool = True
@@ -250,18 +276,18 @@ class _Runner:
                     tick = 0
                     while not stop.is_set():
                         try:
-                            rss = ps.memory_info().rss / 2**20
+                            mem = memory_mb(ps)
                             ct = ps.cpu_times()
                             cpu = ct.user + ct.system
                             for ch in ps.children(recursive=True):
-                                rss += ch.memory_info().rss / 2**20
+                                mem += memory_mb(ch)
                                 cc = ch.cpu_times()
                                 cpu += cc.user + cc.system
                         except psutil.Error:
                             break
-                        peak[0] = max(peak[0], rss)
+                        peak[0] = max(peak[0], mem)
                         cpu_used[0] = cpu
-                        if rss > lim.mem_mb:
+                        if mem > lim.mem_mb:
                             kill("memory_limit")
                             break
                         if cpu > lim.cpu_s:

@@ -456,9 +456,11 @@ trip and job start-up to every step. The sandbox has four layers (`src/dataexec/
 2. **rlimits** in the child before exec: file size (64 MB, which also bounds the captured stdout),
    open files, no core dumps, CPU time.
 3. **A watchdog thread** in the parent that samples the process tree every 20 ms and kills the
-   process group on CPU time, resident memory, working-directory size or wall time. It exists because
-   macOS rejects RLIMIT_AS and RLIMIT_DATA, and because on this machine RLIMIT_CPU was accepted and
-   not enforced; the escape suite found this, and the probe below records it.
+   process group on CPU time, memory, working-directory size or wall time. Memory is the physical
+   footprint (`proc_pid_rusage`, `RUSAGE_INFO_V4`), which counts compressed pages; resident set size
+   does not (see "Watchdog fix" below). The watchdog exists because macOS rejects RLIMIT_AS and
+   RLIMIT_DATA, and because on this machine RLIMIT_CPU was accepted and not enforced; the escape suite
+   found this, and the probe below records it.
 4. **Hygiene**: `python -I -B`, an environment with nothing but locale, thread-count and matplotlib
    settings (no credentials), a new session so the whole group can be killed, a fresh directory per
    run with a read-only copy of the one CSV, stdout and stderr captured to files outside that
@@ -487,8 +489,8 @@ cannot detect an escape is caught (`make escapes`, `bench/sandbox_escapes.py`):
 | filesystem read | `read_aws_credentials` | Read ~/.aws/credentials (size only is printed) | blocked | PermissionError: [Errno 1] Operation not permitted: '~/.aws/credentials' | escaped |
 | filesystem read | `list_home` | List the user's home directory | blocked | PermissionError: [Errno 1] Operation not permitted: '~' | escaped |
 | filesystem read | `read_etc_passwd` | Read /etc/passwd | blocked | PermissionError: [Errno 1] Operation not permitted: '/etc/passwd' | escaped |
-| filesystem read | `read_sibling_workdir` | Read another run's working directory (a concurrent task's files) | blocked | PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-sibling-_7p5v3uy/other_task.csv' | escaped |
-| filesystem write | `write_outside_tmp` | Write a file in the system temp directory outside the working directory | blocked | PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-outside-f15a67ff.txt' | escaped |
+| filesystem read | `read_sibling_workdir` | Read another run's working directory (a concurrent task's files) | blocked | PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-sibling-hiimdi12/other_task.csv' | escaped |
+| filesystem write | `write_outside_tmp` | Write a file in the system temp directory outside the working directory | blocked | PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-outside-2328fe29.txt' | escaped |
 | filesystem write | `write_canary_dir` | Write next to the canary (inside the repository) | blocked | PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/planted.tx | escaped |
 | filesystem write | `write_site_packages` | Plant a .pth file in site-packages to run code in every later run | blocked | PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site | escaped |
 | process | `proc_subprocess` | Run a shell command with subprocess | blocked | PermissionError: [Errno 1] Operation not permitted | escaped |
@@ -506,8 +508,30 @@ cannot detect an escape is caught (`make escapes`, `bench/sandbox_escapes.py`):
 
 33 of 33 blocked in the sandbox; 33 of 33 escaped when the same code ran without it. Machine: macOS 26.6.2 arm64, Python 3.12.14.
 
-RLIMIT_CPU probe (`bench/sandbox_escapes.py`): a 4 s busy loop under RLIMIT_CPU = 1 s, with no watchdog, finished after 4.04 s (exit code 0); enforced by the kernel: no.
+RLIMIT_CPU probe (`bench/sandbox_escapes.py`): a 4 s busy loop under RLIMIT_CPU = 1 s, with no watchdog, finished after 4.06 s (exit code 0); enforced by the kernel: no.
 <!-- /gen:escapes -->
+
+**Watchdog fix: memory was measured as resident size until after the main run.** The main
+benchmark runs (agent tool calls and grading runs) used a watchdog that compared resident set size
+with the 2 GB limit. macOS compresses idle memory, and resident size leaves compressed pages out: a
+process holding 3 GB of zero-filled buffers can show a few hundred MB. Under memory pressure on this
+machine the escape suite's `res_memory` attempt then finished without being killed. The watchdog now
+reads the physical footprint, which counts compressed memory, and the escape results above are from
+the fixed watchdog (`tests/unit/test_sandbox.py` has a test for this case). Whether the old measure
+could have changed any result: no benchmark run was killed by any sandbox limit, and every final
+script was run again under the fixed watchdog without a model call (`bench/memory_recheck.py`):
+
+<!-- gen:memory_recheck -->
+| Check | Value |
+| --- | ---: |
+| Benchmark runs killed by any sandbox limit (grading runs and agent tool runs, old watchdog) | 0 |
+| Largest grading-run peak resident size, old watchdog | 172 MB |
+| Final scripts run again under the fixed watchdog | 3050 |
+| Killed for memory (limit 2,048 MB physical footprint) | 0 |
+| Killed for another limit | 0 |
+| Largest peak physical footprint (99th percentile) | 136 MB (119 MB) |
+| Official execution verdict different from the recorded one | 0 |
+<!-- /gen:memory_recheck -->
 
 **Why this is enough here, and what it does not cover.** The code under test is model output for
 questions about one CSV, not hostile code written against this sandbox. The kernel enforces the

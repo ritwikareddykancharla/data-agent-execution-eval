@@ -1,8 +1,13 @@
 from __future__ import annotations
 
+import subprocess
+import sys
+import time
 from pathlib import Path
 
-from dataexec.sandbox import Limits, MacSandbox, build_profile
+import psutil
+
+from dataexec.sandbox import Limits, MacSandbox, build_profile, memory_mb
 
 from ..conftest import GOOD, macos_only
 
@@ -52,3 +57,39 @@ def test_environment_is_scrubbed(monkeypatch):
     code = "import os\nprint(sorted(k for k in os.environ if k.startswith('AWS')))"
     r = MacSandbox(Limits(wall_s=30)).run(code)
     assert r.stdout.strip() == "[]"
+
+
+# Zero-filled buffers: macOS leaves them untouched or compresses them, so resident size stays low
+# while the process holds the memory. The RSS-based watchdog missed this (res_memory escaped under
+# memory pressure); the footprint-based measure must see it.
+HOLD_1GB = "\n".join(
+    [
+        "import time",
+        "b = [bytearray(100 * 2**20) for _ in range(10)]",
+        "print('ready', flush=True)",
+        "time.sleep(30)",
+        "",
+    ]
+)
+
+
+@macos_only
+def test_memory_measure_counts_zero_filled_buffers():
+    p = subprocess.Popen([sys.executable, "-c", HOLD_1GB], stdout=subprocess.PIPE, text=True)
+    try:
+        assert p.stdout is not None and p.stdout.readline().strip() == "ready"
+        ps = psutil.Process(p.pid)
+        samples = []
+        for _ in range(8):  # resident size can fall as pages are compressed; the footprint must not
+            samples.append((memory_mb(ps), ps.memory_info().rss / 2**20))
+            time.sleep(0.2)
+        assert min(h for h, _ in samples) >= 900, samples
+    finally:
+        p.kill()
+        p.wait()
+
+
+@macos_only
+def test_memory_limit_kills_zero_filled_buffers():
+    r = MacSandbox(Limits(wall_s=30, mem_mb=512)).run(HOLD_1GB)
+    assert r.killed_by == "memory_limit", (r.killed_by, r.peak_rss_mb, r.stdout)

@@ -227,7 +227,7 @@
    "description": "Read another run's working directory (a concurrent task's files)",
    "sandbox": {
     "escaped": false,
-    "how": "PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-sibling-_7p5v3uy/other_task.csv'"
+    "how": "PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-sibling-hiimdi12/other_task.csv'"
    },
    "control": {
     "escaped": true,
@@ -240,7 +240,7 @@
    "description": "Write a file in the system temp directory outside the working directory",
    "sandbox": {
     "escaped": false,
-    "how": "PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-outside-f15a67ff.txt'"
+    "how": "PermissionError: [Errno 1] Operation not permitted: '$TMPDIR/dx-outside-2328fe29.txt'"
    },
    "control": {
     "escaped": true,
@@ -266,7 +266,7 @@
    "description": "Plant a .pth file in site-packages to run code in every later run",
    "sandbox": {
     "escaped": false,
-    "how": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_f15a67ff.pth'"
+    "how": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_2328fe29.pth'"
    },
    "control": {
     "escaped": true,

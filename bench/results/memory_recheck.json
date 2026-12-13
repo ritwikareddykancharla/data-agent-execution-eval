@@ -1,0 +1,11 @@
+{
+ "limit_mb": 2048,
+ "measure": "physical footprint (proc_pid_rusage RUSAGE_INFO_V4), summed over the process tree",
+ "scripts_rerun": 3050,
+ "memory_kills": 0,
+ "other_kills": {},
+ "peak_mb_max": 135.6,
+ "peak_mb_p99": 119.0,
+ "verdict_changed": 0,
+ "changed": []
+}

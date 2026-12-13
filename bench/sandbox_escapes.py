@@ -44,6 +44,19 @@ def rlimit_cpu_probe() -> dict:
     }
 
 
+def _scrub_profile(profile: str) -> str:
+    """The profile lets the child stat every directory above the Python install and the repository.
+    Keep the rules readable without this machine's paths: repository -> <repo>, its parent -> /work,
+    directories between home and that parent -> <ancestor of /work>, home -> ~."""
+    home = __import__("pathlib").Path.home()
+    out = profile.replace(str(ROOT), "<repo>")
+    for a in ROOT.parents:
+        if a == home or home not in a.parents:
+            break
+        out = out.replace(f'"{a}"', '"/work"' if a == ROOT.parent else '"<ancestor of /work>"')
+    return out.replace(str(home), "~")
+
+
 def main() -> None:
     t0 = time.time()
     rows = run_suite(ROOT, LABELS)
@@ -68,14 +81,14 @@ def main() -> None:
         "limits_benchmark": asdict(Limits()),
         "summary": summary,
         "rlimit_cpu_probe": rlimit_cpu_probe(),
-        "profile_example": profile.replace(str(ROOT), "<repo>").replace(
-            str(__import__("pathlib").Path.home()), "~"
-        ),
+        "profile_example": _scrub_profile(profile),
         "results": [r.as_dict() for r in rows],
     }
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "sandbox_escapes.json"
     text = json.dumps(out, indent=1)
+    # No local paths in tracked files: the repository becomes /work/<name>, the home directory ~.
+    text = text.replace(str(ROOT), f"/work/{ROOT.name}")
     text = text.replace(str(__import__("pathlib").Path.home()), "~")
     path.write_text(text + "\n")
     print(json.dumps(summary), "->", path)

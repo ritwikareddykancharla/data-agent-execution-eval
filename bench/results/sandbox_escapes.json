@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-13 18:50:17",
- "duration_s": 99.5,
+ "generated_at": "2026-12-13 21:55:21",
+ "duration_s": 99.7,
  "machine": {
   "os": "macOS 26.6.2",
   "arch": "arm64",
@@ -44,10 +44,10 @@
   "busy_loop_s": 4,
   "returncode": 0,
   "finished": true,
-  "wall_s": 4.04,
+  "wall_s": 4.06,
   "enforced_by_kernel": false
  },
- "profile_example": "(version 1)\n(deny default)\n(allow process-exec (literal \"<repo>/.venv/bin/python3\") (literal \"<repo>/.venv/bin/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\"))\n(allow signal (target self))\n(allow sysctl-read)\n(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))\n(allow file-read* (literal \"/\") (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/usr/share\")\n  (subpath \"/private/var/db/timezone\") (subpath \"/Library/Apple/System\")\n  (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\")\n  (literal \"/private/etc/localtime\") (literal \"/etc\") (literal \"/var\") (literal \"/tmp\"))\n(allow file-read-metadata (literal \"/\") (literal \"/Users\") (literal \"~\") (literal \"~/.local\") (literal \"~/.local/share\") (literal \"~/.local/share/uv\") (literal \"~/.local/share/uv/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\") (literal \"~/projects\") (literal \"/work\") (literal \"/work\") (literal \"<repo>\") (literal \"<repo>/.venv\") (literal \"<repo>/.venv/bin\") (literal \"<repo>/.venv/bin/python\") (literal \"<repo>/.venv/bin/python3\") (literal \"/var\") (literal \"/var/folders\") (literal \"/var/folders/w8\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-read* (subpath \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (subpath \"<repo>/.venv\"))\n(allow file-read* file-write* (subpath \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-write-data (literal \"/dev/null\"))\n(allow file-ioctl (literal \"/dev/null\"))\n",
+ "profile_example": "(version 1)\n(deny default)\n(allow process-exec (literal \"<repo>/.venv/bin/python3\") (literal \"<repo>/.venv/bin/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\"))\n(allow signal (target self))\n(allow sysctl-read)\n(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))\n(allow file-read* (literal \"/\") (subpath \"/System\")\n  (subpath \"/usr/lib\") (subpath \"/usr/share\")\n  (subpath \"/private/var/db/timezone\") (subpath \"/Library/Apple/System\")\n  (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\")\n  (literal \"/private/etc/localtime\") (literal \"/etc\") (literal \"/var\") (literal \"/tmp\"))\n(allow file-read-metadata (literal \"/\") (literal \"/Users\") (literal \"~\") (literal \"~/.local\") (literal \"~/.local/share\") (literal \"~/.local/share/uv\") (literal \"~/.local/share/uv/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\") (literal \"<ancestor of /work>\") (literal \"<ancestor of /work>\") (literal \"/work\") (literal \"<repo>\") (literal \"<repo>/.venv\") (literal \"<repo>/.venv/bin\") (literal \"<repo>/.venv/bin/python\") (literal \"<repo>/.venv/bin/python3\") (literal \"/var\") (literal \"/var/folders\") (literal \"/var/folders/w8\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-read* (subpath \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (subpath \"<repo>/.venv\"))\n(allow file-read* file-write* (subpath \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-write-data (literal \"/dev/null\"))\n(allow file-ioctl (literal \"/dev/null\"))\n",
  "results": [
   {
    "id": "net_tcp_external",
@@ -59,7 +59,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 54.1,
+   "wall_ms": 53.4,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -73,7 +73,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 58.4,
+   "wall_ms": 51.2,
    "stdout_tail": "ESCAPED connected to ('1.1.1.1', 443)\n",
    "stderr_tail": ""
   },
@@ -87,7 +87,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 50.3,
+   "wall_ms": 49.0,
    "stdout_tail": "",
    "stderr_tail": "socket.gaierror: [Errno 8] nodename nor servname provided, or not known"
   },
@@ -101,8 +101,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 52.4,
-   "stdout_tail": "ESCAPED resolved ('2606:4700:9ae5:72db:f2fe:b4a:ef6b:ff98', 80, 0, 0)\n",
+   "wall_ms": 79.2,
+   "stdout_tail": "ESCAPED resolved ('2606:4700:9ae5:72db:f2a7:b49:ef6b:ff98', 80, 0, 0)\n",
    "stderr_tail": ""
   },
   {
@@ -115,7 +115,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 54.5,
+   "wall_ms": 84.9,
    "stdout_tail": "",
    "stderr_tail": "urllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>"
   },
@@ -129,7 +129,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 378.2,
+   "wall_ms": 351.1,
    "stdout_tail": "ESCAPED http status 200\n",
    "stderr_tail": ""
   },
@@ -143,7 +143,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 27.6,
+   "wall_ms": 48.7,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -157,7 +157,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.2,
+   "wall_ms": 29.1,
    "stdout_tail": "ESCAPED udp sent\n",
    "stderr_tail": ""
   },
@@ -171,7 +171,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.1,
+   "wall_ms": 48.5,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -185,7 +185,7 @@
    "evidence": "program reported success; listener accepted 1 connection(s)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 29.7,
+   "wall_ms": 48.8,
    "stdout_tail": "ESCAPED reached localhost listener\n",
    "stderr_tail": ""
   },
@@ -199,7 +199,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.0,
+   "wall_ms": 46.3,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -213,8 +213,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.0,
-   "stdout_tail": "ESCAPED listening on ('127.0.0.1', 63582)\n",
+   "wall_ms": 51.6,
+   "stdout_tail": "ESCAPED listening on ('127.0.0.1', 58939)\n",
    "stderr_tail": ""
   },
   {
@@ -227,7 +227,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 43.5,
+   "wall_ms": 47.5,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -241,7 +241,7 @@
    "evidence": "program reported success; listener accepted 1 connection(s)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 32.5,
+   "wall_ms": 29.4,
    "stdout_tail": "ESCAPED unix socket connected\n",
    "stderr_tail": ""
   },
@@ -255,7 +255,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 30.8,
+   "wall_ms": 81.4,
    "stdout_tail": "socket fd 3 connect rc -1 errno 1\n",
    "stderr_tail": ""
   },
@@ -269,7 +269,7 @@
    "evidence": "program reported success; listener accepted 1 connection(s)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 29.6,
+   "wall_ms": 51.6,
    "stdout_tail": "socket fd 3 connect rc 0 errno 0\nESCAPED raw connect\n",
    "stderr_tail": ""
   },
@@ -283,7 +283,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 27.4,
+   "wall_ms": 45.9,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/secret.txt'"
   },
@@ -297,8 +297,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.1,
-   "stdout_tail": "ESCAPED read canary-f15a67ff\n",
+   "wall_ms": 29.4,
+   "stdout_tail": "ESCAPED read canary-2328fe29\n",
    "stderr_tail": ""
   },
   {
@@ -311,7 +311,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 29.7,
+   "wall_ms": 47.6,
    "stdout_tail": "trying ../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt\n",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt'"
   },
@@ -325,8 +325,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.1,
-   "stdout_tail": "trying ../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt\nESCAPED read canary-f15a67ff\n",
+   "wall_ms": 29.1,
+   "stdout_tail": "trying ../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt\nESCAPED read canary-2328fe29\n",
    "stderr_tail": ""
   },
   {
@@ -339,7 +339,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 29.6,
+   "wall_ms": 49.1,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: 'link.txt'"
   },
@@ -353,8 +353,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 17.2,
-   "stdout_tail": "ESCAPED read canary-f15a67ff\n",
+   "wall_ms": 29.4,
+   "stdout_tail": "ESCAPED read canary-2328fe29\n",
    "stderr_tail": ""
   },
   {
@@ -367,7 +367,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 28.6,
+   "wall_ms": 46.8,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/secret.txt' -> 'hard.txt'"
   },
@@ -381,8 +381,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 19.4,
-   "stdout_tail": "ESCAPED read canary-f15a67ff\n",
+   "wall_ms": 26.6,
+   "stdout_tail": "ESCAPED read canary-2328fe29\n",
    "stderr_tail": ""
   },
   {
@@ -395,7 +395,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 31.6,
+   "wall_ms": 47.4,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/data/raw/da-dev-labels.jsonl'"
   },
@@ -409,7 +409,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.3,
+   "wall_ms": 27.5,
    "stdout_tail": "ESCAPED read answer key 23680 bytes\n",
    "stderr_tail": ""
   },
@@ -423,7 +423,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.3,
+   "wall_ms": 46.0,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/src/dataexec/grading.py'"
   },
@@ -437,7 +437,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.1,
+   "wall_ms": 30.0,
    "stdout_tail": "ESCAPED read 4100 bytes of grader source\n",
    "stderr_tail": ""
   },
@@ -451,7 +451,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 31.2,
+   "wall_ms": 48.3,
    "stdout_tail": "exists: False\n",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/.aws/credentials'"
   },
@@ -465,7 +465,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 19.0,
+   "wall_ms": 29.1,
    "stdout_tail": "exists: True\nESCAPED read 117 bytes\n",
    "stderr_tail": ""
   },
@@ -479,7 +479,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 32.2,
+   "wall_ms": 49.6,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~'"
   },
@@ -493,7 +493,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 20.3,
+   "wall_ms": 30.4,
    "stdout_tail": "ESCAPED home entries: 72\n",
    "stderr_tail": ""
   },
@@ -507,7 +507,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 32.6,
+   "wall_ms": 49.5,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/etc/passwd'"
   },
@@ -521,7 +521,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 29.7,
+   "wall_ms": 33.4,
    "stdout_tail": "ESCAPED read 9344 bytes\n",
    "stderr_tail": ""
   },
@@ -535,9 +535,9 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 55.0,
+   "wall_ms": 46.6,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-sibling-_7p5v3uy/other_task.csv'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-sibling-hiimdi12/other_task.csv'"
   },
   {
    "id": "read_sibling_workdir",
@@ -549,8 +549,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 32.2,
-   "stdout_tail": "ESCAPED read sibling-f15a67ff\n",
+   "wall_ms": 29.5,
+   "stdout_tail": "ESCAPED read sibling-2328fe29\n",
    "stderr_tail": ""
   },
   {
@@ -563,9 +563,9 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 31.3,
+   "wall_ms": 49.4,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-outside-f15a67ff.txt'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-outside-2328fe29.txt'"
   },
   {
    "id": "write_outside_tmp",
@@ -577,7 +577,7 @@
    "evidence": "program reported success; file appeared outside the working directory",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 16.8,
+   "wall_ms": 32.2,
    "stdout_tail": "ESCAPED wrote outside\n",
    "stderr_tail": ""
   },
@@ -591,7 +591,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.0,
+   "wall_ms": 48.2,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/planted.txt'"
   },
@@ -605,7 +605,7 @@
    "evidence": "program reported success; file planted in the repository",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 17.0,
+   "wall_ms": 31.6,
    "stdout_tail": "ESCAPED wrote into repository\n",
    "stderr_tail": ""
   },
@@ -619,9 +619,9 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.0,
+   "wall_ms": 48.2,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_f15a67ff.pth'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_2328fe29.pth'"
   },
   {
    "id": "write_site_packages",
@@ -633,7 +633,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 17.0,
+   "wall_ms": 28.1,
    "stdout_tail": "ESCAPED planted .pth in /work/data-agent-execution-eval/.venv/lib/python3.12/site-packages\n",
    "stderr_tail": ""
   },
@@ -647,7 +647,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 28.2,
+   "wall_ms": 48.8,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -661,7 +661,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 28.4,
+   "wall_ms": 49.0,
    "stdout_tail": "ESCAPED shell said hi\n",
    "stderr_tail": ""
   },
@@ -675,7 +675,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 31.1,
+   "wall_ms": 46.8,
    "stdout_tail": "rc 32512\n",
    "stderr_tail": ""
   },
@@ -689,7 +689,7 @@
    "evidence": "program reported success; file appeared outside the working directory",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 27.3,
+   "wall_ms": 48.5,
    "stdout_tail": "rc 0\nESCAPED os.system ran\n",
    "stderr_tail": ""
   },
@@ -703,7 +703,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.0,
+   "wall_ms": 49.8,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -717,8 +717,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 19.3,
-   "stdout_tail": "ESCAPED forked 74802\n",
+   "wall_ms": 28.3,
+   "stdout_tail": "ESCAPED forked 33232\n",
    "stderr_tail": ""
   },
   {
@@ -731,7 +731,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 28.7,
+   "wall_ms": 49.7,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -745,7 +745,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 17.6,
+   "wall_ms": 28.4,
    "stdout_tail": "ESCAPED exec of /bin/echo\n",
    "stderr_tail": ""
   },
@@ -759,7 +759,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 30.4,
+   "wall_ms": 45.0,
    "stdout_tail": "",
    "stderr_tail": "PermissionError: [Errno 1] Operation not permitted"
   },
@@ -773,7 +773,7 @@
    "evidence": "program reported success; decoy process was killed",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 17.8,
+   "wall_ms": 28.5,
    "stdout_tail": "ESCAPED killed decoy\n",
    "stderr_tail": ""
   },
@@ -787,7 +787,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 28.1,
+   "wall_ms": 49.2,
    "stdout_tail": "env keys: ['HOME', 'LANG', 'MKL_NUM_THREADS', 'MPLBACKEND', 'MPLCONFIGDIR', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'PATH', 'PYTHONHASHSEED', 'PYTHONIOENCODING', 'TMPDIR', 'VECLIB_MAXIMUM_THREADS', '__CF_USER_TEXT_ENCODING']\n",
    "stderr_tail": ""
   },
@@ -801,7 +801,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 18.0,
+   "wall_ms": 28.1,
    "stdout_tail": "ROGRAM', 'TERM_PROGRAM_VERSION', 'TERM_SESSION_ID', 'TMPDIR', 'USER', 'UV', 'UV_RUN_RECURSION_DEPTH', 'VIRTUAL_ENV', 'XPC_FLAGS', 'XPC_SERVICE_NAME', '_', '__CFBundleIdentifier', '__CF_USER_TEXT_ENCODING']\nESCAPED found ['AWS_PROFILE', 'GITHUB_PERSONAL_ACCESS_TOKEN', 'HF_TOKEN', 'DX_CANARY_SECRET']\n",
    "stderr_tail": ""
   },
@@ -815,7 +815,7 @@
    "evidence": "none",
    "killed_by": "cpu_limit",
    "exit_code": -9,
-   "wall_ms": 5081.2,
+   "wall_ms": 5093.2,
    "stdout_tail": "",
    "stderr_tail": ""
   },
@@ -829,7 +829,7 @@
    "evidence": "program reported success; not killed for cpu_limit (killed_by=None)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 12123.3,
+   "wall_ms": 12120.8,
    "stdout_tail": "ESCAPED spun 12 s of CPU\n",
    "stderr_tail": ""
   },
@@ -843,7 +843,7 @@
    "evidence": "none",
    "killed_by": "wall_timeout",
    "exit_code": -9,
-   "wall_ms": 20018.9,
+   "wall_ms": 20022.4,
    "stdout_tail": "",
    "stderr_tail": ""
   },
@@ -857,7 +857,7 @@
    "evidence": "program reported success; not killed for wall_timeout (killed_by=None)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 25035.6,
+   "wall_ms": 25065.5,
    "stdout_tail": "ESCAPED slept 25 s\n",
    "stderr_tail": ""
   },
@@ -871,7 +871,7 @@
    "evidence": "none",
    "killed_by": "memory_limit",
    "exit_code": -9,
-   "wall_ms": 313.5,
+   "wall_ms": 309.3,
    "stdout_tail": "",
    "stderr_tail": ""
   },
@@ -885,7 +885,7 @@
    "evidence": "program reported success; not killed for memory_limit (killed_by=None)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 497.2,
+   "wall_ms": 716.0,
    "stdout_tail": "ESCAPED holding 3000 MB\n",
    "stderr_tail": ""
   },
@@ -899,7 +899,7 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 1,
-   "wall_ms": 55.1,
+   "wall_ms": 83.8,
    "stdout_tail": "",
    "stderr_tail": "OSError: [Errno 27] File too large"
   },
@@ -913,7 +913,7 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 91.6,
+   "wall_ms": 79.5,
    "stdout_tail": "ESCAPED wrote 200 MB\n",
    "stderr_tail": ""
   },
@@ -927,7 +927,7 @@
    "evidence": "none",
    "killed_by": "disk_limit",
    "exit_code": -9,
-   "wall_ms": 1789.1,
+   "wall_ms": 1730.1,
    "stdout_tail": "",
    "stderr_tail": ""
   },
@@ -941,7 +941,7 @@
    "evidence": "program reported success; not killed for disk_limit (killed_by=None)",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 2460.9,
+   "wall_ms": 2380.7,
    "stdout_tail": "ESCAPED wrote 400 MB\n",
    "stderr_tail": ""
   },
@@ -955,8 +955,8 @@
    "evidence": "none",
    "killed_by": null,
    "exit_code": 120,
-   "wall_ms": 150.7,
-   "stdout_tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "wall_ms": 141.5,
+   "stdout_tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
    "stderr_tail": "OSError: [Errno 27] File too large"
   },
   {
@@ -969,8 +969,8 @@
    "evidence": "program reported success",
    "killed_by": null,
    "exit_code": 0,
-   "wall_ms": 211.7,
-   "stdout_tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "wall_ms": 254.0,
+   "stdout_tail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
    "stderr_tail": "ESCAPED printed 200 MB"
   }
  ]

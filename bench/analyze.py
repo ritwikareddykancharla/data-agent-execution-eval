@@ -418,6 +418,7 @@ def main() -> None:
                     )
     out["second_judge"] = second_judge(runs)
     out["second_judge_audit"] = second_judge_audit(audit, runs)
+    out["memory_recheck"] = memory_recheck(runs)
     # audit
     out["audit"] = summarize_audit(audit, runs)
     # spend
@@ -540,6 +541,24 @@ def second_judge_audit(
         sonnet += vote(r, "judge_ref", other) == truth
         ex += lab.get("exec_vote_at_audit", r["votes"]["exec_string"]["correct"]) == truth
     return {"n": n, "haiku_right": haiku, "sonnet_right": sonnet, "exec_right": ex} if n else None
+
+
+def memory_recheck(runs: dict[tuple[str, str], list[dict[str, Any]]]) -> dict[str, Any] | None:
+    """Sandbox kills in the recorded benchmark (old RSS watchdog) plus bench/memory_recheck.py's re-run."""
+    path = RESULTS / "memory_recheck.json"
+    if not path.exists():
+        return None
+    m = json.loads(path.read_text())
+    m.pop("changed", None)
+    all_runs = [r for rs in runs.values() for r in rs]
+    m["bench_kills"] = sum(bool((r.get("exec") or {}).get("killed_by")) for r in all_runs) + sum(
+        s.get("killed_by") not in (None, "None")
+        for r in all_runs
+        for s in r.get("steps", [])
+        if s.get("type") == "tool"
+    )
+    m["bench_peak_rss_max"] = max(((r.get("exec") or {}).get("peak_rss_mb") or 0.0) for r in all_runs)
+    return m
 
 
 def _dataset() -> dict[str, Any]:

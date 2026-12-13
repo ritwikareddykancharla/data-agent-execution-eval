@@ -38,8 +38,9 @@ macOS has no containers on this machine and the brief rules out Docker, so isola
    the answer key, and writes anywhere else.
 2. **rlimits** set in the child before `exec`: RLIMIT_FSIZE (64 MB per file, which also bounds the
    captured stdout and stderr files), RLIMIT_NOFILE, no core files, RLIMIT_CPU.
-3. **Watchdog** in the parent, sampling every 20 ms: CPU seconds and resident memory of the process
-   tree, working-directory size every 200 ms, and the wall clock. It kills the process group on any
+3. **Watchdog** in the parent, sampling every 20 ms: CPU seconds and memory of the process tree
+   (physical footprint from `proc_pid_rusage(RUSAGE_INFO_V4)`, which counts compressed pages; resident
+   size elsewhere; the main benchmark ran with resident size, see the README), working-directory size every 200 ms, and the wall clock. It kills the process group on any
    limit. It exists because macOS rejects RLIMIT_AS and RLIMIT_DATA with EINVAL and, on the machine this
    was built on (macOS 26.6), accepted RLIMIT_CPU without enforcing it; the escape suite found the
    second problem (a 12 s busy loop under a 5 s limit finished), and `bench/sandbox_escapes.py` records
@@ -48,7 +49,7 @@ macOS has no containers on this machine and the brief rules out Docker, so isola
    writes), a scrubbed environment (no credentials), `start_new_session` so the whole group can be
    killed, and the group is killed after every run even when it exits cleanly.
 
-Limits used for agent and grading runs: 60 s wall, 60 CPU-seconds, 2 GB resident, 64 MB per file,
+Limits used for agent and grading runs: 60 s wall, 60 CPU-seconds, 2 GB memory (physical footprint), 64 MB per file,
 256 MB per working directory. The escape suite uses tighter CPU and memory limits so it finishes fast.
 
 What this does not give: a separate kernel. Seatbelt is a policy on the host kernel; a kernel bug would

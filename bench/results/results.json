@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 21:28:28",
+ "generated_at": "2026-12-13 21:55:25",
  "grader_labels": {
   "read_string": "String match on stated answer (DABench official)",
   "read_tolerant": "Tolerant match on stated answer",
@@ -1340,6 +1340,18 @@
   "sonnet_right": 10,
   "exec_right": 10
  },
+ "memory_recheck": {
+  "limit_mb": 2048,
+  "measure": "physical footprint (proc_pid_rusage RUSAGE_INFO_V4), summed over the process tree",
+  "scripts_rerun": 3050,
+  "memory_kills": 0,
+  "other_kills": {},
+  "peak_mb_max": 135.6,
+  "peak_mb_p99": 119.0,
+  "verdict_changed": 0,
+  "bench_kills": 0,
+  "bench_peak_rss_max": 172.4
+ },
  "audit": {
   "n": 45,
   "method": "Disagreements were sampled by bench/audit_sample.py: for each configuration and each of four strata (string match passes and execution fails, the reverse, and the same two for the judge with reference), up to 3 runs, one per question, drawn with a fixed seed. Each run was read in full (question, data preview, final script, grading-run output and errors, the agent's sandbox runs, the stated answer, the judge's reasoning). The auditor decided whether the final script, when run, shows the correct answer to the question (code_correct; output formatting that the extractor cannot parse does not count against it), whether the stated answer is correct, and whether the benchmark's expected answer is right. The grader whose verdict matches code_correct is counted as right. The audit was done by the agent that built this repository, not by an independent annotator, and has one rater.",
@@ -2201,7 +2213,7 @@
    "busy_loop_s": 4,
    "returncode": 0,
    "finished": true,
-   "wall_s": 4.04,
+   "wall_s": 4.06,
    "enforced_by_kernel": false
   },
   "machine": {

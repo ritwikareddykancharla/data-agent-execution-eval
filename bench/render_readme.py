@@ -624,7 +624,31 @@ def block_grading_faults(res: dict[str, Any]) -> str:
     )
 
 
+def block_memory_recheck(res: dict[str, Any]) -> str:
+    m = res.get("memory_recheck")
+    if not m:
+        return "_Not run._"
+    kills = sum(m["other_kills"].values())
+    rows = [
+        [
+            "Benchmark runs killed by any sandbox limit (grading runs and agent tool runs, old watchdog)",
+            m["bench_kills"],
+        ],
+        ["Largest grading-run peak resident size, old watchdog", f"{m['bench_peak_rss_max']:.0f} MB"],
+        ["Final scripts run again under the fixed watchdog", m["scripts_rerun"]],
+        [f"Killed for memory (limit {m['limit_mb']:,} MB physical footprint)", m["memory_kills"]],
+        ["Killed for another limit", kills],
+        [
+            "Largest peak physical footprint (99th percentile)",
+            f"{m['peak_mb_max']:.0f} MB ({m['peak_mb_p99']:.0f} MB)",
+        ],
+        ["Official execution verdict different from the recorded one", m["verdict_changed"]],
+    ]
+    return table(["Check", "Value"], rows, "lr")
+
+
 BLOCKS = {
+    "memory_recheck": block_memory_recheck,
     "second_judge": block_second_judge,
     "grading_faults": block_grading_faults,
     "abstract": block_abstract,
@@ -698,11 +722,13 @@ def sandbox_html(res: dict[str, Any]) -> str:
             "profile (`sandbox-exec`, `(deny default)`) that allows reading the Python installation and system libraries "
             "and writing one throwaway directory holding a copy of the CSV, and nothing else: no network, no other "
             "programs, no home directory, no answer key. rlimits cap file size and open files; a watchdog thread kills the "
-            f"process group on wall time ({lim.get('wall_s')} s), CPU time ({lim.get('cpu_s')} s), resident memory "
+            f"process group on wall time ({lim.get('wall_s')} s), CPU time ({lim.get('cpu_s')} s), memory as physical footprint "
             f"({lim.get('mem_mb')} MB) or directory size ({lim.get('disk_mb')} MB).",
             "The watchdog exists because of two findings on this machine: macOS rejects RLIMIT_AS and RLIMIT_DATA, and "
             "RLIMIT_CPU was accepted but not enforced (the escape suite's CPU test ran past its limit until the watchdog "
-            "was added).",
+            "was added). Memory is measured as physical footprint because resident size leaves out compressed pages; "
+            "the main benchmark ran with resident size, and a re-run of every final script under the fixed watchdog is "
+            "reported in the README.",
             f"Each attempt below ran in the sandbox and, as a control, with the sandbox removed: {sm.get('blocked_in_sandbox')} "
             f"of {sm.get('attempts')} were blocked, and {sm.get('escaped_without_sandbox')} of {sm.get('attempts')} escaped "
             "without it, so every test is shown to be able to detect an escape.",

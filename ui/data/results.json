@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 21:28:28",
+ "generated_at": "2026-12-13 21:55:25",
  "grader_labels": {
   "read_string": "String match on stated answer (DABench official)",
   "read_tolerant": "Tolerant match on stated answer",
@@ -1340,6 +1340,18 @@
   "sonnet_right": 10,
   "exec_right": 10
  },
+ "memory_recheck": {
+  "limit_mb": 2048,
+  "measure": "physical footprint (proc_pid_rusage RUSAGE_INFO_V4), summed over the process tree",
+  "scripts_rerun": 3050,
+  "memory_kills": 0,
+  "other_kills": {},
+  "peak_mb_max": 135.6,
+  "peak_mb_p99": 119.0,
+  "verdict_changed": 0,
+  "bench_kills": 0,
+  "bench_peak_rss_max": 172.4
+ },
  "audit": {
   "n": 45,
   "method": "Disagreements were sampled by bench/audit_sample.py: for each configuration and each of four strata (string match passes and execution fails, the reverse, and the same two for the judge with reference), up to 3 runs, one per question, drawn with a fixed seed. Each run was read in full (question, data preview, final script, grading-run output and errors, the agent's sandbox runs, the stated answer, the judge's reasoning). The auditor decided whether the final script, when run, shows the correct answer to the question (code_correct; output formatting that the extractor cannot parse does not count against it), whether the stated answer is correct, and whether the benchmark's expected answer is right. The grader whose verdict matches code_correct is counted as right. The audit was done by the agent that built this repository, not by an independent annotator, and has one rater.",
@@ -1479,7 +1491,7 @@
    "busy_loop_s": 4,
    "returncode": 0,
    "finished": true,
-   "wall_s": 4.04,
+   "wall_s": 4.06,
    "enforced_by_kernel": false
   },
   "machine": {
@@ -1536,7 +1548,7 @@
    "stated_differs": "stated value differs from what the script prints"
   },
   "audit_html": "<h3>Which side was right: a hand audit of 45 disagreements</h3><p>Disagreements were sampled by bench/audit_sample.py: for each configuration and each of four strata (string match passes and execution fails, the reverse, and the same two for the judge with reference), up to 3 runs, one per question, drawn with a fixed seed. Each run was read in full (question, data preview, final script, grading-run output and errors, the agent&#x27;s sandbox runs, the stated answer, the judge&#x27;s reasoning). The auditor decided whether the final script, when run, shows the correct answer to the question (code_correct; output formatting that the extractor cannot parse does not count against it), whether the stated answer is correct, and whether the benchmark&#x27;s expected answer is right. The grader whose verdict matches code_correct is counted as right. The audit was done by the agent that built this repository, not by an independent annotator, and has one rater.</p><div class=\"tablewrap\"><table><thead><tr><th>Disagreement</th><th>Audited</th><th>Execution right</th><th>Reader right</th><th>Neither</th></tr></thead><tbody><tr><td>string match passes, execution fails</td><td>11</td><td>4</td><td>7</td><td>0</td></tr><tr><td>string match fails, execution passes</td><td>10</td><td>10</td><td>0</td><td>0</td></tr><tr><td>judge (reference) passes, execution fails</td><td>12</td><td>4</td><td>8</td><td>0</td></tr><tr><td>judge (reference) fails, execution passes</td><td>12</td><td>11</td><td>1</td><td>0</td></tr></tbody></table></div>",
-  "sandbox_html": "<p>macOS has no Docker here, so the sandbox is a constrained subprocess. The interpreter starts under a Seatbelt profile (<code>sandbox-exec</code>, <code>(deny default)</code>) that allows reading the Python installation and system libraries and writing one throwaway directory holding a copy of the CSV, and nothing else: no network, no other programs, no home directory, no answer key. rlimits cap file size and open files; a watchdog thread kills the process group on wall time (60.0 s), CPU time (60 s), resident memory (2048 MB) or directory size (256 MB).</p><p>The watchdog exists because of two findings on this machine: macOS rejects RLIMIT_AS and RLIMIT_DATA, and RLIMIT_CPU was accepted but not enforced (the escape suite&#x27;s CPU test ran past its limit until the watchdog was added).</p><p>Each attempt below ran in the sandbox and, as a control, with the sandbox removed: 33 of 33 were blocked, and 33 of 33 escaped without it, so every test is shown to be able to detect an escape.</p><p>Limits that remain: Seatbelt is a policy on the shared kernel, not a separate kernel; memory is sampled every 20 ms, so a fast allocation can overshoot briefly; the interpreter can list names in <code>/</code> and stat the folders above the Python install. A service would use a Linux microVM with cgroups and no network device.</p>",
+  "sandbox_html": "<p>macOS has no Docker here, so the sandbox is a constrained subprocess. The interpreter starts under a Seatbelt profile (<code>sandbox-exec</code>, <code>(deny default)</code>) that allows reading the Python installation and system libraries and writing one throwaway directory holding a copy of the CSV, and nothing else: no network, no other programs, no home directory, no answer key. rlimits cap file size and open files; a watchdog thread kills the process group on wall time (60.0 s), CPU time (60 s), memory as physical footprint (2048 MB) or directory size (256 MB).</p><p>The watchdog exists because of two findings on this machine: macOS rejects RLIMIT_AS and RLIMIT_DATA, and RLIMIT_CPU was accepted but not enforced (the escape suite&#x27;s CPU test ran past its limit until the watchdog was added). Memory is measured as physical footprint because resident size leaves out compressed pages; the main benchmark ran with resident size, and a re-run of every final script under the fixed watchdog is reported in the README.</p><p>Each attempt below ran in the sandbox and, as a control, with the sandbox removed: 33 of 33 were blocked, and 33 of 33 escaped without it, so every test is shown to be able to detect an escape.</p><p>Limits that remain: Seatbelt is a policy on the shared kernel, not a separate kernel; memory is sampled every 20 ms, so a fast allocation can overshoot briefly; the interpreter can list names in <code>/</code> and stat the folders above the Python install. A service would use a Linux microVM with cgroups and no network device.</p>",
   "method_html": "<p>Data: the InfiAgent-DABench validation split (257 questions with closed-form answers over 52 CSV files), downloaded at a pinned commit and checked against SHA-256 sums. It was chosen over DA-Code, DSBench and DS-1000 because its answers are checked by a deterministic comparator and it runs on plain pandas without Docker.</p><p>Graders share one answer extractor and two comparators (DABench&#x27;s own exact-or-1e-6 rule and a tolerant one), so the string match and the execution grader differ only in where the answer comes from: the agent&#x27;s words, or what its script printed when run again in a fresh sandbox.</p><p>Intervals: 95% bootstrap over questions, keeping each question&#x27;s repeats together. Paired differences use the same questions in both conditions.</p><p>A pilot on 5 questions checked the plumbing and projected the cost before the main run. The judge&#x27;s output limit was raised twice after the pilot showed cut-off verdicts; both discarded passes are counted in spend.</p><p>Not verified: the Docker image (Docker is not installed here), and any Linux sandbox backend. The hand audit was done by the agent that built this repository, not by an independent annotator.</p>"
  }
 }
