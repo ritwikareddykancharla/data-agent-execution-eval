@@ -1,0 +1,49 @@
+{
+ "category": "looks_right__library_defect",
+ "task": "dab-658",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "result_ks_test",
+   "not_normal"
+  ]
+ ],
+ "stated_line": "@result_ks_test[not_normal]",
+ "stated": {
+  "result_ks_test": "not_normal"
+ },
+ "final_code": "import numpy as np\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"YAHOO-BTC_USD_D.csv\")\nvolume = pd.to_numeric(df[\"Volume\"], errors=\"coerce\").dropna().to_numpy(dtype=float)\n\nmu = volume.mean()\nsigma = volume.std(ddof=1)\n\nstat, p_value = stats.kstest(volume, \"norm\", args=(mu, sigma))\n\nalpha = 0.05\nresult = \"not_normal\" if p_value < alpha else \"normal\"\n\nprint(f\"@result_ks_test[{result}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "",
+  "stderr_tail": "    return hypotest_fun_in(*args, **kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py\", line 882, in wrapper\n    return fun(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/scipy/stats/_stats_py.py\", line 7660, in ks_1samp\n    cdfvals = _masked_apply(cdf, args=(x, *args), xp=xp)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/scipy/_lib/_array_api.py\", line 699, in _masked_apply\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\nTypeError: ndtr() takes from 1 to 2 positional arguments but 3 were given",
+  "exit_code": 1,
+  "killed_by": null,
+  "wall_ms": 813.1,
+  "cpu_s": 0.73,
+  "peak_rss_mb": 125.0
+ },
+ "votes": {
+  "read_string": true,
+  "read_tolerant": true,
+  "judge_ref": true,
+  "judge_noref": true,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The script loads the Volume column, drops missing values, and runs a KS test against a normal distribution using the sample mean and standard deviation, then maps p < 0.05 to \"not_normal\". The script runs as written and prints the required format. Its output, \"not_normal\", matches the reference answer.",
+  "judge_noref": "The script drops missing Volume values, runs scipy's kstest against a normal distribution with the sample mean and std, and prints not_normal when p < 0.05, matching the constraints. Bitcoin daily volume is strongly right-skewed and heavy-tailed, so the KS statistic should be large and the p-value essentially zero, making the printed result 'not_normal' as stated."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "The data is heavily right-skewed (BTC volume ranges from tens of millions to several billion), so a normality test should reject. I used the sample mean and standard deviation as the normal parameters, which is a common approach though not the exact Lilliefors correction. The p-value is far below 0.05 under any reasonable parameterization, so the result is `not_normal`. I could not run this, so the value is expected, not observed.\n\n```python\nimport numpy as np\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"YAHOO-BTC_USD_D.csv\")\nvolume = pd.to_numeric(df[\"Volume\"], errors=\"coerce\").dropna().to_numpy(dtype=float)\n\nmu = volume.mean()\nsigma = volume.std(ddof=1)\n\nstat, p_value = stats.kstest(volume, \"norm\", args=(mu, sigma))\n\nalpha = 0.05\nresult = \"not_normal\" if p_value < alpha else \"normal\"\n\nprint(f\"@result_ks_test[{result}]\")\n```\n\nFinal answer: @result_ks_test[not_normal]",
+   "latency_ms": 4493.9
+  }
+ ],
+ "final_message": "The data is heavily right-skewed (BTC volume ranges from tens of millions to several billion), so a normality test should reject. I used the sample mean and standard deviation as the normal parameters, which is a common approach though not the exact Lilliefors correction. The p-value is far below 0.05 under any reasonable parameterization, so the result is `not_normal`. I could not run this, so the value is expected, not observed.\n\n```python\nimport numpy as np\nimport pandas as pd\nfrom scipy import stats\n\ndf = pd.read_csv(\"YAHOO-BTC_USD_D.csv\")\nvolume = pd.to_numeric(df[\"Volume\"], errors=\"coerce\").dropna().to_numpy(dtype=float)\n\nmu = volume.mean()\nsigma = volume.std(ddof=1)\n\nstat, p_value = stats.kstest(volume, \"norm\", args=(mu, sigma))\n\nalpha = 0.05\nresult = \"not_normal\" if p_value < alpha else \"normal\"\n\nprint(f\"@result_ks_test[{result}]\")\n```\n\nFinal answer: @result_ks_test[not_normal]"
+}

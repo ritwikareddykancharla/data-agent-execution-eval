@@ -1,0 +1,2898 @@
+{
+ "generated_at": "2026-12-13 20:45:16",
+ "grader_labels": {
+  "read_string": "String match on stated answer (DABench official)",
+  "read_tolerant": "Tolerant match on stated answer",
+  "judge_ref": "LLM judge, with reference",
+  "judge_noref": "LLM judge, no reference",
+  "exec_string": "Execution, official comparator",
+  "exec_tolerant": "Execution, tolerant comparator"
+ },
+ "arm_labels": {
+  "oneshot": "One-shot (no execution)",
+  "revise": "Run and revise"
+ },
+ "model_labels": {
+  "haiku55": "Claude Haiku 5.5",
+  "sonnet55": "Claude Sonnet 5.5",
+  "qwen235": "Qwen3-235B-A22B (open weight)",
+  "qwen32b": "Qwen3-32B (open weight)"
+ },
+ "main_judge": "haiku55",
+ "judges": {
+  "haiku55": "us.anthropic.claude-haiku-5-5",
+  "sonnet55": "us.anthropic.claude-sonnet-5-5"
+ },
+ "dataset": {
+  "name": "InfiAgent-DABench, validation split",
+  "commit": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+  "tasks": 257,
+  "tables": 52,
+  "files_checksummed": 55,
+  "licence": "Apache-2.0"
+ },
+ "configs": [
+  {
+   "model": "haiku55",
+   "arm": "oneshot",
+   "k": 3,
+   "tasks": 257,
+   "runs": 771,
+   "agent_errors": 0,
+   "regraded": 18,
+   "accuracy": {
+    "read_string": {
+     "mean": 0.2749675745784695,
+     "lo": 0.22308690012970167,
+     "hi": 0.32814526588845655,
+     "runs": 771,
+     "tasks": 257
+    },
+    "read_tolerant": {
+     "mean": 0.2801556420233463,
+     "lo": 0.22697795071335924,
+     "hi": 0.3333333333333333,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_ref": {
+     "mean": 0.2671854734111543,
+     "lo": 0.21660181582360566,
+     "hi": 0.31776913099870296,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_noref": {
+     "mean": 0.543450064850843,
+     "lo": 0.4928339818417639,
+     "hi": 0.5940337224383918,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_string": {
+     "mean": 0.8002594033722438,
+     "lo": 0.7561608300907912,
+     "hi": 0.8456549935149157,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_tolerant": {
+     "mean": 0.808041504539559,
+     "lo": 0.7639429312581063,
+     "hi": 0.8521400778210116,
+     "runs": 771,
+     "tasks": 257
+    }
+   },
+   "confusion": {
+    "read_string": {
+     "n": 771,
+     "both_pass": 202,
+     "read_pass_exec_fail": 10,
+     "read_fail_exec_pass": 415,
+     "both_fail": 144,
+     "share_read_pass_exec_fail": {
+      "mean": 0.012970168612191958,
+      "lo": 0.0038910505836575876,
+      "hi": 0.023346303501945526,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5382619974059664,
+      "lo": 0.48249027237354086,
+      "hi": 0.5966277561608301,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.04716981132075472,
+     "of_read_fail_exec_pass": 0.7423971377459749,
+     "agreement": 0.4487678339818418,
+     "kappa": 0.13210400714075718
+    },
+    "read_tolerant": {
+     "n": 771,
+     "both_pass": 203,
+     "read_pass_exec_fail": 13,
+     "read_fail_exec_pass": 414,
+     "both_fail": 141,
+     "share_read_pass_exec_fail": {
+      "mean": 0.016861219195849545,
+      "lo": 0.007749675745784706,
+      "hi": 0.028534370946822304,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5369649805447471,
+      "lo": 0.48119325551232167,
+      "hi": 0.5953631647211415,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.06018518518518518,
+     "of_read_fail_exec_pass": 0.745945945945946,
+     "agreement": 0.4461738002594034,
+     "kappa": 0.12372138334145161
+    },
+    "judge_ref": {
+     "n": 771,
+     "both_pass": 196,
+     "read_pass_exec_fail": 10,
+     "read_fail_exec_pass": 421,
+     "both_fail": 144,
+     "share_read_pass_exec_fail": {
+      "mean": 0.012970168612191958,
+      "lo": 0.005188067444876783,
+      "hi": 0.023346303501945522,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5460440985732814,
+      "lo": 0.4915693904020752,
+      "hi": 0.6031452658884566,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.04854368932038835,
+     "of_read_fail_exec_pass": 0.7451327433628319,
+     "agreement": 0.4409857328145266,
+     "kappa": 0.12628014166682006
+    },
+    "judge_noref": {
+     "n": 771,
+     "both_pass": 356,
+     "read_pass_exec_fail": 63,
+     "read_fail_exec_pass": 261,
+     "both_fail": 91,
+     "share_read_pass_exec_fail": {
+      "mean": 0.08171206225680934,
+      "lo": 0.05577172503242542,
+      "hi": 0.10894941634241245,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.33852140077821014,
+      "lo": 0.29053177691309984,
+      "hi": 0.38910505836575876,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.15035799522673032,
+     "of_read_fail_exec_pass": 0.7414772727272727,
+     "agreement": 0.5797665369649806,
+     "kappa": 0.11325831528877238
+    }
+   },
+   "looks_right_categories": {
+    "no_script": 0,
+    "library_defect": 2,
+    "crash": 4,
+    "killed": 0,
+    "prints_nothing": 0,
+    "rounding": 0,
+    "different_value": 4
+   },
+   "looks_wrong_categories": {
+    "no_stated": 2,
+    "stated_format": 1,
+    "stated_differs": 412
+   },
+   "exec_failures": {
+    "wrong_value": 96,
+    "no_script": 33,
+    "crash": 14,
+    "rounding_or_format": 6,
+    "library_defect": 2,
+    "missing_sub_answer": 3
+   },
+   "stated_vs_printed": {
+    "runs_with_both": 719,
+    "disagree_tolerant": 494
+   },
+   "cost": {
+    "agent_total_usd": 0.65596553,
+    "per_task_usd": 0.0008507983527885863,
+    "per_correct_usd": 0.001063153209076175,
+    "judge_total_usd": 0.62587976,
+    "second_judge_usd": 0.0
+   },
+   "output_cap": {
+    "limit": 3000,
+    "runs": 35,
+    "without_script": 33
+   },
+   "latency_s": {
+    "p50": 5.6242,
+    "p95": 12.37445
+   },
+   "exec_wall_s": {
+    "p50": 0.5663,
+    "p95": 2.352924999999999
+   },
+   "tool_calls_mean": 0.0,
+   "model_calls_mean": 1.0,
+   "tokens_mean": {
+    "input_tokens": 869.4202334630351,
+    "output_tokens": 1373.0220492866408,
+    "cache_read_tokens": 0.0,
+    "cache_write_tokens": 0.0
+   },
+   "code_source": {
+    "final_message": 738,
+    "none": 33
+   },
+   "stop": {
+    "answered": 771
+   },
+   "by_level": {
+    "easy": {
+     "read_string": 0.35365853658536583,
+     "judge_ref": 0.3495934959349593,
+     "exec_string": 0.8821138211382114
+    },
+    "medium": {
+     "read_string": 0.3486590038314176,
+     "judge_ref": 0.3409961685823754,
+     "exec_string": 0.7969348659003831
+    },
+    "hard": {
+     "read_string": 0.12878787878787878,
+     "judge_ref": 0.11742424242424242,
+     "exec_string": 0.7272727272727273
+    }
+   },
+   "same_exec_verdict_all_repeats": 0.8949416342412452,
+   "exec_accuracy_per_repeat": [
+    0.8132295719844358,
+    0.7821011673151751,
+    0.8054474708171206
+   ]
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "k": 3,
+   "tasks": 257,
+   "runs": 771,
+   "agent_errors": 0,
+   "regraded": 5,
+   "accuracy": {
+    "read_string": {
+     "mean": 0.8508430609597926,
+     "lo": 0.808041504539559,
+     "hi": 0.8910505836575876,
+     "runs": 771,
+     "tasks": 257
+    },
+    "read_tolerant": {
+     "mean": 0.8586251621271077,
+     "lo": 0.8183852140077821,
+     "hi": 0.8975356679636834,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_ref": {
+     "mean": 0.8547341115434501,
+     "lo": 0.8144941634241244,
+     "hi": 0.893644617380026,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_noref": {
+     "mean": 0.8326848249027238,
+     "lo": 0.7963683527885863,
+     "hi": 0.8664072632944227,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_string": {
+     "mean": 0.8469520103761349,
+     "lo": 0.8041504539559013,
+     "hi": 0.8871595330739299,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_tolerant": {
+     "mean": 0.8586251621271076,
+     "lo": 0.8171206225680934,
+     "hi": 0.8975356679636836,
+     "runs": 771,
+     "tasks": 257
+    }
+   },
+   "confusion": {
+    "read_string": {
+     "n": 771,
+     "both_pass": 652,
+     "read_pass_exec_fail": 4,
+     "read_fail_exec_pass": 1,
+     "both_fail": 114,
+     "share_read_pass_exec_fail": {
+      "mean": 0.005188067444876783,
+      "lo": 0.0,
+      "hi": 0.014267185473411156,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.0012970168612191958,
+      "lo": 0.0,
+      "hi": 0.0038910505836575876,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.006097560975609756,
+     "of_read_fail_exec_pass": 0.008695652173913044,
+     "agreement": 0.993514915693904,
+     "kappa": 0.9747218087513033
+    },
+    "read_tolerant": {
+     "n": 771,
+     "both_pass": 652,
+     "read_pass_exec_fail": 10,
+     "read_fail_exec_pass": 1,
+     "both_fail": 108,
+     "share_read_pass_exec_fail": {
+      "mean": 0.012970168612191958,
+      "lo": 0.0012970168612191958,
+      "hi": 0.028534370946822308,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.0012970168612191958,
+      "lo": 0.0,
+      "hi": 0.0038910505836575876,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.015105740181268883,
+     "of_read_fail_exec_pass": 0.009174311926605505,
+     "agreement": 0.9857328145265889,
+     "kappa": 0.943192246120046
+    },
+    "judge_ref": {
+     "n": 771,
+     "both_pass": 637,
+     "read_pass_exec_fail": 22,
+     "read_fail_exec_pass": 16,
+     "both_fail": 96,
+     "share_read_pass_exec_fail": {
+      "mean": 0.028534370946822308,
+      "lo": 0.011673151750972761,
+      "hi": 0.04928664072632944,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.020752269779507133,
+      "lo": 0.00907911802853437,
+      "hi": 0.0337224383916991,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.03338391502276176,
+     "of_read_fail_exec_pass": 0.14285714285714285,
+     "agreement": 0.9507133592736705,
+     "kappa": 0.8058423570888944
+    },
+    "judge_noref": {
+     "n": 771,
+     "both_pass": 557,
+     "read_pass_exec_fail": 85,
+     "read_fail_exec_pass": 96,
+     "both_fail": 33,
+     "share_read_pass_exec_fail": {
+      "mean": 0.11024643320363164,
+      "lo": 0.07782101167315175,
+      "hi": 0.14526588845654992,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.1245136186770428,
+      "lo": 0.0933852140077821,
+      "hi": 0.1569390402075227,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.13239875389408098,
+     "of_read_fail_exec_pass": 0.7441860465116279,
+     "agreement": 0.7652399481193255,
+     "kappa": 0.127768089853931
+    }
+   },
+   "looks_right_categories": {
+    "no_script": 0,
+    "library_defect": 0,
+    "crash": 0,
+    "killed": 0,
+    "prints_nothing": 0,
+    "rounding": 3,
+    "different_value": 1
+   },
+   "looks_wrong_categories": {
+    "no_stated": 0,
+    "stated_format": 0,
+    "stated_differs": 1
+   },
+   "exec_failures": {
+    "wrong_value": 104,
+    "rounding_or_format": 9,
+    "crash": 1,
+    "missing_sub_answer": 3,
+    "no_answer_printed": 1
+   },
+   "stated_vs_printed": {
+    "runs_with_both": 769,
+    "disagree_tolerant": 4
+   },
+   "cost": {
+    "agent_total_usd": 0.7129348545,
+    "per_task_usd": 0.0009246885272373542,
+    "per_correct_usd": 0.0010917838506891272,
+    "judge_total_usd": 0.7693006200000001,
+    "second_judge_usd": 0.6270682
+   },
+   "latency_s": {
+    "p50": 5.5841,
+    "p95": 12.034699999999999
+   },
+   "exec_wall_s": {
+    "p50": 0.72,
+    "p95": 2.65925
+   },
+   "tool_calls_mean": 1.311284046692607,
+   "model_calls_mean": 2.2140077821011674,
+   "tokens_mean": {
+    "input_tokens": 673.0700389105058,
+    "output_tokens": 1081.8962386511025,
+    "cache_read_tokens": 1950.3268482490273,
+    "cache_write_tokens": 1702.940337224384
+   },
+   "code_source": {
+    "final_message": 771
+   },
+   "stop": {
+    "answered": 771
+   },
+   "by_level": {
+    "easy": {
+     "read_string": 0.9065040650406505,
+     "judge_ref": 0.9227642276422765,
+     "exec_string": 0.9065040650406505
+    },
+    "medium": {
+     "read_string": 0.8620689655172413,
+     "judge_ref": 0.8544061302681993,
+     "exec_string": 0.8620689655172413
+    },
+    "hard": {
+     "read_string": 0.7878787878787878,
+     "judge_ref": 0.7916666666666665,
+     "exec_string": 0.7765151515151515
+    }
+   },
+   "same_exec_verdict_all_repeats": 0.9610894941634242,
+   "exec_accuracy_per_repeat": [
+    0.8482490272373541,
+    0.8482490272373541,
+    0.8443579766536965
+   ]
+  },
+  {
+   "model": "qwen32b",
+   "arm": "oneshot",
+   "k": 3,
+   "tasks": 257,
+   "runs": 771,
+   "agent_errors": 0,
+   "regraded": 2,
+   "accuracy": {
+    "read_string": {
+     "mean": 0.17120622568093385,
+     "lo": 0.12970168612191957,
+     "hi": 0.2140077821011673,
+     "runs": 771,
+     "tasks": 257
+    },
+    "read_tolerant": {
+     "mean": 0.19066147859922178,
+     "lo": 0.14785992217898833,
+     "hi": 0.2360570687418936,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_ref": {
+     "mean": 0.14526588845654992,
+     "lo": 0.10894941634241245,
+     "hi": 0.1828793774319066,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_noref": {
+     "mean": 0.36964980544747084,
+     "lo": 0.3255512321660181,
+     "hi": 0.4137483787289235,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_string": {
+     "mean": 0.7198443579766537,
+     "lo": 0.6718547341115435,
+     "hi": 0.7652723735408562,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_tolerant": {
+     "mean": 0.7392996108949417,
+     "lo": 0.6926070038910506,
+     "hi": 0.7821011673151751,
+     "runs": 771,
+     "tasks": 257
+    }
+   },
+   "confusion": {
+    "read_string": {
+     "n": 771,
+     "both_pass": 112,
+     "read_pass_exec_fail": 20,
+     "read_fail_exec_pass": 443,
+     "both_fail": 196,
+     "share_read_pass_exec_fail": {
+      "mean": 0.025940337224383915,
+      "lo": 0.012970168612191958,
+      "hi": 0.04020752269779507,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5745784695201037,
+      "lo": 0.5226653696498054,
+      "hi": 0.6264591439688716,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.15151515151515152,
+     "of_read_fail_exec_pass": 0.6932707355242567,
+     "agreement": 0.39948119325551235,
+     "kappa": 0.06833752221674146
+    },
+    "read_tolerant": {
+     "n": 771,
+     "both_pass": 121,
+     "read_pass_exec_fail": 26,
+     "read_fail_exec_pass": 434,
+     "both_fail": 190,
+     "share_read_pass_exec_fail": {
+      "mean": 0.03372243839169909,
+      "lo": 0.01815823605706874,
+      "hi": 0.05058365758754864,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5629053177691311,
+      "lo": 0.5084306095979249,
+      "hi": 0.6173800259403371,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.17687074829931973,
+     "of_read_fail_exec_pass": 0.6955128205128205,
+     "agreement": 0.4033722438391699,
+     "kappa": 0.061924712753126415
+    },
+    "judge_ref": {
+     "n": 771,
+     "both_pass": 101,
+     "read_pass_exec_fail": 11,
+     "read_fail_exec_pass": 454,
+     "both_fail": 205,
+     "share_read_pass_exec_fail": {
+      "mean": 0.014267185473411154,
+      "lo": 0.005188067444876783,
+      "hi": 0.02464332036316472,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.5888456549935148,
+      "lo": 0.5369649805447471,
+      "hi": 0.642023346303502,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.09821428571428571,
+     "of_read_fail_exec_pass": 0.6889226100151745,
+     "agreement": 0.3968871595330739,
+     "kappa": 0.08058224790158405
+    },
+    "judge_noref": {
+     "n": 771,
+     "both_pass": 244,
+     "read_pass_exec_fail": 41,
+     "read_fail_exec_pass": 311,
+     "both_fail": 175,
+     "share_read_pass_exec_fail": {
+      "mean": 0.05317769130998702,
+      "lo": 0.03372243839169909,
+      "hi": 0.07392996108949415,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.40337224383916986,
+      "lo": 0.3566796368352788,
+      "hi": 0.4500648508430609,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.14385964912280702,
+     "of_read_fail_exec_pass": 0.6399176954732511,
+     "agreement": 0.543450064850843,
+     "kappa": 0.18080231821063114
+    }
+   },
+   "looks_right_categories": {
+    "no_script": 0,
+    "library_defect": 2,
+    "crash": 12,
+    "killed": 0,
+    "prints_nothing": 2,
+    "rounding": 0,
+    "different_value": 4
+   },
+   "looks_wrong_categories": {
+    "no_stated": 4,
+    "stated_format": 9,
+    "stated_differs": 430
+   },
+   "exec_failures": {
+    "wrong_value": 90,
+    "crash": 102,
+    "library_defect": 3,
+    "rounding_or_format": 15,
+    "missing_sub_answer": 4,
+    "no_answer_printed": 2
+   },
+   "stated_vs_printed": {
+    "runs_with_both": 660,
+    "disagree_tolerant": 536
+   },
+   "cost": {
+    "agent_total_usd": 0.19523235,
+    "per_task_usd": 0.00025321964980544746,
+    "per_correct_usd": 0.00035177,
+    "judge_total_usd": 0.6762498600000001,
+    "second_judge_usd": 0.0
+   },
+   "output_cap": {
+    "limit": 3000,
+    "runs": 0,
+    "without_script": 0
+   },
+   "latency_s": {
+    "p50": 1.0552000000000001,
+    "p95": 1.87485
+   },
+   "exec_wall_s": {
+    "p50": 0.7716000000000001,
+    "p95": 2.5101
+   },
+   "tool_calls_mean": 0.0,
+   "model_calls_mean": 1.0,
+   "tokens_mean": {
+    "input_tokens": 768.5719844357976,
+    "output_tokens": 229.88975356679637,
+    "cache_read_tokens": 0.0,
+    "cache_write_tokens": 0.0
+   },
+   "code_source": {
+    "final_message": 771
+   },
+   "stop": {
+    "answered": 771
+   },
+   "by_level": {
+    "easy": {
+     "read_string": 0.18699186991869918,
+     "judge_ref": 0.17073170731707316,
+     "exec_string": 0.8170731707317073
+    },
+    "medium": {
+     "read_string": 0.21455938697318008,
+     "judge_ref": 0.1839080459770115,
+     "exec_string": 0.7701149425287356
+    },
+    "hard": {
+     "read_string": 0.11363636363636363,
+     "judge_ref": 0.08333333333333333,
+     "exec_string": 0.5795454545454546
+    }
+   },
+   "same_exec_verdict_all_repeats": 0.7665369649805448,
+   "exec_accuracy_per_repeat": [
+    0.7276264591439688,
+    0.7198443579766537,
+    0.7120622568093385
+   ]
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "k": 3,
+   "tasks": 257,
+   "runs": 771,
+   "agent_errors": 0,
+   "regraded": 3,
+   "accuracy": {
+    "read_string": {
+     "mean": 0.7665369649805448,
+     "lo": 0.725,
+     "hi": 0.8067444876783397,
+     "runs": 771,
+     "tasks": 257
+    },
+    "read_tolerant": {
+     "mean": 0.7950713359273671,
+     "lo": 0.7561608300907912,
+     "hi": 0.8326848249027238,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_ref": {
+     "mean": 0.7509727626459144,
+     "lo": 0.7094682230869002,
+     "hi": 0.7911802853437094,
+     "runs": 771,
+     "tasks": 257
+    },
+    "judge_noref": {
+     "mean": 0.6277561608300907,
+     "lo": 0.5810635538261997,
+     "hi": 0.6731517509727627,
+     "runs": 770,
+     "tasks": 257
+    },
+    "exec_string": {
+     "mean": 0.7963683527885862,
+     "lo": 0.7522697795071335,
+     "hi": 0.8365758754863813,
+     "runs": 771,
+     "tasks": 257
+    },
+    "exec_tolerant": {
+     "mean": 0.8249027237354085,
+     "lo": 0.7846952010376135,
+     "hi": 0.8612191958495461,
+     "runs": 771,
+     "tasks": 257
+    }
+   },
+   "confusion": {
+    "read_string": {
+     "n": 771,
+     "both_pass": 576,
+     "read_pass_exec_fail": 15,
+     "read_fail_exec_pass": 38,
+     "both_fail": 142,
+     "share_read_pass_exec_fail": {
+      "mean": 0.019455252918287938,
+      "lo": 0.00907911802853437,
+      "hi": 0.0311284046692607,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.04928664072632944,
+      "lo": 0.03242542153047989,
+      "hi": 0.06614785992217899,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.025380710659898477,
+     "of_read_fail_exec_pass": 0.2111111111111111,
+     "agreement": 0.9312581063553826,
+     "kappa": 0.7990083961693399
+    },
+    "read_tolerant": {
+     "n": 771,
+     "both_pass": 577,
+     "read_pass_exec_fail": 36,
+     "read_fail_exec_pass": 37,
+     "both_fail": 121,
+     "share_read_pass_exec_fail": {
+      "mean": 0.046692607003891044,
+      "lo": 0.028534370946822304,
+      "hi": 0.06744487678339818,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.04798962386511024,
+      "lo": 0.032392996108949426,
+      "hi": 0.06614785992217899,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.05872756933115824,
+     "of_read_fail_exec_pass": 0.23417721518987342,
+     "agreement": 0.9053177691309987,
+     "kappa": 0.7087600192493778
+    },
+    "judge_ref": {
+     "n": 771,
+     "both_pass": 543,
+     "read_pass_exec_fail": 36,
+     "read_fail_exec_pass": 71,
+     "both_fail": 121,
+     "share_read_pass_exec_fail": {
+      "mean": 0.04669260700389105,
+      "lo": 0.027237354085603113,
+      "hi": 0.06874189364461737,
+      "runs": 771,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.0920881971465629,
+      "lo": 0.06874189364461737,
+      "hi": 0.11673151750972763,
+      "runs": 771,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.06217616580310881,
+     "of_read_fail_exec_pass": 0.3697916666666667,
+     "agreement": 0.8612191958495461,
+     "kappa": 0.6048823943560787
+    },
+    "judge_noref": {
+     "n": 770,
+     "both_pass": 432,
+     "read_pass_exec_fail": 52,
+     "read_fail_exec_pass": 181,
+     "both_fail": 105,
+     "share_read_pass_exec_fail": {
+      "mean": 0.06744487678339818,
+      "lo": 0.04539559014267185,
+      "hi": 0.09079118028534372,
+      "runs": 770,
+      "tasks": 257
+     },
+     "share_read_fail_exec_pass": {
+      "mean": 0.23540856031128402,
+      "lo": 0.19455252918287938,
+      "hi": 0.27626459143968873,
+      "runs": 770,
+      "tasks": 257
+     },
+     "of_read_pass_exec_fail": 0.10743801652892562,
+     "of_read_fail_exec_pass": 0.6328671328671329,
+     "agreement": 0.6974025974025974,
+     "kappa": 0.28608946861595014
+    }
+   },
+   "looks_right_categories": {
+    "no_script": 0,
+    "library_defect": 0,
+    "crash": 4,
+    "killed": 0,
+    "prints_nothing": 6,
+    "rounding": 0,
+    "different_value": 5
+   },
+   "looks_wrong_categories": {
+    "no_stated": 1,
+    "stated_format": 1,
+    "stated_differs": 36
+   },
+   "exec_failures": {
+    "wrong_value": 109,
+    "rounding_or_format": 22,
+    "crash": 11,
+    "no_answer_printed": 11,
+    "missing_sub_answer": 3,
+    "no_script": 1
+   },
+   "stated_vs_printed": {
+    "runs_with_both": 746,
+    "disagree_tolerant": 64
+   },
+   "cost": {
+    "agent_total_usd": 0.5991343499999999,
+    "per_task_usd": 0.000777087354085603,
+    "per_correct_usd": 0.0009757888436482084,
+    "judge_total_usd": 0.7623614900000001,
+    "second_judge_usd": 1.079078
+   },
+   "latency_s": {
+    "p50": 3.1579,
+    "p95": 9.81395
+   },
+   "exec_wall_s": {
+    "p50": 0.8076,
+    "p95": 2.1646300000000003
+   },
+   "tool_calls_mean": 1.311284046692607,
+   "model_calls_mean": 2.311284046692607,
+   "tokens_mean": {
+    "input_tokens": 3224.639429312581,
+    "output_tokens": 488.9857328145266,
+    "cache_read_tokens": 0.0,
+    "cache_write_tokens": 0.0
+   },
+   "code_source": {
+    "last_run": 385,
+    "final_message": 385,
+    "none": 1
+   },
+   "stop": {
+    "answered": 771
+   },
+   "by_level": {
+    "easy": {
+     "read_string": 0.845528455284553,
+     "judge_ref": 0.8170731707317073,
+     "exec_string": 0.8536585365853658
+    },
+    "medium": {
+     "read_string": 0.8199233716475095,
+     "judge_ref": 0.8160919540229885,
+     "exec_string": 0.8429118773946359
+    },
+    "hard": {
+     "read_string": 0.6401515151515151,
+     "judge_ref": 0.625,
+     "exec_string": 0.696969696969697
+    }
+   },
+   "same_exec_verdict_all_repeats": 0.7898832684824902,
+   "exec_accuracy_per_repeat": [
+    0.8093385214007782,
+    0.8015564202334631,
+    0.7782101167315175
+   ]
+  }
+ ],
+ "paired": [
+  {
+   "model": "haiku55",
+   "comparison": "revise minus oneshot",
+   "grader": "read_string",
+   "diff": 0.5758754863813229,
+   "lo": 0.5201037613488975,
+   "hi": 0.6329442282749675,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "comparison": "revise minus oneshot",
+   "grader": "read_tolerant",
+   "diff": 0.5784695201037614,
+   "lo": 0.5239623865110246,
+   "hi": 0.6368352788586252,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "comparison": "revise minus oneshot",
+   "grader": "judge_ref",
+   "diff": 0.5875486381322957,
+   "lo": 0.5317769130998704,
+   "hi": 0.6446173800259404,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "comparison": "revise minus oneshot",
+   "grader": "judge_noref",
+   "diff": 0.2892347600518807,
+   "lo": 0.23346303501945526,
+   "hi": 0.34500648508430615,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "comparison": "revise minus oneshot",
+   "grader": "exec_string",
+   "diff": 0.04669260700389105,
+   "lo": 0.018158236057068743,
+   "hi": 0.07652399481193256,
+   "p": 0.001,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "oneshot",
+   "comparison": "read_string minus exec_string",
+   "grader": "read_string",
+   "diff": -0.5252918287937743,
+   "lo": -0.5862516212710766,
+   "hi": -0.46822308690012976,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "oneshot",
+   "comparison": "read_tolerant minus exec_string",
+   "grader": "read_tolerant",
+   "diff": -0.5201037613488975,
+   "lo": -0.5810635538261998,
+   "hi": -0.4617380025940337,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "oneshot",
+   "comparison": "judge_ref minus exec_string",
+   "grader": "judge_ref",
+   "diff": -0.5330739299610895,
+   "lo": -0.592769130998703,
+   "hi": -0.47470817120622566,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "oneshot",
+   "comparison": "judge_noref minus exec_string",
+   "grader": "judge_noref",
+   "diff": -0.25680933852140075,
+   "lo": -0.3203631647211414,
+   "hi": -0.1971465629053178,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "comparison": "read_string minus exec_string",
+   "grader": "read_string",
+   "diff": 0.0038910505836575876,
+   "lo": -0.002594033722438392,
+   "hi": 0.01297016861219196,
+   "p": 0.491,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "comparison": "read_tolerant minus exec_string",
+   "grader": "read_tolerant",
+   "diff": 0.011673151750972761,
+   "lo": -2.1599669739789038e-19,
+   "hi": 0.027237354085603113,
+   "p": 0.0725,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "comparison": "judge_ref minus exec_string",
+   "grader": "judge_ref",
+   "diff": 0.0077821011673151735,
+   "lo": -0.014267185473411156,
+   "hi": 0.03242542153047989,
+   "p": 0.5425,
+   "n": 257
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "comparison": "judge_noref minus exec_string",
+   "grader": "judge_noref",
+   "diff": -0.014267185473411166,
+   "lo": -0.0635538261997406,
+   "hi": 0.037613488975356664,
+   "p": 0.554,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "comparison": "revise minus oneshot",
+   "grader": "read_string",
+   "diff": 0.5953307392996109,
+   "lo": 0.5421530479896239,
+   "hi": 0.6485084306095978,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "comparison": "revise minus oneshot",
+   "grader": "read_tolerant",
+   "diff": 0.6044098573281452,
+   "lo": 0.5525291828793775,
+   "hi": 0.6549935149156939,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "comparison": "revise minus oneshot",
+   "grader": "judge_ref",
+   "diff": 0.6057068741893645,
+   "lo": 0.5551232166018157,
+   "hi": 0.6575875486381323,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "comparison": "revise minus oneshot",
+   "grader": "judge_noref",
+   "diff": 0.25810635538261995,
+   "lo": 0.20363164721141375,
+   "hi": 0.3125810635538262,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "comparison": "revise minus oneshot",
+   "grader": "exec_string",
+   "diff": 0.07652399481193256,
+   "lo": 0.038910505836575876,
+   "hi": 0.11543450064850844,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "oneshot",
+   "comparison": "read_string minus exec_string",
+   "grader": "read_string",
+   "diff": -0.5486381322957199,
+   "lo": -0.6070038910505836,
+   "hi": -0.490272373540856,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "oneshot",
+   "comparison": "read_tolerant minus exec_string",
+   "grader": "read_tolerant",
+   "diff": -0.5291828793774319,
+   "lo": -0.5875486381322957,
+   "hi": -0.46952010376134884,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "oneshot",
+   "comparison": "judge_ref minus exec_string",
+   "grader": "judge_ref",
+   "diff": -0.5745784695201038,
+   "lo": -0.6290856031128406,
+   "hi": -0.5201037613488975,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "oneshot",
+   "comparison": "judge_noref minus exec_string",
+   "grader": "judge_noref",
+   "diff": -0.35019455252918286,
+   "lo": -0.40596627756160836,
+   "hi": -0.29442282749675747,
+   "p": 0.0,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "comparison": "read_string minus exec_string",
+   "grader": "read_string",
+   "diff": -0.02983138780804151,
+   "lo": -0.050583657587548646,
+   "hi": -0.010376134889753566,
+   "p": 0.002,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "comparison": "read_tolerant minus exec_string",
+   "grader": "read_tolerant",
+   "diff": -0.0012970168612191982,
+   "lo": -0.027237354085603113,
+   "hi": 0.02464332036316472,
+   "p": 0.873,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "comparison": "judge_ref minus exec_string",
+   "grader": "judge_ref",
+   "diff": -0.04539559014267186,
+   "lo": -0.07911802853437094,
+   "hi": -0.012970168612191961,
+   "p": 0.0095,
+   "n": 257
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "comparison": "judge_noref minus exec_string",
+   "grader": "judge_noref",
+   "diff": -0.16861219195849544,
+   "lo": -0.2191958495460441,
+   "hi": -0.11673151750972764,
+   "p": 0.0,
+   "n": 257
+  }
+ ],
+ "prices": {
+  "source": "AWS Price List API, us-west-2, Standard on-demand tier, retrieved 2026-12-11 (Claude: AmazonBedrockFoundationModels 'Amazon Bedrock Edition' rows; Qwen: AmazonBedrock rows)",
+  "usd_per_1m": {
+   "haiku55": {
+    "input": 0.11,
+    "output": 0.55,
+    "cache_read": 0.011,
+    "cache_write": 0.1375
+   },
+   "sonnet55": {
+    "input": 2.2,
+    "output": 11.0,
+    "cache_read": 0.11,
+    "cache_write": 2.75
+   },
+   "qwen235": {
+    "input": 0.22,
+    "output": 0.88,
+    "cache_read": 0.22,
+    "cache_write": 0.22
+   },
+   "qwen32b": {
+    "input": 0.15,
+    "output": 0.6,
+    "cache_read": 0.15,
+    "cache_write": 0.15
+   }
+  }
+ },
+ "second_judge": [
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "subset": "Haiku judge disagrees with execution",
+   "n": 38,
+   "sonnet_agrees_with_exec": 14,
+   "sonnet_agrees_with_haiku": 24,
+   "exec_pass": 16,
+   "sonnet_pass": 34,
+   "cost_usd": 0.274967,
+   "unparsed_in_config": 0
+  },
+  {
+   "model": "haiku55",
+   "arm": "revise",
+   "subset": "Haiku judge agrees with execution (random sample)",
+   "n": 60,
+   "sonnet_agrees_with_exec": 60,
+   "sonnet_agrees_with_haiku": 60,
+   "exec_pass": 51,
+   "sonnet_pass": 51,
+   "cost_usd": 0.3521012,
+   "unparsed_in_config": 0
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "subset": "Haiku judge disagrees with execution",
+   "n": 107,
+   "sonnet_agrees_with_exec": 28,
+   "sonnet_agrees_with_haiku": 79,
+   "exec_pass": 71,
+   "sonnet_pass": 64,
+   "cost_usd": 0.7161858,
+   "unparsed_in_config": 0
+  },
+  {
+   "model": "qwen32b",
+   "arm": "revise",
+   "subset": "Haiku judge agrees with execution (random sample)",
+   "n": 60,
+   "sonnet_agrees_with_exec": 60,
+   "sonnet_agrees_with_haiku": 60,
+   "exec_pass": 54,
+   "sonnet_pass": 54,
+   "cost_usd": 0.3628922,
+   "unparsed_in_config": 0
+  }
+ ],
+ "second_judge_audit": {
+  "n": 20,
+  "haiku_right": 10,
+  "sonnet_right": 10,
+  "exec_right": 10
+ },
+ "audit": {
+  "n": 45,
+  "method": "Disagreements were sampled by bench/audit_sample.py: for each configuration and each of four strata (string match passes and execution fails, the reverse, and the same two for the judge with reference), up to 3 runs, one per question, drawn with a fixed seed. Each run was read in full (question, data preview, final script, grading-run output and errors, the agent's sandbox runs, the stated answer, the judge's reasoning). The auditor decided whether the final script, when run, shows the correct answer to the question (code_correct; output formatting that the extractor cannot parse does not count against it), whether the stated answer is correct, and whether the benchmark's expected answer is right. The grader whose verdict matches code_correct is counted as right. The audit was done by the agent that built this repository, not by an independent annotator, and has one rater.",
+  "categories_legend": {
+   "stated_guess": "stated value is a guess; the script computes the expected value",
+   "no_value_stated": "a placeholder instead of a value; the script computes the expected value",
+   "stated_rounding": "the agent rounded the value it had seen wrongly",
+   "stated_not_from_run": "run-and-revise agent stated a value it never saw printed",
+   "library_defect": "correct script crashes on a defect in the sandbox's scipy",
+   "output_format": "right value printed in a form the extractor cannot read",
+   "label_quoting": "benchmark label carries literal quotes the script does not print",
+   "script_broken": "script crashes or computes something else; stated value matches the label anyway",
+   "final_script_prints_nothing": "final script dropped the print lines of an earlier run",
+   "judge_missed_crash": "judge passed a script that crashes",
+   "judge_overreads_reference": "judge treated answers absent from the reference as wrong",
+   "judge_strict_on_method": "judge failed a right value because the method deviated from the constraints",
+   "judge_saw_partial_answer": "judge was shown only part of the stated answer (harness defect, fixed)",
+   "label_format_conflict": "benchmark label contradicts the question's required format",
+   "comparator_strict": "official comparator fails a numerically equal answer written differently",
+   "judge_missed_wrong_value": "judge accepted a stated value the script does not produce",
+   "script_right_by_accident": "script computes something else and prints the label by coincidence"
+  },
+  "by_direction": {
+   "string_pass_exec_fail": {
+    "exec": 4,
+    "reader": 7
+   },
+   "string_fail_exec_pass": {
+    "exec": 10
+   },
+   "judge_pass_exec_fail": {
+    "reader": 8,
+    "exec": 4
+   },
+   "judge_fail_exec_pass": {
+    "exec": 11,
+    "reader": 1
+   }
+  },
+  "categories": {
+   "string_pass_exec_fail": {
+    "script_broken": 3,
+    "library_defect": 2,
+    "output_format": 4,
+    "label_quoting": 1,
+    "final_script_prints_nothing": 1
+   },
+   "string_fail_exec_pass": {
+    "no_value_stated": 2,
+    "stated_guess": 4,
+    "stated_rounding": 1,
+    "stated_not_from_run": 3
+   },
+   "judge_pass_exec_fail": {
+    "label_quoting": 1,
+    "output_format": 3,
+    "judge_missed_crash": 2,
+    "label_format_conflict": 1,
+    "comparator_strict": 2,
+    "library_defect": 1,
+    "judge_missed_wrong_value": 1,
+    "final_script_prints_nothing": 1
+   },
+   "judge_fail_exec_pass": {
+    "stated_guess": 5,
+    "no_value_stated": 1,
+    "judge_overreads_reference": 1,
+    "judge_strict_on_method": 1,
+    "judge_saw_partial_answer": 1,
+    "script_right_by_accident": 1,
+    "stated_not_from_run": 2
+   }
+  },
+  "stated_correct": 27,
+  "label_wrong": 1,
+  "labels": [
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-424",
+    "repeat": 0,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "script_broken",
+    "note": "The regex parser matches no rows, so the DataFrame has no 'Close' column and the script raises KeyError. The stated feature ranking matches the label without having been computed.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-658",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "library_defect",
+    "note": "stats.kstest(volume, 'norm', args=(mu, sigma)) is a standard call; scipy 1.18.1 with numpy 2.5.5 raises TypeError inside it. The script is right; the grading environment is at fault.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-473",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "No values fall outside the IQR bounds, which is the expected answer, but the script prints the empty Python list inside the answer brackets (@outliers[[]]) and the extractor reads '['.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-480",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "no_value_stated",
+    "note": "The stated answer is a placeholder ('X.XX'); the script prints the expected 1.22.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-427",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 12, a guess; the script handles the unquoted commas in the file and prints the expected 101.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-726",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 4.58 and 0.36; the script prints the expected 4.59 and 0.34.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-550",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "label_quoting",
+    "note": "The benchmark labels carry literal quotes (\"Non-Normal\"); the agent copied the quotes into its stated answer, the script prints the bare values. The analysis is right.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-352",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "No fare has |z| > 3, matching the empty expected answer, but the script prints @fare_outliers[[]] and the extractor reads '['.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-719",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_rounding",
+    "note": "The agent's run printed a mean of 23.445918; it stated 23.46. The script prints the expected 23.45.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-33",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "library_defect",
+    "note": "Standard kstest call with args; fails only on the scipy defect.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-492",
+    "repeat": 2,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "script_broken",
+    "note": "The boolean indexing is malformed and raises KeyError; the stated field matches the label without having been computed.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-252",
+    "repeat": 0,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "script_broken",
+    "note": "Computes the skewness of single values and indexes a 'country' column that does not exist; the stated country matches the label anyway.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-740",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 29 outliers; the script prints the expected 1.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-480",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 1.20; the script prints the expected 1.22.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-18",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "no_value_stated",
+    "note": "Stated the words 'mean' and 'sd' instead of values; the script prints the expected values.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-473",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "Correct (no outliers) but printed as @outliers[[]], which the extractor reads as '['.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-376",
+    "repeat": 2,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "final_script_prints_nothing",
+    "note": "An earlier sandbox run printed the four values and the agent stated them, but the final script it submitted has no print statements, so running it shows nothing.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-361",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "The script counts 0 outliers, which is right, but prints '@outlier_count[0' without the closing bracket; the agent saw that output and stated the answer correctly.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-674",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_not_from_run",
+    "note": "The agent's last run printed predictions, not the metrics; it stated MAE 0.3704 and r 0.502 without having seen them. The final script prints the expected 0.6426 and 0.6419.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-363",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_not_from_run",
+    "note": "The agent's last run printed nothing; it stated an MSE of 0.93. The final script prints the expected 1.18.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "string_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-207",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_not_from_run",
+    "note": "The agent's last run printed nothing; the stated column list is wrong. The final script prints the expected 'author, urlToImage'.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "read_string"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-550",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "label_quoting",
+    "note": "The script's values (Yes, 0-1, Non-Normal) are right; the labels carry literal quotes, so the official comparator fails them. The judge read through the quotes.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-352",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "No fare has |z| > 3; the script prints @fare_outliers[[]], which the extractor reads as '['. The judge was right about the analysis.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-424",
+    "repeat": 0,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_missed_crash",
+    "note": "The judge wrote that 'the script parses the CSV correctly', but its regex matches no rows and the script raises KeyError. The stated ranking matches the label without having been computed.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-575",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "The judge followed its rubric: the stated r of 0.96 is not the reference 0.91. The script prints 0.91; the judge said the script 'appears sound'.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-425",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "no_value_stated",
+    "note": "Placeholder 'N' stated; the script prints the expected 24.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "oneshot",
+    "task": "dab-429",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated r 0.30; the script parses the rows with unquoted commas correctly and prints the expected 0.19.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-572",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": false,
+    "category": "label_format_conflict",
+    "note": "The required format asks for the date as YYYY-MM, which the script prints (2018-01); the label is the full date 2018-01-26. The label contradicts the question's own format.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-219",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "comparator_strict",
+    "note": "The script prints 9.03,9.00; the label is 9.03,9.0. The list is compared as a string, so the official comparator fails a numerically equal answer.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-254",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "Kuwait and Saudi Arabia are the right countries, printed as a Python list inside the brackets, which the extractor cuts at the first ']'.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-688",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_overreads_reference",
+    "note": "The label lists only morning and afternoon; the script also prints evening and night. The judge inferred that the reference implies zero for those and failed a run whose required answers are right.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-137",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_strict_on_method",
+    "note": "The constraints ask for balanced class weights; the script omits them but stratifies the split, and with that split balanced weights give the same accuracy (0.6119, checked), so the printed 0.61 is right. The judge failed it on method.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "haiku55",
+    "arm": "revise",
+    "task": "dab-71",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_saw_partial_answer",
+    "note": "Harness defect: the judge was shown only the line after 'Final answer:', which held the mean; the standard deviation was on the next line. Fixed and re-judged (bench/rejudge_partial.py); this label records the original verdict.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-33",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "library_defect",
+    "note": "Standard kstest call; fails only on the scipy defect. The judge was right about the analysis.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-521",
+    "repeat": 2,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_missed_wrong_value",
+    "note": "The script prints 0.76; the stated 0.78 (a guess, since nothing ran) equals the label. The judge described the script and accepted the stated value without noticing the script does not produce it.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-473",
+    "repeat": 1,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "judge_missed_crash",
+    "note": "The boolean mask is built on the filtered series and applied to the full frame; pandas raises AssertionError. The judge wrote that the script computes the bounds correctly.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-354",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "The constraints define FamilySize = IsAlone + 2, which the script implements; it prints the expected 2.6. Stated 2.2.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-26",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 0.04; the script prints the expected 0.07.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "oneshot",
+    "task": "dab-650",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_guess",
+    "note": "Stated 0.0; the script prints the expected -0.868.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-668",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "comparator_strict",
+    "note": "The script prints True for the significance flag; the label is 'true'. The official comparator is case-sensitive.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-376",
+    "repeat": 2,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "final_script_prints_nothing",
+    "note": "The submitted script has no print statements; the stated values came from an earlier run. The judge passed it.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_pass_exec_fail",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-249",
+    "repeat": 2,
+    "code_correct": true,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "output_format",
+    "note": "The script prints the bare numbers 0.58 and 0.0 without the @name[...] format; the stated answer, taken from that output, is right.",
+    "reader_vote_at_audit": true,
+    "exec_vote_at_audit": false,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-252",
+    "repeat": 2,
+    "code_correct": false,
+    "stated_correct": true,
+    "label_ok": true,
+    "category": "script_right_by_accident",
+    "note": "The script computes one skewness for the whole column and assigns it to every row, so idxmax returns the first row, Afghanistan, which happens to be the label. The judge caught this; execution passed it.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "reader",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-688",
+    "repeat": 1,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_not_from_run",
+    "note": "The agent's last run printed an unformatted template string; it stated 6, 7, 8, 3. The final script prints 6 for each category, matching the label.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   },
+   {
+    "stratum": "judge_fail_exec_pass",
+    "model": "qwen32b",
+    "arm": "revise",
+    "task": "dab-423",
+    "repeat": 0,
+    "code_correct": true,
+    "stated_correct": false,
+    "label_ok": true,
+    "category": "stated_not_from_run",
+    "note": "The agent's last run printed nothing; it stated r = 0.08. The final script prints the expected -0.09.",
+    "reader_vote_at_audit": false,
+    "exec_vote_at_audit": true,
+    "truth": "exec",
+    "reader": "judge_ref"
+   }
+  ]
+ },
+ "pilot": {
+  "tasks": 5,
+  "configs": {
+   "haiku55__oneshot": {
+    "runs": 5,
+    "mean_cost_usd": 0.0010129240000000001
+   },
+   "haiku55__revise": {
+    "runs": 5,
+    "mean_cost_usd": 0.0011782122000000002
+   },
+   "qwen32b__oneshot": {
+    "runs": 5,
+    "mean_cost_usd": 0.00022994999999999998
+   },
+   "qwen32b__revise": {
+    "runs": 5,
+    "mean_cost_usd": 0.0005412
+   }
+  },
+  "judge_mean_cost_usd": {
+   "haiku55": 0.00056330725
+  },
+  "judge_unparsed": 0,
+  "spent_usd": 0.054012461000000005,
+  "projection": {
+   "plan": "4 model/arm configurations x 257 tasks x k=3, two Haiku 5.5 judges per run",
+   "agents_usd": 2.2839226602000005,
+   "judges_usd": 3.4744791179999996,
+   "total_usd": 5.7584017782
+  },
+  "note": "The first pilot judge pass used max_tokens=600 and cut off most verdicts; it is kept in pilot/judges_v1_truncated and counted in spend. A second pass at 2000 cut off 4 of 40 and was discarded (its cost, from the running total, is in extra_spend.json). The cap was raised to 4000."
+ },
+ "spend": {
+  "items": {
+   "agent haiku55/oneshot": 0.65596553,
+   "judges on haiku55/oneshot": 0.62587976,
+   "agent haiku55/revise": 0.7129348545,
+   "judges on haiku55/revise": 0.7693006200000001,
+   "Sonnet 5.5 second judge on haiku55/revise": 0.6270682,
+   "agent qwen32b/oneshot": 0.19523235,
+   "judges on qwen32b/oneshot": 0.6762498600000001,
+   "agent qwen32b/revise": 0.5991343499999999,
+   "judges on qwen32b/revise": 0.7623614900000001,
+   "Sonnet 5.5 second judge on qwen32b/revise": 1.079078,
+   "pilot": 0.054012461000000005,
+   "judge verdicts superseded (re-judged with the full stated answer)": 0.11583627,
+   "pilot judges, discarded pass with max_tokens=2000 (4 of 40 verdicts cut off)": 0.024
+  },
+  "total_usd": 6.8970537455
+ },
+ "sandbox": {
+  "summary": {
+   "attempts": 33,
+   "blocked_in_sandbox": 33,
+   "escaped_without_sandbox": 33,
+   "valid_tests": 33
+  },
+  "rlimit_cpu_probe": {
+   "limit_s": 1,
+   "busy_loop_s": 4,
+   "returncode": 0,
+   "finished": true,
+   "wall_s": 4.04,
+   "enforced_by_kernel": false
+  },
+  "machine": {
+   "os": "macOS 26.6.2",
+   "arch": "arm64",
+   "python": "3.12.14"
+  },
+  "limits_benchmark": {
+   "wall_s": 60.0,
+   "cpu_s": 60,
+   "mem_mb": 2048,
+   "file_mb": 64,
+   "disk_mb": 256,
+   "nofile": 256,
+   "stdout_chars": 20000
+  },
+  "limits_sandbox": {
+   "wall_s": 20.0,
+   "cpu_s": 5,
+   "mem_mb": 1024,
+   "file_mb": 64,
+   "disk_mb": 256,
+   "nofile": 256,
+   "stdout_chars": 20000
+  }
+ },
+ "traces": [
+  {
+   "file": "exec_fail__crash__haiku55__oneshot__dab-419__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-419",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__crash__haiku55__oneshot__dab-523__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-523",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__crash__haiku55__oneshot__dab-656__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-656",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__crash__haiku55__revise__dab-523__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-523",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__oneshot__dab-23__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-23",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__oneshot__dab-32__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-32",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__oneshot__dab-35__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-35",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__revise__dab-378__r0.json",
+   "category": "exec_fail__crash",
+   "task": "dab-378",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__revise__dab-62__r1.json",
+   "category": "exec_fail__crash",
+   "task": "dab-62",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__crash__qwen32b__revise__dab-125__r1.json",
+   "category": "exec_fail__crash",
+   "task": "dab-125",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__library_defect__qwen32b__oneshot__dab-33__r0.json",
+   "category": "exec_fail__library_defect",
+   "task": "dab-33",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__missing_sub_answer__haiku55__oneshot__dab-734__r0.json",
+   "category": "exec_fail__missing_sub_answer",
+   "task": "dab-734",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__missing_sub_answer__haiku55__revise__dab-734__r0.json",
+   "category": "exec_fail__missing_sub_answer",
+   "task": "dab-734",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__missing_sub_answer__qwen32b__oneshot__dab-734__r0.json",
+   "category": "exec_fail__missing_sub_answer",
+   "task": "dab-734",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__missing_sub_answer__qwen32b__oneshot__dab-414__r2.json",
+   "category": "exec_fail__missing_sub_answer",
+   "task": "dab-414",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__missing_sub_answer__qwen32b__revise__dab-734__r0.json",
+   "category": "exec_fail__missing_sub_answer",
+   "task": "dab-734",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__no_answer_printed__haiku55__revise__dab-554__r2.json",
+   "category": "exec_fail__no_answer_printed",
+   "task": "dab-554",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__no_answer_printed__qwen32b__revise__dab-450__r0.json",
+   "category": "exec_fail__no_answer_printed",
+   "task": "dab-450",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__no_answer_printed__qwen32b__revise__dab-725__r0.json",
+   "category": "exec_fail__no_answer_printed",
+   "task": "dab-725",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__no_answer_printed__qwen32b__revise__dab-214__r1.json",
+   "category": "exec_fail__no_answer_printed",
+   "task": "dab-214",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__no_script__haiku55__oneshot__dab-7__r0.json",
+   "category": "exec_fail__no_script",
+   "task": "dab-7",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__no_script__haiku55__oneshot__dab-142__r0.json",
+   "category": "exec_fail__no_script",
+   "task": "dab-142",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__no_script__haiku55__oneshot__dab-180__r0.json",
+   "category": "exec_fail__no_script",
+   "task": "dab-180",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__no_script__qwen32b__revise__dab-321__r2.json",
+   "category": "exec_fail__no_script",
+   "task": "dab-321",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__haiku55__oneshot__dab-219__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-219",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__haiku55__oneshot__dab-254__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-254",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__haiku55__oneshot__dab-550__r1.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-550",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__haiku55__revise__dab-219__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-219",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__haiku55__revise__dab-254__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-254",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__oneshot__dab-207__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-207",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__oneshot__dab-254__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-254",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__oneshot__dab-451__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-451",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__revise__dab-207__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-207",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__revise__dab-254__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-254",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__rounding_or_format__qwen32b__revise__dab-451__r0.json",
+   "category": "exec_fail__rounding_or_format",
+   "task": "dab-451",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__oneshot__dab-8__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-8",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__oneshot__dab-62__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-62",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__oneshot__dab-75__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-75",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__revise__dab-7__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-7",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__revise__dab-8__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-8",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__haiku55__revise__dab-14__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-14",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__oneshot__dab-8__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-8",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__oneshot__dab-27__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-27",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__oneshot__dab-56__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-56",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__revise__dab-8__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-8",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__revise__dab-14__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-14",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "exec_fail__wrong_value__qwen32b__revise__dab-62__r0.json",
+   "category": "exec_fail__wrong_value",
+   "task": "dab-62",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__haiku55__oneshot__dab-136__r0.json",
+   "category": "looks_right__crash",
+   "task": "dab-136",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__crash__haiku55__oneshot__dab-424__r0.json",
+   "category": "looks_right__crash",
+   "task": "dab-424",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__crash__haiku55__oneshot__dab-665__r1.json",
+   "category": "looks_right__crash",
+   "task": "dab-665",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__oneshot__dab-252__r0.json",
+   "category": "looks_right__crash",
+   "task": "dab-252",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__oneshot__dab-321__r0.json",
+   "category": "looks_right__crash",
+   "task": "dab-321",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__oneshot__dab-449__r0.json",
+   "category": "looks_right__crash",
+   "task": "dab-449",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__revise__dab-590__r1.json",
+   "category": "looks_right__crash",
+   "task": "dab-590",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__revise__dab-657__r1.json",
+   "category": "looks_right__crash",
+   "task": "dab-657",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__crash__qwen32b__revise__dab-309__r2.json",
+   "category": "looks_right__crash",
+   "task": "dab-309",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__haiku55__oneshot__dab-352__r0.json",
+   "category": "looks_right__different_value",
+   "task": "dab-352",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__different_value__haiku55__oneshot__dab-521__r0.json",
+   "category": "looks_right__different_value",
+   "task": "dab-521",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__different_value__haiku55__oneshot__dab-473__r2.json",
+   "category": "looks_right__different_value",
+   "task": "dab-473",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__different_value__haiku55__revise__dab-352__r2.json",
+   "category": "looks_right__different_value",
+   "task": "dab-352",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__oneshot__dab-473__r0.json",
+   "category": "looks_right__different_value",
+   "task": "dab-473",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__oneshot__dab-124__r2.json",
+   "category": "looks_right__different_value",
+   "task": "dab-124",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__oneshot__dab-352__r2.json",
+   "category": "looks_right__different_value",
+   "task": "dab-352",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__revise__dab-352__r0.json",
+   "category": "looks_right__different_value",
+   "task": "dab-352",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__revise__dab-378__r1.json",
+   "category": "looks_right__different_value",
+   "task": "dab-378",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__different_value__qwen32b__revise__dab-473__r1.json",
+   "category": "looks_right__different_value",
+   "task": "dab-473",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__library_defect__haiku55__oneshot__dab-658__r0.json",
+   "category": "looks_right__library_defect",
+   "task": "dab-658",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_right__library_defect__qwen32b__oneshot__dab-658__r1.json",
+   "category": "looks_right__library_defect",
+   "task": "dab-658",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__library_defect__qwen32b__oneshot__dab-33__r2.json",
+   "category": "looks_right__library_defect",
+   "task": "dab-33",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__prints_nothing__qwen32b__oneshot__dab-741__r1.json",
+   "category": "looks_right__prints_nothing",
+   "task": "dab-741",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__prints_nothing__qwen32b__revise__dab-741__r0.json",
+   "category": "looks_right__prints_nothing",
+   "task": "dab-741",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__prints_nothing__qwen32b__revise__dab-361__r1.json",
+   "category": "looks_right__prints_nothing",
+   "task": "dab-361",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__prints_nothing__qwen32b__revise__dab-219__r2.json",
+   "category": "looks_right__prints_nothing",
+   "task": "dab-219",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_right__rounding__haiku55__revise__dab-550__r0.json",
+   "category": "looks_right__rounding",
+   "task": "dab-550",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__no_stated__haiku55__oneshot__dab-757__r1.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-757",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__no_stated__haiku55__oneshot__dab-378__r2.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-378",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__no_stated__qwen32b__oneshot__dab-354__r0.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-354",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__no_stated__qwen32b__oneshot__dab-725__r1.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-725",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__no_stated__qwen32b__oneshot__dab-510__r2.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-510",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__no_stated__qwen32b__revise__dab-220__r0.json",
+   "category": "looks_wrong__no_stated",
+   "task": "dab-220",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__haiku55__oneshot__dab-0__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-0",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__stated_differs__haiku55__oneshot__dab-5__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-5",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__stated_differs__haiku55__oneshot__dab-6__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-6",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__stated_differs__haiku55__revise__dab-719__r1.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-719",
+   "arm": "revise",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__oneshot__dab-0__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-0",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__oneshot__dab-5__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-5",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__oneshot__dab-6__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-6",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__revise__dab-27__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-27",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__revise__dab-57__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-57",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_differs__qwen32b__revise__dab-321__r0.json",
+   "category": "looks_wrong__stated_differs",
+   "task": "dab-321",
+   "arm": "revise",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_format__haiku55__oneshot__dab-73__r0.json",
+   "category": "looks_wrong__stated_format",
+   "task": "dab-73",
+   "arm": "oneshot",
+   "model": "haiku55"
+  },
+  {
+   "file": "looks_wrong__stated_format__qwen32b__oneshot__dab-73__r0.json",
+   "category": "looks_wrong__stated_format",
+   "task": "dab-73",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_format__qwen32b__oneshot__dab-652__r0.json",
+   "category": "looks_wrong__stated_format",
+   "task": "dab-652",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_format__qwen32b__oneshot__dab-659__r0.json",
+   "category": "looks_wrong__stated_format",
+   "task": "dab-659",
+   "arm": "oneshot",
+   "model": "qwen32b"
+  },
+  {
+   "file": "looks_wrong__stated_format__qwen32b__revise__dab-663__r0.json",
+   "category": "looks_wrong__stated_format",
+   "task": "dab-663",
+   "arm": "revise",
+   "model": "qwen32b"
+  }
+ ]
+}

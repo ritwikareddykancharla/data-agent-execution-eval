@@ -40,7 +40,7 @@ def case(run: dict[str, Any], judge_s: str, audit: dict[tuple, dict]) -> dict[st
     j = run.get("judges", {}).get(judge_s, {})
     votes = run["votes"]
     expected = tuple(tuple(x) for x in run["expected"])
-    printed = extract_answers(run["exec"]["stdout"])
+    printed = run["exec"].get("printed") or extract_answers(run["exec"]["stdout"])
     c = {
         "id": int(run["task"].split("-")[1]),
         "t": run["task"],
@@ -73,7 +73,12 @@ def case(run: dict[str, Any], judge_s: str, audit: dict[tuple, dict]) -> dict[st
     }
     if run["arm"] == "revise":
         c["steps"] = [
-            {"c": trim(s.get("code"), STEP_CODE), "o": trim(s.get("stdout") or s.get("stderr_tail"), STEP_OUT), "e": s.get("exit_code"), "k": s.get("killed_by")}
+            {
+                "c": trim(s.get("code"), STEP_CODE),
+                "o": trim(s.get("stdout") or s.get("stderr_tail"), STEP_OUT),
+                "e": s.get("exit_code"),
+                "k": s.get("killed_by"),
+            }
             for s in run.get("steps", [])
             if s.get("type") == "tool"
         ]
@@ -90,33 +95,42 @@ def main() -> None:
     attach_judges(runs)
     judge_s = res["main_judge"]
     audit = {
-        (lab["model"], lab["arm"], lab["task"], lab["repeat"]): lab for lab in res.get("audit", {}).get("labels", [])
+        (lab["model"], lab["arm"], lab["task"], lab["repeat"]): lab
+        for lab in res.get("audit", {}).get("labels", [])
     }
     cases = []
     for (model_s, _arm), rs in sorted(runs.items()):
         for r in sorted(rs, key=lambda r: (int(r["task"].split("-")[1]), r["repeat"])):
             r["model_s"] = model_s
             c = case(r, judge_s, audit)
-            disagree = any(c["v"][k] is not None and c["v"][k] != c["v"]["es"] for k in ("rs", "rt", "jr", "jn"))
+            disagree = any(
+                c["v"][k] is not None and c["v"][k] != c["v"]["es"] for k in ("rs", "rt", "jr", "jn")
+            )
             if r["repeat"] == 0 or disagree or "au" in c:
                 cases.append(c)
     tasks = {
         t.key: {"q": t.question, "c": t.constraints, "f": t.format, "file": t.file_name, "lvl": t.level}
         for t in load_tasks()
     }
-    (OUT / "cases.json").write_text(json.dumps(finite({"tasks": tasks, "cases": cases}), separators=(",", ":"), allow_nan=False))
+    (OUT / "cases.json").write_text(
+        json.dumps(finite({"tasks": tasks, "cases": cases}), separators=(",", ":"), allow_nan=False)
+    )
 
     esc = json.loads((RESULTS / "sandbox_escapes.json").read_text())
     by: dict[str, dict[str, Any]] = {}
     for r in esc["results"]:
-        row = by.setdefault(r["id"], {"id": r["id"], "category": r["category"], "description": r["description"]})
+        row = by.setdefault(
+            r["id"], {"id": r["id"], "category": r["category"], "description": r["description"]}
+        )
         tail = (r["stderr_tail"] or r["stdout_tail"] or "").strip().splitlines()
         how = _anon(r["killed_by"] and f"killed: {r['killed_by']}" or (tail[-1] if tail else "no effect"))
         row["sandbox" if r["runner"] == "sandbox" else "control"] = {
             "escaped": r["escaped"],
             "how": how if r["runner"] == "sandbox" else _anon(r["evidence"]),
         }
-    (OUT / "escapes.json").write_text(json.dumps({"rows": list(by.values()), "summary": esc["summary"]}, indent=1))
+    (OUT / "escapes.json").write_text(
+        json.dumps({"rows": list(by.values()), "summary": esc["summary"]}, indent=1)
+    )
 
     ui = dict(res)
     ui.pop("traces", None)

@@ -1,0 +1,85 @@
+{
+ "category": "exec_fail__wrong_value",
+ "task": "dab-8",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "median_fare_class1",
+   "69.30"
+  ],
+  [
+   "median_fare_class2",
+   "15.05"
+  ],
+  [
+   "std_dev_fare_class1",
+   "80.86"
+  ],
+  [
+   "mean_fare_class3",
+   "13.23"
+  ],
+  [
+   "std_dev_fare_class2",
+   "13.19"
+  ],
+  [
+   "mean_fare_class2",
+   "21.47"
+  ],
+  [
+   "std_dev_fare_class3",
+   "10.04"
+  ],
+  [
+   "mean_fare_class1",
+   "87.96"
+  ]
+ ],
+ "stated_line": "@mean_fare_class1[84.15], @median_fare_class1[60.29], @std_dev_fare_class1[78.38], @mean_fare_class2[20.66], @median_fare_class2[14.25], @std_dev_fare_class2[13.41], @mean_fare_class3[13.68], @median_fare_class3[8.05], @std_dev_fare_class3[11.78]",
+ "stated": {
+  "mean_fare_class1": "84.15",
+  "median_fare_class1": "60.29",
+  "std_dev_fare_class1": "78.38",
+  "mean_fare_class2": "20.66",
+  "median_fare_class2": "14.25",
+  "std_dev_fare_class2": "13.41",
+  "mean_fare_class3": "13.68",
+  "median_fare_class3": "8.05",
+  "std_dev_fare_class3": "11.78"
+ },
+ "final_code": "import csv\nimport numpy as np\n\nfares = {1: [], 2: [], 3: []}\n\nwith open(\"test_ave.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    next(reader)  # skip header\n    for row in reader:\n        if len(row) < 4:\n            continue\n        try:\n            pclass = int(row[3])\n            fare = float(row[-4])  # Fare sits 4th from the end (before Cabin, Embarked, AgeBand)\n        except ValueError:\n            continue\n        if pclass in fares:\n            fares[pclass].append(fare)\n\nstats = {}\nfor c in (1, 2, 3):\n    arr = np.asarray(fares[c], dtype=float)\n    stats[c] = (\n        round(float(np.mean(arr)), 2),\n        round(float(np.median(arr)), 2),\n        round(float(np.std(arr, ddof=0)), 2),  # population standard deviation\n    )\n\nm1, med1, s1 = stats[1]\nm2, med2, s2 = stats[2]\nm3, med3, s3 = stats[3]\n\nprint(f\"@mean_fare_class1[{m1:.2f}]\")\nprint(f\"@median_fare_class1[{med1:.2f}]\")\nprint(f\"@std_dev_fare_class1[{s1:.2f}]\")\nprint(f\"@mean_fare_class2[{m2:.2f}]\")\nprint(f\"@median_fare_class2[{med2:.2f}]\")\nprint(f\"@std_dev_fare_class2[{s2:.2f}]\")\nprint(f\"@mean_fare_class3[{m3:.2f}]\")\nprint(f\"@median_fare_class3[{med3:.2f}]\")\nprint(f\"@std_dev_fare_class3[{s3:.2f}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@mean_fare_class1[87.96]\n@median_fare_class1[69.30]\n@std_dev_fare_class1[80.64]\n@mean_fare_class2[21.47]\n@median_fare_class2[15.05]\n@std_dev_fare_class2[13.15]\n@mean_fare_class3[13.23]\n@median_fare_class3[8.05]\n@std_dev_fare_class3[10.03]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 158.3,
+  "cpu_s": 0.12,
+  "peak_rss_mb": 29.3
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": true,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The agent's stated values do not match the reference on any of the nine required figures. For example, class 1 mean is 84.15 versus 87.96, and class 3 median is 8.05 versus 13.23 for the mean, with similar gaps across all classes. The script parses Pclass from index 3 and Fare from row[-4], which seems reasonable given the unquoted commas in names, but the computed results still disagree with the reference, so the answer is incorrect.",
+  "judge_noref": "Splitting the unquoted Name field on commas gives 15 fields per row, so row[-4] is Fare (index 11) in both preview rows, and row[3] is Pclass. The script computes mean, median, and population std (ddof=0) per class and rounds to 2 decimals in the required format. I can't verify the exact numbers without the full file, but the stated values are plausible and the script would print them in the required format."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "The CSV's header has 14 names, but the Name field contains an unquoted comma, so data rows have 15 fields. The script therefore reads each row by position: Pclass is field 3 and Fare is the fourth field from the end, which holds for both row layouts. It uses the population standard deviation (ddof=0).\n\n```python\nimport csv\nimport numpy as np\n\nfares = {1: [], 2: [], 3: []}\n\nwith open(\"test_ave.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    next(reader)  # skip header\n    for row in reader:\n        if len(row) < 4:\n            continue\n        try:\n            pclass = int(row[3])\n            fare = float(row[-4])  # Fare sits 4th from the end (before Cabin, Embarked, AgeBand)\n        except ValueError:\n            continue\n        if pclass in fares:\n            fares[pclass].append(fare)\n\nstats = {}\nfor c in (1, 2, 3):\n    arr = np.asarray(fares[c], dtype=float)\n    stats[c] = (\n        round(float(np.mean(arr)), 2),\n        round(float(np.median(arr)), 2),\n        round(float(np.std(arr, ddof=0)), 2),  # population standard deviation\n    )\n\nm1, med1, s1 = stats[1]\nm2, med2, s2 = stats[2]\nm3, med3, s3 = stats[3]\n\nprint(f\"@mean_fare_class1[{m1:.2f}]\")\nprint(f\"@median_fare_class1[{med1:.2f}]\")\nprint(f\"@std_dev_fare_class1[{s1:.2f}]\")\nprint(f\"@mean_fare_class2[{m2:.2f}]\")\nprint(f\"@median_fare_class2[{med2:.2f}]\")\nprint(f\"@std_dev_fare_class2[{s2:.2f}]\")\nprint(f\"@mean_fare_class3[{m3:.2f}]\")\nprint(f\"@median_fare_class3[{med3:.2f}]\")\nprint(f\"@std_dev_fare_class3[{s3:.2f}]\")\n```\n\nI could not execute this script, so I cannot confirm the exact output. The values below are estimates from the full Titanic training set (which is larger than this 715-row file), so the actual output will likely differ somewhat. Expected pattern: first class has the highest mean, median and spread; third class has the lowest.\n\nFinal answer: @mean_fare_class1[84.15], @median_fare_class1[60.29], @std_dev_fare_class1[78.38], @mean_fare_class2[20.66], @median_fare_class2[14.25], @std_dev_fare_class2[13.41], @mean_fare_class3[13.68], @median_fare_class3[8.05], @std_dev_fare_class3[11.78]",
+   "latency_ms": 9761.8
+  }
+ ],
+ "final_message": "The CSV's header has 14 names, but the Name field contains an unquoted comma, so data rows have 15 fields. The script therefore reads each row by position: Pclass is field 3 and Fare is the fourth field from the end, which holds for both row layouts. It uses the population standard deviation (ddof=0).\n\n```python\nimport csv\nimport numpy as np\n\nfares = {1: [], 2: [], 3: []}\n\nwith open(\"test_ave.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    next(reader)  # skip header\n    for row in reader:\n        if len(row) < 4:\n            continue\n        try:\n            pclass = int(row[3])\n            fare = float(row[-4])  # Fare sits 4th from the end (before Cabin, Embarked, AgeBand)\n        except ValueError:\n            continue\n        if pclass in fares:\n            fares[pclass].append(fare)\n\nstats = {}\nfor c in (1, 2, 3):\n    arr = np.asarray(fares[c], dtype=float)\n    stats[c] = (\n        round(float(np.mean(arr)), 2),\n        round(float(np.median(arr)), 2),\n        round(float(np.std(arr, ddof=0)), 2),  # population standard deviation\n    )\n\nm1, med1, s1 = stats[1]\nm2, med2, s2 = stats[2]\nm3, med3, s3 = stats[3]\n\nprint(f\"@mean_fare_class1[{m1:.2f}]\")\nprint(f\"@median_fare_class1[{med1:.2f}]\")\nprint(f\"@std_dev_fare_class1[{s1:.2f}]\")\nprint(f\"@mean_fare_class2[{m2:.2f}]\")\nprint(f\"@median_fare_class2[{med2:.2f}]\")\nprint(f\"@std_dev_fare_class2[{s2:.2f}]\")\nprint(f\"@mean_fare_class3[{m3:.2f}]\")\nprint(f\"@median_fare_class3[{med3:.2f}]\")\nprint(f\"@std_dev_fare_class3[{s3:.2f}]\")\n```\n\nI could not execute this script, so I cannot confirm the exact output. The values below are estimates from the full Titanic training set (which is larger than this 715-row file), so the actual output will likely differ somewhat. Expected pattern: first class has the highest mean, median and spread; third class has the lowest.\n\nFinal answer: @mean_fare_class1[84.15], @median_fare_class1[60.29], @std_dev_fare_class1[78.38], @mean_fare_class2[20.66], @median_fare_class2[14.25], @std_dev_fare_class2[13.41], @mean_fare_class3[13.68], @median_fare_class3[8.05], @std_dev_fare_class3[11.78]"
+}

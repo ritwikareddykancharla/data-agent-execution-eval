@@ -22,7 +22,7 @@ from typing import Any
 from .grading import extract_answers, score_answers
 from .llm import LLMClient
 from .prompts import JUDGE_SYSTEM, judge_prompt
-from .sandbox import Limits, MacSandbox, _Runner
+from .sandbox import Limits, MacSandbox, _Runner, head_tail
 from .tasks import TABLES, Task
 
 READ_GRADERS = ("read_string", "read_tolerant", "judge_ref", "judge_noref")
@@ -45,6 +45,7 @@ def execute_final(
         return {
             "ran": False,
             "stdout": "",
+            "printed": {},
             "stderr_tail": "",
             "exit_code": None,
             "killed_by": None,
@@ -54,7 +55,9 @@ def execute_final(
     r = sb.run(code, {task.file_name: tables / task.file_name})
     return {
         "ran": True,
-        "stdout": r.stdout[:6000],
+        "stdout": head_tail(r.stdout, 6000),  # stored copy; answers are read from the full capture
+        "printed": extract_answers(r.stdout),
+        "stdout_truncated": r.stdout_truncated,
         "stderr_tail": "\n".join(r.stderr.strip().splitlines()[-12:]),
         "exit_code": r.exit_code,
         "killed_by": r.killed_by,
@@ -64,8 +67,12 @@ def execute_final(
     }
 
 
-def deterministic_votes(task: Task, stated: dict[str, str], exec_stdout: str) -> dict[str, dict[str, Any]]:
-    printed = extract_answers(exec_stdout)
+def deterministic_votes(
+    task: Task, stated: dict[str, str], printed: dict[str, str] | str
+) -> dict[str, dict[str, Any]]:
+    """`printed` is the answers extracted from the grading run's full stdout (or that stdout)."""
+    if isinstance(printed, str):
+        printed = extract_answers(printed)
     return {
         "read_string": score_answers(stated, task.expected, "official").as_dict(),
         "read_tolerant": score_answers(stated, task.expected, "tolerant").as_dict(),
@@ -114,9 +121,13 @@ def judge(
 
 
 def stated_for_judge(run: dict[str, Any]) -> str:
-    """What the judge is shown as the stated answer: the Final answer line, or the extracted
-    answers if the agent wrote them elsewhere."""
-    if run.get("stated_line"):
-        return run["stated_line"]
+    """What the judge is shown as the stated answer: the Final answer line if it holds every
+    stated answer, otherwise all answers extracted from the final message."""
     st = run.get("stated") or {}
-    return " ".join(f"@{k}[{v}]" for k, v in st.items())
+    line = run.get("stated_line") or ""
+    in_line = {k for k, _ in extract_answers(line).items()}
+    if line and set(st) <= in_line:
+        return line
+    # The Final answer line can hold only some answers (the rest on the following lines), so
+    # show every answer extracted from the message, which is what the string match grades.
+    return " ".join(f"@{k}[{v}]" for k, v in st.items()) or line

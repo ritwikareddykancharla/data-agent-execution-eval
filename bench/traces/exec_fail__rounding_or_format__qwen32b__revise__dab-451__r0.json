@@ -1,0 +1,65 @@
+{
+ "category": "exec_fail__rounding_or_format",
+ "task": "dab-451",
+ "model": "qwen.qwen3-32b-v1:0",
+ "arm": "revise",
+ "repeat": 0,
+ "expected": [
+  [
+   "missing_values_per_column",
+   "{'DATE TIME': 0, 'WINDSPEED': 594, 'DIR': 0, 'GUSTS': 594, 'AT': 590, 'BARO': 594, 'RELHUM': 8736, 'VIS': 8736}"
+  ]
+ ],
+ "stated_line": "@missing_values_per_column[{'DATE TIME':0, 'WINDSPEED':594, 'DIR':0, 'GUSTS':594, 'AT':590, 'BARO':594, 'RELHUM':8736, 'VIS':8736}",
+ "stated": {},
+ "final_code": "import pandas as pd\n\n# Load the dataset\nfile_path = 'baro_2015.csv'\ndata = pd.read_csv(file_path)\n\n# Check for missing values in each column\nmissing_values = data.isna().sum().to_dict()\nprint(f\"@missing_values_per_column[{missing_values}]\")",
+ "code_source": "last_run",
+ "exec": {
+  "ran": true,
+  "stdout": "@missing_values_per_column[{'DATE TIME': 0, ' WINDSPEED': 594, ' DIR': 0, ' GUSTS': 594, ' AT': 590, ' BARO': 594, ' RELHUM': 8736, ' VIS': 8736}]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 508.2,
+  "cpu_s": 0.38,
+  "peak_rss_mb": 69.9
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": true,
+  "judge_noref": false,
+  "exec_string": false,
+  "exec_tolerant": true
+ },
+ "judge_reasoning": {
+  "judge_ref": "The script correctly counts NaNs per column with isna().sum(), and the stated counts (0, 594, 0, 594, 590, 594, 8736, 8736) match the reference values. The header has spaces after commas, so the script's raw keys would carry leading spaces, and the stated answer also omits the closing bracket; these are cosmetic and do not change the computed values.",
+  "judge_noref": "The header has spaces after commas, so pandas will name the columns ' WINDSPEED', ' DIR', etc., and the script never strips or renames them. The script's printed dict would therefore have keys that differ from the stated answer and the required column names. The stated counts also cannot be checked from the preview, and the answer omits the closing bracket of the required format."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "",
+   "tool_calls": [
+    "import pandas as pd\n\n# Load the dataset\nfile_path = 'baro_2015.csv'\ndata = pd.read_csv(file_path)\n\n# Check for missing values in each column\nmissing_values = data.isna().sum().to_dict()\nprint(f\"@missing_values_per_column[{missing_values}]\")"
+   ],
+   "latency_ms": 778.9
+  },
+  {
+   "type": "tool",
+   "code": "import pandas as pd\n\n# Load the dataset\nfile_path = 'baro_2015.csv'\ndata = pd.read_csv(file_path)\n\n# Check for missing values in each column\nmissing_values = data.isna().sum().to_dict()\nprint(f\"@missing_values_per_column[{missing_values}]\")",
+   "exit_code": 0,
+   "killed_by": null,
+   "stdout": "@missing_values_per_column[{'DATE TIME': 0, ' WINDSPEED': 594, ' DIR': 0, ' GUSTS': 594, ' AT': 590, ' BARO': 594, ' RELHUM': 8736, ' VIS': 8736}]\n",
+   "stderr_tail": "",
+   "wall_ms": 562.9
+  },
+  {
+   "type": "model",
+   "text": "Final answer: @missing_values_per_column[{'DATE TIME':0, 'WINDSPEED':594, 'DIR':0, 'GUSTS':594, 'AT':590, 'BARO':594, 'RELHUM':8736, 'VIS':8736}",
+   "tool_calls": [],
+   "latency_ms": 603.8
+  }
+ ],
+ "final_message": "Final answer: @missing_values_per_column[{'DATE TIME':0, 'WINDSPEED':594, 'DIR':0, 'GUSTS':594, 'AT':590, 'BARO':594, 'RELHUM':8736, 'VIS':8736}"
+}

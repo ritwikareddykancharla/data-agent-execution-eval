@@ -44,6 +44,15 @@ import psutil
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
 
 
+def head_tail(text: str, limit: int) -> str:
+    """Keep the first and last limit/2 characters. Answers are usually printed last, so cutting only
+    the end would drop them after a long printout."""
+    if len(text) <= limit:
+        return text
+    half = limit // 2
+    return f"{text[:half]}\n...[{len(text) - 2 * half} characters cut]...\n{text[-half:]}"
+
+
 @dataclass(frozen=True)
 class Limits:
     wall_s: float = 60.0
@@ -52,7 +61,7 @@ class Limits:
     file_mb: int = 64  # largest single file, including captured stdout/stderr
     disk_mb: int = 256  # total bytes written into the working directory
     nofile: int = 256
-    stdout_chars: int = 20_000  # kept for the record; the rest is cut
+    stdout_chars: int = 20_000  # kept: the first and last halves; the middle is cut
 
 
 @dataclass
@@ -122,18 +131,18 @@ def build_profile(workdir: str, python_reads: list[str], exe_chain: list[str]) -
         "(allow process-exec " + " ".join(f"(literal {q(e)})" for e in exe_chain) + ")",
         "(allow signal (target self))",
         "(allow sysctl-read)",
-        "(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))",
+        '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))',
         # system libraries, timezone data, locale
-        "(allow file-read* (literal \"/\") (subpath \"/System\")",
-        "  (subpath \"/usr/lib\") (subpath \"/usr/share\")",
-        "  (subpath \"/private/var/db/timezone\") (subpath \"/Library/Apple/System\")",
-        "  (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\")",
-        "  (literal \"/private/etc/localtime\") (literal \"/etc\") (literal \"/var\") (literal \"/tmp\"))",
+        '(allow file-read* (literal "/") (subpath "/System")',
+        '  (subpath "/usr/lib") (subpath "/usr/share")',
+        '  (subpath "/private/var/db/timezone") (subpath "/Library/Apple/System")',
+        '  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")',
+        '  (literal "/private/etc/localtime") (literal "/etc") (literal "/var") (literal "/tmp"))',
         "(allow file-read-metadata " + " ".join(f"(literal {q(m)})" for m in meta) + ")",
         "(allow file-read* " + " ".join(f"(subpath {q(p)})" for p in python_reads) + ")",
         f"(allow file-read* file-write* (subpath {q(workdir)}))",
-        "(allow file-write-data (literal \"/dev/null\"))",
-        "(allow file-ioctl (literal \"/dev/null\"))",
+        '(allow file-write-data (literal "/dev/null"))',
+        '(allow file-ioctl (literal "/dev/null"))',
     ]
     return "\n".join(lines) + "\n"
 
@@ -291,7 +300,7 @@ class _Runner:
             truncated = len(stdout) > lim.stdout_chars
             written = sorted(set(os.listdir(workdir)) - before)
             return ExecResult(
-                stdout=stdout[: lim.stdout_chars],
+                stdout=head_tail(stdout, lim.stdout_chars),
                 stderr=raw_err.decode("utf-8", errors="replace")[-lim.stdout_chars :],
                 exit_code=rc,
                 killed_by=killed[0] if killed else None,

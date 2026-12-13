@@ -1,0 +1,47 @@
+{
+ "category": "looks_wrong__no_stated",
+ "task": "dab-510",
+ "model": "qwen.qwen3-32b-v1:0",
+ "arm": "oneshot",
+ "repeat": 2,
+ "expected": [
+  [
+   "brand_with_highest_average_star_rating",
+   "Preferred Hotels & Resorts"
+  ]
+ ],
+ "stated_line": "@brand_with_highest_average_star_rating[Nightly",
+ "stated": {},
+ "final_code": "import pandas as pd\n\n# Load the data\nhotel_df = pd.read_csv(\"hotel_data.csv\")\n\n# Filter out hotels without a brand or without a star rating\nhotel_df = hotel_df.dropna(subset=[\"brand_name\", \"star_rating\"])\n\n# Only consider hotels with at least 100 reviews\nhotel_df = hotel_df[hotel_df[\"review_count\"] >= 100]\n\n# Count the number of hotels per brand\nbrand_hotel_counts = hotel_df.groupby(\"brand_name\").size().reset_index(name=\"hotel_count\")\n\n# Filter brands with at least 10 hotels\nbrands_with_min_10_hotels = brand_hotel_counts[brand_hotel_counts[\"hotel_count\"] >= 10][\"brand_name\"]\n\n# Filter the data to only include those brands\nfiltered_hotels = hotel_df[hotel_df[\"brand_name\"].isin(brands_with_min_10_hotels)]\n\n# Aggregate average star rating per brand\nbrand_star_avg = filtered_hotels.groupby(\"brand_name\").agg(\n    avg_star_rating=(\"star_rating\", \"mean\"),\n    hotel_count=(\"brand_name\", \"size\")\n).reset_index()\n\n# Sort first by average star rating (descending) and then by hotel count (descending) in case of a tie\nbrand_star_avg = brand_star_avg.sort_values(\n    by=[\"avg_star_rating\", \"hotel_count\"],\n    ascending=[False, False]\n)\n\n# Get the brand with the highest average star rating\nbrand_with_highest_avg = brand_star_avg.iloc[0][\"brand_name\"]\n\n# Print the result in the required format\nprint(f\"@brand_with_highest_average_star_rating[{brand_with_highest_avg}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@brand_with_highest_average_star_rating[Preferred Hotels & Resorts]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 1046.1,
+  "cpu_s": 0.57,
+  "peak_rss_mb": 69.3
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": false,
+  "exec_string": true,
+  "exec_tolerant": true
+ },
+ "judge_reasoning": {
+  "judge_ref": "The reference answer is Preferred Hotels & Resorts, but the agent's stated answer is 'Nightly', which is a different brand and is also truncated (missing the rest of the name and the closing bracket). The script would print the top brand by average rating, but the stated answer does not match the reference, so the answer is wrong regardless of the script.",
+  "judge_noref": "The script calls pd.read_csv on a file whose unquoted parent_brand_name values contain commas (e.g., 'Choice Hotels International, Inc.'), so rows have more fields than the 9-column header and pandas will likely raise a ParserError. The stated answer '@brand_with_highest_average_star_rating[Nightly' is also missing its closing bracket, so it does not match the script's required print format."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "```python\nimport pandas as pd\n\n# Load the data\nhotel_df = pd.read_csv(\"hotel_data.csv\")\n\n# Filter out hotels without a brand or without a star rating\nhotel_df = hotel_df.dropna(subset=[\"brand_name\", \"star_rating\"])\n\n# Only consider hotels with at least 100 reviews\nhotel_df = hotel_df[hotel_df[\"review_count\"] >= 100]\n\n# Count the number of hotels per brand\nbrand_hotel_counts = hotel_df.groupby(\"brand_name\").size().reset_index(name=\"hotel_count\")\n\n# Filter brands with at least 10 hotels\nbrands_with_min_10_hotels = brand_hotel_counts[brand_hotel_counts[\"hotel_count\"] >= 10][\"brand_name\"]\n\n# Filter the data to only include those brands\nfiltered_hotels = hotel_df[hotel_df[\"brand_name\"].isin(brands_with_min_10_hotels)]\n\n# Aggregate average star rating per brand\nbrand_star_avg = filtered_hotels.groupby(\"brand_name\").agg(\n    avg_star_rating=(\"star_rating\", \"mean\"),\n    hotel_count=(\"brand_name\", \"size\")\n).reset_index()\n\n# Sort first by average star rating (descending) and then by hotel count (descending) in case of a tie\nbrand_star_avg = brand_star_avg.sort_values(\n    by=[\"avg_star_rating\", \"hotel_count\"],\n    ascending=[False, False]\n)\n\n# Get the brand with the highest average star rating\nbrand_with_highest_avg = brand_star_avg.iloc[0][\"brand_name\"]\n\n# Print the result in the required format\nprint(f\"@brand_with_highest_average_star_rating[{brand_with_highest_avg}]\")\n```\n\nFinal answer: @brand_with_highest_average_star_rating[Nightly",
+   "latency_ms": 1327.6
+  }
+ ],
+ "final_message": "```python\nimport pandas as pd\n\n# Load the data\nhotel_df = pd.read_csv(\"hotel_data.csv\")\n\n# Filter out hotels without a brand or without a star rating\nhotel_df = hotel_df.dropna(subset=[\"brand_name\", \"star_rating\"])\n\n# Only consider hotels with at least 100 reviews\nhotel_df = hotel_df[hotel_df[\"review_count\"] >= 100]\n\n# Count the number of hotels per brand\nbrand_hotel_counts = hotel_df.groupby(\"brand_name\").size().reset_index(name=\"hotel_count\")\n\n# Filter brands with at least 10 hotels\nbrands_with_min_10_hotels = brand_hotel_counts[brand_hotel_counts[\"hotel_count\"] >= 10][\"brand_name\"]\n\n# Filter the data to only include those brands\nfiltered_hotels = hotel_df[hotel_df[\"brand_name\"].isin(brands_with_min_10_hotels)]\n\n# Aggregate average star rating per brand\nbrand_star_avg = filtered_hotels.groupby(\"brand_name\").agg(\n    avg_star_rating=(\"star_rating\", \"mean\"),\n    hotel_count=(\"brand_name\", \"size\")\n).reset_index()\n\n# Sort first by average star rating (descending) and then by hotel count (descending) in case of a tie\nbrand_star_avg = brand_star_avg.sort_values(\n    by=[\"avg_star_rating\", \"hotel_count\"],\n    ascending=[False, False]\n)\n\n# Get the brand with the highest average star rating\nbrand_with_highest_avg = brand_star_avg.iloc[0][\"brand_name\"]\n\n# Print the result in the required format\nprint(f\"@brand_with_highest_average_star_rating[{brand_with_highest_avg}]\")\n```\n\nFinal answer: @brand_with_highest_average_star_rating[Nightly"
+}

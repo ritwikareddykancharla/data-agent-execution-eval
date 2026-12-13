@@ -62,7 +62,11 @@ def append_jsonl(path: Path, rec: dict[str, Any]) -> None:
 
 def spent() -> float:
     total = 0.0
-    for p in list(RUNS.glob("*.jsonl")) + list(JUDGES.glob("*.jsonl")) + list((RESULTS / "pilot").rglob("*.jsonl")):
+    for p in (
+        list(RUNS.glob("*.jsonl"))
+        + list(JUDGES.rglob("*.jsonl"))
+        + list((RESULTS / "pilot").rglob("*.jsonl"))
+    ):
         for r in read_jsonl(p):
             total += float(r.get("cost_usd", 0.0))
     return total
@@ -88,14 +92,20 @@ def agent_job(task: Task, arm: str, client: LLMClient, repeat: int, max_runs: in
     run = run_agent(task, arm, client, repeat, sandbox=sb, max_runs=max_runs).as_dict()
     ex = execute_final(task, run["final_code"], sb)
     run["exec"] = ex
-    run["votes"] = deterministic_votes(task, run["stated"], ex["stdout"])
+    run["votes"] = deterministic_votes(task, run["stated"], ex["printed"])
     run["expected"] = [list(x) for x in task.expected]
     run["level"] = task.level
     return run
 
 
 def run_agents(
-    tasks: list[Task], models: list[str], arms: list[str], k: int, out_dir: Path, budget: Budget, max_runs: int
+    tasks: list[Task],
+    models: list[str],
+    arms: list[str],
+    k: int,
+    out_dir: Path,
+    budget: Budget,
+    max_runs: int,
 ) -> None:
     jobs = []
     for model in models:
@@ -156,7 +166,9 @@ def run_judges(
                     jobs.append((by_key[run["task"]], run, kind, out))
     print(f"{len(jobs)} judge calls to do with {judge_model}; spent ${budget.used:.3f}")
     with ThreadPoolExecutor(max_workers=int(os.getenv("DX_WORKERS", "6"))) as pool:
-        futs = {pool.submit(_guarded, budget, judge_job, t, run, client, kind): out for t, run, kind, out in jobs}
+        futs = {
+            pool.submit(_guarded, budget, judge_job, t, run, client, kind): out for t, run, kind, out in jobs
+        }
         for n, fut in enumerate(as_completed(futs), 1):
             rec = fut.result()
             if rec is None:

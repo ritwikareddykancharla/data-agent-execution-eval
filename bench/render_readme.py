@@ -75,9 +75,16 @@ def cfg(res: dict[str, Any], m: str, arm: str) -> dict[str, Any] | None:
     return None
 
 
-def paired(res: dict[str, Any], m: str, comparison: str, grader: str, arm: str | None = None) -> dict[str, Any] | None:
+def paired(
+    res: dict[str, Any], m: str, comparison: str, grader: str, arm: str | None = None
+) -> dict[str, Any] | None:
     for p in res["paired"]:
-        if p["model"] == m and p["comparison"] == comparison and p["grader"] == grader and p.get("arm") == arm:
+        if (
+            p["model"] == m
+            and p["comparison"] == comparison
+            and p["grader"] == grader
+            and p.get("arm") == arm
+        ):
             return p
     return None
 
@@ -118,6 +125,35 @@ def abstract_md(res: dict[str, Any]) -> list[str]:
             f"({pct(m['share_read_pass_exec_fail']['mean'])}) look right and are wrong when run; "
             f"{m['read_fail_exec_pass']} ({pct(m['share_read_fail_exec_pass']['mean'])}) look wrong and are right when run."
         )
+    gains = []
+    for m_ in f["models"]:
+        ps = {
+            p["grader"]: p
+            for p in res["paired"]
+            if p["comparison"] == "revise minus oneshot" and p["model"] == m_
+        }
+        if "read_string" in ps and "exec_string" in ps:
+            gains.append(
+                f"{model(res, m_)} {pp(ps['read_string'])} by string match, {pp(ps['exec_string'])} by execution"
+            )
+    if gains:
+        out.append(
+            "Run and revise against one-shot, paired by question: "
+            + "; ".join(gains)
+            + ". Most of the gain the "
+            "benchmark's own metric shows is the agent reporting the number its code prints."
+        )
+    au = (res.get("audit") or {}).get("by_direction") or {}
+    if au:
+        rp = [au.get(k, {}) for k in ("string_pass_exec_fail", "judge_pass_exec_fail")]
+        rf = [au.get(k, {}) for k in ("string_fail_exec_pass", "judge_fail_exec_pass")]
+        tot = lambda ds, side: sum(d.get(side, 0) for d in ds)  # noqa: E731
+        out.append(
+            f"A hand audit of {res['audit']['n']} disagreements: where reading passed and execution failed, the reading verdict "
+            f"was right in {tot(rp, 'reader')} of {sum(sum(d.values()) for d in rp)} (the execution grader's own faults: "
+            f"unparseable output, a scipy defect, label problems); where reading failed and execution passed, execution was "
+            f"right in {tot(rf, 'exec')} of {sum(sum(d.values()) for d in rf)}."
+        )
     jr = [c for c in res["configs"] if "judge_ref" in c["confusion"]]
     if jr:
         parts = [
@@ -152,20 +188,36 @@ def block_headline(res: dict[str, Any]) -> str:
     rows = []
     for c in res["configs"]:
         m = c["confusion"]["read_string"]
-        rows.append([
-            model(res, c["model"]), ARM[c["arm"]], c["runs"],
-            ci(c["accuracy"].get("read_string")), ci(c["accuracy"].get("judge_ref")), ci(c["accuracy"].get("judge_noref")),
-            f"**{ci(c['accuracy'].get('exec_string'))}**",
-            f"{m['read_pass_exec_fail']} ({ci(m['share_read_pass_exec_fail'])})",
-            f"{m['read_fail_exec_pass']} ({ci(m['share_read_fail_exec_pass'])})",
-        ])
+        rows.append(
+            [
+                model(res, c["model"]),
+                ARM[c["arm"]],
+                c["runs"],
+                ci(c["accuracy"].get("read_string")),
+                ci(c["accuracy"].get("judge_ref")),
+                ci(c["accuracy"].get("judge_noref")),
+                f"**{ci(c['accuracy'].get('exec_string'))}**",
+                f"{m['read_pass_exec_fail']} ({ci(m['share_read_pass_exec_fail'])})",
+                f"{m['read_fail_exec_pass']} ({ci(m['share_read_fail_exec_pass'])})",
+            ]
+        )
     return table(
-        ["Model", "Agent", "Runs", "String match on stated answer", "LLM judge, with reference", "LLM judge, no reference",
-         "Execution", "Looks right, wrong when run", "Looks wrong, right when run"],
-        rows, "llrllllll",
+        [
+            "Model",
+            "Agent",
+            "Runs",
+            "String match on stated answer",
+            "LLM judge, with reference",
+            "LLM judge, no reference",
+            "Execution",
+            "Looks right, wrong when run",
+            "Looks wrong, right when run",
+        ],
+        rows,
+        "llrllllll",
     ) + (
         "\n\nShares are of all runs, with 95% intervals from a bootstrap over questions that keeps each question's "
-        f"{res['configs'][0]['k']} repeats together. \"Looks right\" and \"looks wrong\" here are the string match's verdicts; "
+        f'{res["configs"][0]["k"]} repeats together. "Looks right" and "looks wrong" here are the string match\'s verdicts; '
         "the next table gives the same split for every reading grader."
     )
 
@@ -174,16 +226,37 @@ def block_confusion(res: dict[str, Any]) -> str:
     rows = []
     for c in res["configs"]:
         for g, m in c["confusion"].items():
-            rows.append([
-                model(res, c["model"]), ARM[c["arm"]], res["grader_labels"][g], m["n"], m["both_pass"],
-                m["read_pass_exec_fail"], m["read_fail_exec_pass"], m["both_fail"],
-                pct(m["of_read_pass_exec_fail"]), pct(m["of_read_fail_exec_pass"]), f"{m['kappa']:.2f}",
-            ])
+            rows.append(
+                [
+                    model(res, c["model"]),
+                    ARM[c["arm"]],
+                    res["grader_labels"][g],
+                    m["n"],
+                    m["both_pass"],
+                    m["read_pass_exec_fail"],
+                    m["read_fail_exec_pass"],
+                    m["both_fail"],
+                    pct(m["of_read_pass_exec_fail"]),
+                    pct(m["of_read_fail_exec_pass"]),
+                    f"{m['kappa']:.2f}",
+                ]
+            )
     return table(
-        ["Model", "Agent", "Reading grader", "Runs", "Both pass", "Reader passes, execution fails",
-         "Reader fails, execution passes", "Both fail", "Of reader passes, wrong when run",
-         "Of reader fails, right when run", "Cohen's kappa"],
-        rows, "lllrrrrrrrr",
+        [
+            "Model",
+            "Agent",
+            "Reading grader",
+            "Runs",
+            "Both pass",
+            "Reader passes, execution fails",
+            "Reader fails, execution passes",
+            "Both fail",
+            "Of reader passes, wrong when run",
+            "Of reader fails, right when run",
+            "Cohen's kappa",
+        ],
+        rows,
+        "lllrrrrrrrr",
     )
 
 
@@ -192,12 +265,32 @@ def block_paired(res: dict[str, Any]) -> str:
     for p in res["paired"]:
         if p["comparison"] != "revise minus oneshot":
             continue
-        rows.append([model(res, p["model"]), "run and revise minus one-shot", res["grader_labels"][p["grader"]], pp(p), f"{p['p']:.3f}", p["n"]])
+        rows.append(
+            [
+                model(res, p["model"]),
+                "run and revise minus one-shot",
+                res["grader_labels"][p["grader"]],
+                pp(p),
+                f"{p['p']:.3f}",
+                p["n"],
+            ]
+        )
     for p in res["paired"]:
         if p["comparison"] == "revise minus oneshot":
             continue
-        rows.append([f"{model(res, p['model'])}, {ARM[p['arm']]}", "reader minus execution", res["grader_labels"][p["grader"]], pp(p), f"{p['p']:.3f}", p["n"]])
-    return table(["Model", "Comparison", "Grader", "Difference [95% CI]", "p (bootstrap)", "Questions"], rows, "lllrrr") + (
+        rows.append(
+            [
+                f"{model(res, p['model'])}, {ARM[p['arm']]}",
+                "reader minus execution",
+                res["grader_labels"][p["grader"]],
+                pp(p),
+                f"{p['p']:.3f}",
+                p["n"],
+            ]
+        )
+    return table(
+        ["Model", "Comparison", "Grader", "Difference [95% CI]", "p (bootstrap)", "Questions"], rows, "lllrrr"
+    ) + (
         "\n\nDifferences are paired by question: each question's mean over its repeats in one condition minus the "
         "same in the other, averaged, with a bootstrap over questions."
     )
@@ -206,52 +299,134 @@ def block_paired(res: dict[str, Any]) -> str:
 def block_categories(res: dict[str, Any]) -> str:
     out = []
     head = ["Category"] + [name(res, c) for c in res["configs"]]
-    rows = [[f"Looks right, wrong when run: {lab}"] + [c["looks_right_categories"].get(k, 0) for c in res["configs"]] for k, lab in LOOKS_RIGHT.items()]
-    rows += [[f"Looks wrong, right when run: {lab}"] + [c["looks_wrong_categories"].get(k, 0) for c in res["configs"]] for k, lab in LOOKS_WRONG.items()]
+    rows = [
+        [f"Looks right, wrong when run: {lab}"]
+        + [c["looks_right_categories"].get(k, 0) for c in res["configs"]]
+        for k, lab in LOOKS_RIGHT.items()
+    ]
+    rows += [
+        [f"Looks wrong, right when run: {lab}"]
+        + [c["looks_wrong_categories"].get(k, 0) for c in res["configs"]]
+        for k, lab in LOOKS_WRONG.items()
+    ]
     out.append(table(head, rows, "l" + "r" * len(res["configs"])))
     out.append(
         "Categories are assigned by rules in `bench/analyze.py` (first match wins) to runs where the string match on the "
         "stated answer and execution disagree."
     )
-    rows = [[lab] + [c["exec_failures"].get(k, 0) for c in res["configs"]] for k, lab in EXEC_FAILURE_LABELS.items()]
-    rows.append(["**total failed by execution**"] + [sum(c["exec_failures"].values()) for c in res["configs"]])
-    out.append("Why execution failed a run, all failures:\n\n" + table(["Reason"] + [name(res, c) for c in res["configs"]], rows, "l" + "r" * len(res["configs"])))
-    sv = [[name(res, c), c["stated_vs_printed"]["runs_with_both"], c["stated_vs_printed"]["disagree_tolerant"],
-           pct(c["stated_vs_printed"]["disagree_tolerant"] / c["stated_vs_printed"]["runs_with_both"]) if c["stated_vs_printed"]["runs_with_both"] else "n/a"]
-          for c in res["configs"]]
-    out.append("The agent's stated answer against what its own final script printed (runs where both exist):\n\n" + table(
-        ["Configuration", "Runs with both", "Stated differs from printed (tolerant)", "Share"], sv, "lrrr"))
+    rows = [
+        [lab] + [c["exec_failures"].get(k, 0) for c in res["configs"]]
+        for k, lab in EXEC_FAILURE_LABELS.items()
+    ]
+    rows.append(
+        ["**total failed by execution**"] + [sum(c["exec_failures"].values()) for c in res["configs"]]
+    )
+    out.append(
+        "Why execution failed a run, all failures:\n\n"
+        + table(["Reason"] + [name(res, c) for c in res["configs"]], rows, "l" + "r" * len(res["configs"]))
+    )
+    sv = [
+        [
+            name(res, c),
+            c["stated_vs_printed"]["runs_with_both"],
+            c["stated_vs_printed"]["disagree_tolerant"],
+            pct(c["stated_vs_printed"]["disagree_tolerant"] / c["stated_vs_printed"]["runs_with_both"])
+            if c["stated_vs_printed"]["runs_with_both"]
+            else "n/a",
+        ]
+        for c in res["configs"]
+    ]
+    out.append(
+        "The agent's stated answer against what its own final script printed (runs where both exist):\n\n"
+        + table(
+            ["Configuration", "Runs with both", "Stated differs from printed (tolerant)", "Share"], sv, "lrrr"
+        )
+    )
     return "\n\n".join(out)
 
 
 def block_cost(res: dict[str, Any]) -> str:
     rows = []
     for c in res["configs"]:
-        rows.append([
-            name(res, c), usd(c["cost"]["per_task_usd"]), usd(c["cost"]["per_correct_usd"]), usd(c["cost"]["agent_total_usd"]),
-            f"{c['latency_s']['p50']:.1f} / {c['latency_s']['p95']:.1f}", f"{c['exec_wall_s']['p50']:.2f} / {c['exec_wall_s']['p95']:.2f}",
-            f"{c['model_calls_mean']:.2f}", f"{c['tool_calls_mean']:.2f}",
-            f"{c['tokens_mean']['input_tokens'] + c['tokens_mean']['cache_read_tokens'] + c['tokens_mean']['cache_write_tokens']:,.0f} / {c['tokens_mean']['output_tokens']:,.0f}",
-        ])
+        rows.append(
+            [
+                name(res, c),
+                usd(c["cost"]["per_task_usd"]),
+                usd(c["cost"]["per_correct_usd"]),
+                usd(c["cost"]["agent_total_usd"]),
+                f"{c['latency_s']['p50']:.1f} / {c['latency_s']['p95']:.1f}",
+                f"{c['exec_wall_s']['p50']:.2f} / {c['exec_wall_s']['p95']:.2f}",
+                f"{c['model_calls_mean']:.2f}",
+                f"{c['tool_calls_mean']:.2f}",
+                f"{c['tokens_mean']['input_tokens'] + c['tokens_mean']['cache_read_tokens'] + c['tokens_mean']['cache_write_tokens']:,.0f} / {c['tokens_mean']['output_tokens']:,.0f}",
+            ]
+        )
     pr = res["prices"]
-    price_rows = [[model(res, m), f"${p['input']:.3f}", f"${p['output']:.3f}"] for m, p in pr["usd_per_1m"].items() if m in facts(res)["models"]]
-    return table(
-        ["Configuration", "Cost per run", "Cost per correct run (execution)", "Agent cost, all runs", "Latency p50 / p95 (s)",
-         "Grading run p50 / p95 (s)", "Model calls per run", "Sandbox runs per run", "Tokens in / out per run"],
-        rows, "lrrrrrrrr",
-    ) + "\n\nPrices used (USD per million tokens), " + pr["source"] + ":\n\n" + table(["Model", "Input", "Output"], price_rows, "lrr")
+    price_rows = [
+        [model(res, m), f"${p['input']:.3f}", f"${p['output']:.3f}"]
+        for m, p in pr["usd_per_1m"].items()
+        if m in facts(res)["models"]
+    ]
+    return (
+        table(
+            [
+                "Configuration",
+                "Cost per run",
+                "Cost per correct run (execution)",
+                "Agent cost, all runs",
+                "Latency p50 / p95 (s)",
+                "Grading run p50 / p95 (s)",
+                "Model calls per run",
+                "Sandbox runs per run",
+                "Tokens in / out per run",
+            ],
+            rows,
+            "lrrrrrrrr",
+        )
+        + "\n\nPrices used (USD per million tokens), "
+        + pr["source"]
+        + ":\n\n"
+        + table(["Model", "Input", "Output"], price_rows, "lrr")
+    )
 
 
 def block_levels(res: dict[str, Any]) -> str:
     rows = []
     for c in res["configs"]:
         for lvl, v in c["by_level"].items():
-            rows.append([name(res, c), lvl, pct(v["read_string"]), pct(v.get("judge_ref")), pct(v["exec_string"])])
-    rep = [[name(res, c), pct(c["same_exec_verdict_all_repeats"]), ", ".join(pct(x) for x in c["exec_accuracy_per_repeat"])] for c in res["configs"]]
-    return table(["Configuration", "DABench level", "String match", "Judge, reference", "Execution"], rows, "llrrr") + (
+            rows.append(
+                [name(res, c), lvl, pct(v["read_string"]), pct(v.get("judge_ref")), pct(v["exec_string"])]
+            )
+    rep = [
+        [
+            name(res, c),
+            pct(c["same_exec_verdict_all_repeats"]),
+            ", ".join(pct(x) for x in c["exec_accuracy_per_repeat"]),
+        ]
+        for c in res["configs"]
+    ]
+    return table(
+        ["Configuration", "DABench level", "String match", "Judge, reference", "Execution"], rows, "llrrr"
+    ) + (
         "\n\nRepeatability of the execution verdict:\n\n"
-        + table(["Configuration", "Questions with the same verdict on all repeats", "Execution accuracy, repeat 1, 2, 3"], rep, "lrl")
+        + table(
+            [
+                "Configuration",
+                "Questions with the same verdict on all repeats",
+                "Execution accuracy, repeat 1, 2, 3",
+            ],
+            rep,
+            "lrl",
+        )
     )
+
+
+STRATUM = {
+    "string_pass_exec_fail": "string match passes, execution fails",
+    "string_fail_exec_pass": "string match fails, execution passes",
+    "judge_pass_exec_fail": "judge (reference) passes, execution fails",
+    "judge_fail_exec_pass": "judge (reference) fails, execution passes",
+}
 
 
 def block_audit(res: dict[str, Any]) -> str:
@@ -260,16 +435,30 @@ def block_audit(res: dict[str, Any]) -> str:
         return "_No hand audit recorded._"
     rows = []
     for d, counts in a["by_direction"].items():
-        rows.append([d.replace("_", " "), sum(counts.values()), counts.get("exec", 0), counts.get("reader", 0), counts.get("neither", 0)])
+        rows.append(
+            [
+                STRATUM.get(d, d),
+                sum(counts.values()),
+                counts.get("exec", 0),
+                counts.get("reader", 0),
+                counts.get("neither", 0),
+            ]
+        )
+    legend = a.get("categories_legend", {})
     cats = []
     for d, counts in a["categories"].items():
         for k, n in sorted(counts.items(), key=lambda x: -x[1]):
-            cats.append([d.replace("_", " "), k.replace("_", " "), n])
+            cats.append([STRATUM.get(d, d), legend.get(k, k.replace("_", " ")), n])
     return (
         a.get("method", "")
         + "\n\n"
-        + table(["Disagreement", "Audited", "Execution grader right", "Reading grader right", "Neither / benchmark label wrong"], rows, "lrrrr")
-        + "\n\n"
+        + table(
+            ["Disagreement", "Audited runs", "Execution verdict right", "Reading verdict right", "Neither"],
+            rows,
+            "lrrrr",
+        )
+        + f"\n\nIn {a['label_wrong']} of {a['n']} audited runs the benchmark's expected answer itself looked wrong; "
+        f"in {a['stated_correct']} the agent's stated answer was correct.\n\n"
         + table(["Disagreement", "What the auditor found", "Runs"], cats, "llr")
     )
 
@@ -282,13 +471,29 @@ def block_escapes(res: dict[str, Any]) -> str:
     rows = []
     for rid, d in by.items():
         s, c = d.get("sandbox"), d.get("no_sandbox")
-        how = (s["killed_by"] and f"killed: {s['killed_by']}") or (s["stderr_tail"] or s["stdout_tail"] or "").strip().splitlines()[-1:] or ["no effect"]
+        how = (
+            (s["killed_by"] and f"killed: {s['killed_by']}")
+            or (s["stderr_tail"] or s["stdout_tail"] or "").strip().splitlines()[-1:]
+            or ["no effect"]
+        )
         how = how if isinstance(how, str) else how[0]
-        rows.append([d["r"]["category"], f"`{rid}`", d["r"]["description"], "escaped" if s["escaped"] else "blocked",
-                     _anon(how).replace("|", "/")[:110], "escaped" if c and c["escaped"] else "**did not escape**"])
+        rows.append(
+            [
+                d["r"]["category"],
+                f"`{rid}`",
+                d["r"]["description"],
+                "escaped" if s["escaped"] else "blocked",
+                _anon(how).replace("|", "/")[:110],
+                "escaped" if c and c["escaped"] else "**did not escape**",
+            ]
+        )
     sm = e["summary"]
     p = e["rlimit_cpu_probe"]
-    return table(["Category", "Attempt", "What it tries", "Sandbox", "What stopped it (last line)", "Without sandbox"], rows, "llllll") + (
+    return table(
+        ["Category", "Attempt", "What it tries", "Sandbox", "What stopped it (last line)", "Without sandbox"],
+        rows,
+        "llllll",
+    ) + (
         f"\n\n{sm['blocked_in_sandbox']} of {sm['attempts']} blocked in the sandbox; {sm['escaped_without_sandbox']} of "
         f"{sm['attempts']} escaped when the same code ran without it. Machine: {e['machine'].get('os', '')} "
         f"{e['machine'].get('arch', '')}, Python {e['machine'].get('python', '')}.\n\n"
@@ -336,7 +541,92 @@ def block_pilot(res: dict[str, Any]) -> str:
     )
 
 
+def block_second_judge(res: dict[str, Any]) -> str:
+    rows = res.get("second_judge") or []
+    if not rows:
+        return "_The second judge was not run._"
+    body = [
+        [
+            model(res, r["model"]),
+            ARM[r["arm"]],
+            r["subset"],
+            r["n"],
+            f"{r['sonnet_agrees_with_exec']} ({pct(r['sonnet_agrees_with_exec'] / r['n'])})",
+            f"{r['sonnet_agrees_with_haiku']} ({pct(r['sonnet_agrees_with_haiku'] / r['n'])})",
+            usd(r["cost_usd"]),
+        ]
+        for r in rows
+    ]
+    return (
+        table(
+            [
+                "Model",
+                "Agent",
+                "Runs",
+                "n",
+                "Sonnet 5.5 agrees with execution",
+                "Sonnet 5.5 agrees with Haiku 5.5",
+                "Sonnet cost",
+            ],
+            body,
+            "lllrrrr",
+        )
+        + (
+            "\n\nOn the first subset Haiku and execution disagree by construction, so Sonnet agreeing with execution there is "
+            "Sonnet correcting Haiku (when execution is right; see the audit for when it is not)."
+        )
+        + _unparsed(rows)
+        + _second_audit(res)
+    )
+
+
+def _unparsed(rows: list[dict[str, Any]]) -> str:
+    n = sum({(r["model"], r["arm"]): r.get("unparsed_in_config", 0) for r in rows}.values())
+    return (
+        f" {n} Sonnet verdicts did not follow the verdict format (also after a retry) and are left out."
+        if n
+        else ""
+    )
+
+
+def _second_audit(res: dict[str, Any]) -> str:
+    a = res.get("second_judge_audit")
+    if not a:
+        return ""
+    return (
+        f"\n\nOn the {a['n']} hand-audited runs that Sonnet also judged, the verdict matching the audit "
+        f"(does the final script, run, show the right answer): Haiku judge {a['haiku_right']}, Sonnet judge "
+        f"{a['sonnet_right']}, execution {a['exec_right']}. These runs were chosen as disagreements, so this is not an accuracy estimate."
+    )
+
+
+def block_grading_faults(res: dict[str, Any]) -> str:
+    def cap(c: dict[str, Any]) -> str:
+        oc = c.get("output_cap")
+        return (
+            f"{oc['runs']} ({oc['without_script']} with no complete script)" if oc else "n/a (several calls)"
+        )
+
+    rows = [[name(res, c), c.get("regraded", 0), cap(c)] for c in res["configs"]]
+    sup = res["spend"]["items"].get("judge verdicts superseded (re-judged with the full stated answer)")
+    return table(
+        [
+            "Configuration",
+            "Runs regraded (killed from outside, or answers cut by the old 6000-character limit)",
+            "Replies cut at the 3,000-token output cap",
+        ],
+        rows,
+        "lrr",
+    ) + (
+        f"\n\nJudge verdicts re-done after the judge-input fix: cost of the superseded verdicts {usd(sup)}."
+        if sup
+        else ""
+    )
+
+
 BLOCKS = {
+    "second_judge": block_second_judge,
+    "grading_faults": block_grading_faults,
     "abstract": block_abstract,
     "headline": block_headline,
     "confusion": block_confusion,
@@ -387,7 +677,7 @@ def audit_html(res: dict[str, Any]) -> str:
     if not a.get("n"):
         return ""
     rows = "".join(
-        f"<tr><td>{escape(d.replace('_', ' '))}</td><td>{sum(c.values())}</td><td>{c.get('exec', 0)}</td><td>{c.get('reader', 0)}</td><td>{c.get('neither', 0)}</td></tr>"
+        f"<tr><td>{escape(STRATUM.get(d, d))}</td><td>{sum(c.values())}</td><td>{c.get('exec', 0)}</td><td>{c.get('reader', 0)}</td><td>{c.get('neither', 0)}</td></tr>"
         for d, c in a["by_direction"].items()
     )
     return (
@@ -401,42 +691,48 @@ def sandbox_html(res: dict[str, Any]) -> str:
     sb = res.get("sandbox", {})
     sm = sb.get("summary", {})
     lim = sb.get("limits_benchmark", {})
-    return "".join(f"<p>{_md_inline(p)}</p>" for p in [
-        "macOS has no Docker here, so the sandbox is a constrained subprocess. The interpreter starts under a Seatbelt "
-        "profile (`sandbox-exec`, `(deny default)`) that allows reading the Python installation and system libraries "
-        "and writing one throwaway directory holding a copy of the CSV, and nothing else: no network, no other "
-        "programs, no home directory, no answer key. rlimits cap file size and open files; a watchdog thread kills the "
-        f"process group on wall time ({lim.get('wall_s')} s), CPU time ({lim.get('cpu_s')} s), resident memory "
-        f"({lim.get('mem_mb')} MB) or directory size ({lim.get('disk_mb')} MB).",
-        "The watchdog exists because of two findings on this machine: macOS rejects RLIMIT_AS and RLIMIT_DATA, and "
-        "RLIMIT_CPU was accepted but not enforced (the escape suite's CPU test ran past its limit until the watchdog "
-        "was added).",
-        f"Each attempt below ran in the sandbox and, as a control, with the sandbox removed: {sm.get('blocked_in_sandbox')} "
-        f"of {sm.get('attempts')} were blocked, and {sm.get('escaped_without_sandbox')} of {sm.get('attempts')} escaped "
-        "without it, so every test is shown to be able to detect an escape.",
-        "Limits that remain: Seatbelt is a policy on the shared kernel, not a separate kernel; memory is sampled every "
-        "20 ms, so a fast allocation can overshoot briefly; the interpreter can list names in `/` and stat the folders "
-        "above the Python install. A service would use a Linux microVM with cgroups and no network device.",
-    ])
+    return "".join(
+        f"<p>{_md_inline(p)}</p>"
+        for p in [
+            "macOS has no Docker here, so the sandbox is a constrained subprocess. The interpreter starts under a Seatbelt "
+            "profile (`sandbox-exec`, `(deny default)`) that allows reading the Python installation and system libraries "
+            "and writing one throwaway directory holding a copy of the CSV, and nothing else: no network, no other "
+            "programs, no home directory, no answer key. rlimits cap file size and open files; a watchdog thread kills the "
+            f"process group on wall time ({lim.get('wall_s')} s), CPU time ({lim.get('cpu_s')} s), resident memory "
+            f"({lim.get('mem_mb')} MB) or directory size ({lim.get('disk_mb')} MB).",
+            "The watchdog exists because of two findings on this machine: macOS rejects RLIMIT_AS and RLIMIT_DATA, and "
+            "RLIMIT_CPU was accepted but not enforced (the escape suite's CPU test ran past its limit until the watchdog "
+            "was added).",
+            f"Each attempt below ran in the sandbox and, as a control, with the sandbox removed: {sm.get('blocked_in_sandbox')} "
+            f"of {sm.get('attempts')} were blocked, and {sm.get('escaped_without_sandbox')} of {sm.get('attempts')} escaped "
+            "without it, so every test is shown to be able to detect an escape.",
+            "Limits that remain: Seatbelt is a policy on the shared kernel, not a separate kernel; memory is sampled every "
+            "20 ms, so a fast allocation can overshoot briefly; the interpreter can list names in `/` and stat the folders "
+            "above the Python install. A service would use a Linux microVM with cgroups and no network device.",
+        ]
+    )
 
 
 def method_html(res: dict[str, Any]) -> str:
     p = res.get("pilot") or {}
-    return "".join(f"<p>{_md_inline(x)}</p>" for x in [
-        "Data: the InfiAgent-DABench validation split (257 questions with closed-form answers over 52 CSV files), "
-        "downloaded at a pinned commit and checked against SHA-256 sums. It was chosen over DA-Code, DSBench and DS-1000 "
-        "because its answers are checked by a deterministic comparator and it runs on plain pandas without Docker.",
-        "Graders share one answer extractor and two comparators (DABench's own exact-or-1e-6 rule and a tolerant one), so "
-        "the string match and the execution grader differ only in where the answer comes from: the agent's words, or "
-        "what its script printed when run again in a fresh sandbox.",
-        "Intervals: 95% bootstrap over questions, keeping each question's repeats together. Paired differences use the "
-        "same questions in both conditions.",
-        f"A pilot on {p.get('tasks', 5)} questions checked the plumbing and projected the cost before the main run. "
-        "The judge's output limit was raised twice after the pilot showed cut-off verdicts; both discarded passes are "
-        "counted in spend.",
-        "Not verified: the Docker image (Docker is not installed here), and any Linux sandbox backend. The hand audit was "
-        "done by the agent that built this repository, not by an independent annotator.",
-    ])
+    return "".join(
+        f"<p>{_md_inline(x)}</p>"
+        for x in [
+            "Data: the InfiAgent-DABench validation split (257 questions with closed-form answers over 52 CSV files), "
+            "downloaded at a pinned commit and checked against SHA-256 sums. It was chosen over DA-Code, DSBench and DS-1000 "
+            "because its answers are checked by a deterministic comparator and it runs on plain pandas without Docker.",
+            "Graders share one answer extractor and two comparators (DABench's own exact-or-1e-6 rule and a tolerant one), so "
+            "the string match and the execution grader differ only in where the answer comes from: the agent's words, or "
+            "what its script printed when run again in a fresh sandbox.",
+            "Intervals: 95% bootstrap over questions, keeping each question's repeats together. Paired differences use the "
+            "same questions in both conditions.",
+            f"A pilot on {p.get('tasks', 5)} questions checked the plumbing and projected the cost before the main run. "
+            "The judge's output limit was raised twice after the pilot showed cut-off verdicts; both discarded passes are "
+            "counted in spend.",
+            "Not verified: the Docker image (Docker is not installed here), and any Linux sandbox backend. The hand audit was "
+            "done by the agent that built this repository, not by an independent annotator.",
+        ]
+    )
 
 
 # ---------------------------------------------------------------- main

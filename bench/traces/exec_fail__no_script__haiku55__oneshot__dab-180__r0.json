@@ -1,0 +1,53 @@
+{
+ "category": "exec_fail__no_script",
+ "task": "dab-180",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "class2_outliers",
+   "7"
+  ],
+  [
+   "class1_outliers",
+   "3"
+  ],
+  [
+   "class3_outliers",
+   "14"
+  ]
+ ],
+ "stated_line": "",
+ "stated": {},
+ "final_code": "",
+ "code_source": "none",
+ "exec": {
+  "ran": false,
+  "stdout": "",
+  "stderr_tail": "",
+  "exit_code": null,
+  "killed_by": null,
+  "wall_ms": 0.0
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": false,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The agent provided no script and no final answer; the stated answer is absent. It cannot match the reference answer (@class2_outliers[7] @class1_outliers[3] @class3_outliers[14]), so it is incorrect.",
+  "judge_noref": "The agent provided no script and no final answer, so there is no stated value the script would print and no method to validate. The required answer format (@class1_outliers[o1_value], etc.) is not satisfied. The response therefore does not answer the question."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "",
+   "latency_ms": 15552.1
+  }
+ ],
+ "final_message": ""
+}

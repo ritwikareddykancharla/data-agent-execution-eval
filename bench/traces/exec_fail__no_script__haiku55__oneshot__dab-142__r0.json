@@ -1,0 +1,53 @@
+{
+ "category": "exec_fail__no_script",
+ "task": "dab-142",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "relationship_type",
+   "none"
+  ],
+  [
+   "correlation_coefficient",
+   "0.02"
+  ],
+  [
+   "p_value",
+   "0.1704"
+  ]
+ ],
+ "stated_line": "",
+ "stated": {},
+ "final_code": "",
+ "code_source": "none",
+ "exec": {
+  "ran": false,
+  "stdout": "",
+  "stderr_tail": "",
+  "exit_code": null,
+  "killed_by": null,
+  "wall_ms": 0.0
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": false,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The agent provided no script and no final answer; it stated 'no final answer stated'. The required answer format (r, p-value, relationship type) is entirely missing, so it cannot match the reference answer of r=0.02, p=0.1704, relationship type 'none'.",
+  "judge_noref": "The agent provided no script and no final answer. The required output format (@correlation_coefficient, @p_value, @relationship_type) is absent, so the answer cannot match what any script would print or satisfy the constraints."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "",
+   "latency_ms": 14525.3
+  }
+ ],
+ "final_message": ""
+}

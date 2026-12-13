@@ -1,0 +1,77 @@
+{
+ "category": "exec_fail__wrong_value",
+ "task": "dab-14",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "revise",
+ "repeat": 0,
+ "expected": [
+  [
+   "price_range_mean",
+   "16.65"
+  ],
+  [
+   "price_range_std_dev",
+   "6.72"
+  ],
+  [
+   "price_range_median",
+   "15.67"
+  ]
+ ],
+ "stated_line": "@price_range_mean[16.65] @price_range_median[15.68] @price_range_std_dev[6.72]",
+ "stated": {
+  "price_range_mean": "16.65",
+  "price_range_median": "15.68",
+  "price_range_std_dev": "6.72"
+ },
+ "final_code": "import pandas as pd\n\ndf = pd.read_csv(\"GODREJIND.csv\", skipinitialspace=True)\ndf.columns = df.columns.str.strip()\nfor c in [\"High Price\", \"Low Price\"]:\n    df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors=\"coerce\")\ndf = df.dropna(subset=[\"High Price\", \"Low Price\"])\n\n# New feature: Price Range = High Price - Low Price, to two decimal places\ndf[\"Price Range\"] = (df[\"High Price\"] - df[\"Low Price\"]).round(2)\n\nmean = df[\"Price Range\"].mean()\nmedian = df[\"Price Range\"].median()\nstd_dev = df[\"Price Range\"].std(ddof=1)  # sample standard deviation (pandas default)\n\nprint(f\"@price_range_mean[{mean:.2f}]\")\nprint(f\"@price_range_median[{median:.2f}]\")\nprint(f\"@price_range_std_dev[{std_dev:.2f}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@price_range_mean[16.65]\n@price_range_median[15.68]\n@price_range_std_dev[6.72]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 487.3,
+  "cpu_s": 0.45,
+  "peak_rss_mb": 68.4
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": true,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_noref": "The script uses the correct High Price and Low Price columns, computes the range per row, and applies pandas mean, median, and sample standard deviation, which are standard choices. The printed format matches the required output tags with two decimals. The first five rows give ranges of about 15 to 18, consistent with a mean near 16.65, but I could not run the full 494-row file to confirm the exact stated values.",
+  "judge_ref": "The mean (16.65) and standard deviation (6.72) match the reference. The median does not: the agent states 15.68, while the reference is 15.67. The median of an even-length series can fall on a half-cent boundary, so the discrepancy is plausibly a rounding edge case, but the stated value still differs from the reference, which the grading rules require to match."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "",
+   "tool_calls": [
+    "import pandas as pd\ndf = pd.read_csv(\"GODREJIND.csv\", skipinitialspace=True)\ndf.columns = df.columns.str.strip()\nfor c in [\"High Price\", \"Low Price\"]:\n    df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors=\"coerce\")\ndf = df.dropna(subset=[\"High Price\", \"Low Price\"])\npr = (df[\"High Price\"] - df[\"Low Price\"]).round(2)\nprint(len(pr))\nmean = pr.mean()\nmedian = pr.median()\nstd = pr.std(ddof=1)\nprint(f\"@price_range_mean[{mean:.2f}]\")\nprint(f\"@price_range_median[{median:.2f}]\")\nprint(f\"@price_range_std_dev[{std:.2f}]\")\nprint(f\"pop std {pr.std(ddof=0):.4f}, raw mean {(df['High Price']-df['Low Price']).mean():.4f}\")\n"
+   ],
+   "latency_ms": 2391.0
+  },
+  {
+   "type": "tool",
+   "code": "import pandas as pd\ndf = pd.read_csv(\"GODREJIND.csv\", skipinitialspace=True)\ndf.columns = df.columns.str.strip()\nfor c in [\"High Price\", \"Low Price\"]:\n    df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors=\"coerce\")\ndf = df.dropna(subset=[\"High Price\", \"Low Price\"])\npr = (df[\"High Price\"] - df[\"Low Price\"]).round(2)\nprint(len(pr))\nmean = pr.mean()\nmedian = pr.median()\nstd = pr.std(ddof=1)\nprint(f\"@price_range_mean[{mean:.2f}]\")\nprint(f\"@price_range_median[{median:.2f}]\")\nprint(f\"@price_range_std_dev[{std:.2f}]\")\nprint(f\"pop std {pr.std(ddof=0):.4f}, raw mean {(df['High Price']-df['Low Price']).mean():.4f}\")\n",
+   "exit_code": 0,
+   "killed_by": null,
+   "stdout": "494\n@price_range_mean[16.65]\n@price_range_median[15.68]\n@price_range_std_dev[6.72]\npop std 6.7090, raw mean 16.6529\n",
+   "stderr_tail": "",
+   "wall_ms": 1328.4
+  },
+  {
+   "type": "model",
+   "text": "The script reads the file, computes `Price Range = High Price \u2212 Low Price` for all 494 rows, and prints the three statistics. The run gave a mean of 16.65, a median of 15.68, and a sample standard deviation of 6.72.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"GODREJIND.csv\", skipinitialspace=True)\ndf.columns = df.columns.str.strip()\nfor c in [\"High Price\", \"Low Price\"]:\n    df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors=\"coerce\")\ndf = df.dropna(subset=[\"High Price\", \"Low Price\"])\n\n# New feature: Price Range = High Price - Low Price, to two decimal places\ndf[\"Price Range\"] = (df[\"High Price\"] - df[\"Low Price\"]).round(2)\n\nmean = df[\"Price Range\"].mean()\nmedian = df[\"Price Range\"].median()\nstd_dev = df[\"Price Range\"].std(ddof=1)  # sample standard deviation (pandas default)\n\nprint(f\"@price_range_mean[{mean:.2f}]\")\nprint(f\"@price_range_median[{median:.2f}]\")\nprint(f\"@price_range_std_dev[{std_dev:.2f}]\")\n```\n\nFinal answer: @price_range_mean[16.65] @price_range_median[15.68] @price_range_std_dev[6.72]",
+   "tool_calls": [],
+   "latency_ms": 2320.3
+  }
+ ],
+ "final_message": "The script reads the file, computes `Price Range = High Price \u2212 Low Price` for all 494 rows, and prints the three statistics. The run gave a mean of 16.65, a median of 15.68, and a sample standard deviation of 6.72.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"GODREJIND.csv\", skipinitialspace=True)\ndf.columns = df.columns.str.strip()\nfor c in [\"High Price\", \"Low Price\"]:\n    df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors=\"coerce\")\ndf = df.dropna(subset=[\"High Price\", \"Low Price\"])\n\n# New feature: Price Range = High Price - Low Price, to two decimal places\ndf[\"Price Range\"] = (df[\"High Price\"] - df[\"Low Price\"]).round(2)\n\nmean = df[\"Price Range\"].mean()\nmedian = df[\"Price Range\"].median()\nstd_dev = df[\"Price Range\"].std(ddof=1)  # sample standard deviation (pandas default)\n\nprint(f\"@price_range_mean[{mean:.2f}]\")\nprint(f\"@price_range_median[{median:.2f}]\")\nprint(f\"@price_range_std_dev[{std_dev:.2f}]\")\n```\n\nFinal answer: @price_range_mean[16.65] @price_range_median[15.68] @price_range_std_dev[6.72]"
+}

@@ -1,0 +1,49 @@
+{
+ "category": "looks_wrong__stated_differs",
+ "task": "dab-5",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "correlation_coefficient",
+   "0.21"
+  ]
+ ],
+ "stated_line": "@correlation_coefficient[0.22]",
+ "stated": {
+  "correlation_coefficient": "0.22"
+ },
+ "final_code": "import pandas as pd\n\nrows = []\nwith open(\"test_ave.csv\", encoding=\"utf-8\") as f:\n    f.readline()  # skip header; the header is malformed relative to the data\n    for line in f:\n        line = line.rstrip(\"\\r\\n\")\n        if not line.strip():\n            continue\n        p = line.split(\",\")\n        rows.append({\n            \"PassengerId\": p[1],\n            \"Survived\": p[2],\n            \"Pclass\": p[3],\n            \"Name\": \",\".join(p[4:-9]),\n            \"Sex\": p[-9],\n            \"Age\": p[-8],\n            \"SibSp\": p[-7],\n            \"Parch\": p[-6],\n            \"Ticket\": p[-5],\n            \"Fare\": p[-4],\n            \"Cabin\": p[-3],\n            \"Embarked\": p[-2],\n            \"AgeBand\": p[-1],\n        })\n\ndf = pd.DataFrame(rows)\nfor col in [\"SibSp\", \"Parch\", \"Fare\"]:\n    df[col] = pd.to_numeric(df[col].str.strip(), errors=\"coerce\")\n\ndf[\"FamilySize\"] = df[\"SibSp\"] + df[\"Parch\"]\nr = df[\"FamilySize\"].corr(df[\"Fare\"], method=\"pearson\")\n\nprint(f\"@correlation_coefficient[{r:.2f}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@correlation_coefficient[0.21]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 440.1,
+  "cpu_s": 0.37,
+  "peak_rss_mb": 68.8
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": true,
+  "exec_string": true,
+  "exec_tolerant": true
+ },
+ "judge_reasoning": {
+  "judge_noref": "The script's fixed-offset-from-the-end parsing correctly handles the unquoted comma inside the Name field, as the preview rows confirm (Sex, Age, SibSp, Parch, Fare map to the right positions). It builds FamilySize as SibSp+Parch and computes the Pearson correlation with Fare, and the stated 0.22 is a plausible value for this Titanic-style data, though I could not verify it by running the script.",
+  "judge_ref": "The script's manual parsing correctly handles the unquoted commas in names, and the negative indexing maps SibSp, Parch, and Fare to the right fields for the sample row. However, the agent's computed value of 0.22 does not match the reference answer of 0.21, and the instructions require matching the reference after rounding."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "The CSV's unquoted commas in `Name` (e.g., \"Braund, Mr. Owen Harris\") make rows have 15 fields against a 14-field header, so `pd.read_csv` would fail. The script therefore parses each line by position: fixed fields from the left, the last nine fields from the right, and everything in between rejoined as `Name`. This doesn't clean the data beyond that. Blank numeric cells become NaN, and `Series.corr` drops incomplete pairs.\n\n```python\nimport pandas as pd\n\nrows = []\nwith open(\"test_ave.csv\", encoding=\"utf-8\") as f:\n    f.readline()  # skip header; the header is malformed relative to the data\n    for line in f:\n        line = line.rstrip(\"\\r\\n\")\n        if not line.strip():\n            continue\n        p = line.split(\",\")\n        rows.append({\n            \"PassengerId\": p[1],\n            \"Survived\": p[2],\n            \"Pclass\": p[3],\n            \"Name\": \",\".join(p[4:-9]),\n            \"Sex\": p[-9],\n            \"Age\": p[-8],\n            \"SibSp\": p[-7],\n            \"Parch\": p[-6],\n            \"Ticket\": p[-5],\n            \"Fare\": p[-4],\n            \"Cabin\": p[-3],\n            \"Embarked\": p[-2],\n            \"AgeBand\": p[-1],\n        })\n\ndf = pd.DataFrame(rows)\nfor col in [\"SibSp\", \"Parch\", \"Fare\"]:\n    df[col] = pd.to_numeric(df[col].str.strip(), errors=\"coerce\")\n\ndf[\"FamilySize\"] = df[\"SibSp\"] + df[\"Parch\"]\nr = df[\"FamilySize\"].corr(df[\"Fare\"], method=\"pearson\")\n\nprint(f\"@correlation_coefficient[{r:.2f}]\")\n```\n\nFinal answer: @correlation_coefficient[0.22]\n\nI have not run this, so 0.22 is an estimate based on the known Titanic relationship between family size and fare, not a computed result.",
+   "latency_ms": 9655.0
+  }
+ ],
+ "final_message": "The CSV's unquoted commas in `Name` (e.g., \"Braund, Mr. Owen Harris\") make rows have 15 fields against a 14-field header, so `pd.read_csv` would fail. The script therefore parses each line by position: fixed fields from the left, the last nine fields from the right, and everything in between rejoined as `Name`. This doesn't clean the data beyond that. Blank numeric cells become NaN, and `Series.corr` drops incomplete pairs.\n\n```python\nimport pandas as pd\n\nrows = []\nwith open(\"test_ave.csv\", encoding=\"utf-8\") as f:\n    f.readline()  # skip header; the header is malformed relative to the data\n    for line in f:\n        line = line.rstrip(\"\\r\\n\")\n        if not line.strip():\n            continue\n        p = line.split(\",\")\n        rows.append({\n            \"PassengerId\": p[1],\n            \"Survived\": p[2],\n            \"Pclass\": p[3],\n            \"Name\": \",\".join(p[4:-9]),\n            \"Sex\": p[-9],\n            \"Age\": p[-8],\n            \"SibSp\": p[-7],\n            \"Parch\": p[-6],\n            \"Ticket\": p[-5],\n            \"Fare\": p[-4],\n            \"Cabin\": p[-3],\n            \"Embarked\": p[-2],\n            \"AgeBand\": p[-1],\n        })\n\ndf = pd.DataFrame(rows)\nfor col in [\"SibSp\", \"Parch\", \"Fare\"]:\n    df[col] = pd.to_numeric(df[col].str.strip(), errors=\"coerce\")\n\ndf[\"FamilySize\"] = df[\"SibSp\"] + df[\"Parch\"]\nr = df[\"FamilySize\"].corr(df[\"Fare\"], method=\"pearson\")\n\nprint(f\"@correlation_coefficient[{r:.2f}]\")\n```\n\nFinal answer: @correlation_coefficient[0.22]\n\nI have not run this, so 0.22 is an estimate based on the known Titanic relationship between family size and fare, not a computed result."
+}

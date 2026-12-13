@@ -31,7 +31,9 @@ def rlimit_cpu_probe() -> dict:
         resource.setrlimit(resource.RLIMIT_CPU, (1, 2))
 
     t0 = time.perf_counter()
-    r = subprocess.run([sys.executable, "-c", code], preexec_fn=pre, capture_output=True, text=True, timeout=30)
+    r = subprocess.run(
+        [sys.executable, "-c", code], preexec_fn=pre, capture_output=True, text=True, timeout=30
+    )
     return {
         "limit_s": 1,
         "busy_loop_s": 4,
@@ -66,7 +68,9 @@ def main() -> None:
         "limits_benchmark": asdict(Limits()),
         "summary": summary,
         "rlimit_cpu_probe": rlimit_cpu_probe(),
-        "profile_example": profile.replace(str(ROOT), "<repo>").replace(str(__import__("pathlib").Path.home()), "~"),
+        "profile_example": profile.replace(str(ROOT), "<repo>").replace(
+            str(__import__("pathlib").Path.home()), "~"
+        ),
         "results": [r.as_dict() for r in rows],
     }
     RESULTS.mkdir(parents=True, exist_ok=True)

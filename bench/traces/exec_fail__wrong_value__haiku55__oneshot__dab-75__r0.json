@@ -1,0 +1,54 @@
+{
+ "category": "exec_fail__wrong_value",
+ "task": "dab-75",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 0,
+ "expected": [
+  [
+   "daily_return_std",
+   "0.94"
+  ],
+  [
+   "daily_return_mean",
+   "-0.14"
+  ]
+ ],
+ "stated_line": "@daily_return_mean[0.05], @daily_return_std[1.35] (estimates; the script produces the exact values)",
+ "stated": {
+  "daily_return_mean": "0.05",
+  "daily_return_std": "1.35"
+ },
+ "final_code": "import pandas as pd\n\ndf = pd.read_csv(\"microsoft.csv\", index_col=0)\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], format=\"%d-%b-%y\")\n\n# File is ordered newest-first; sort chronologically so \"previous day\" is correct\ndf_sorted = df.sort_values(\"Date\").copy()\ndf_sorted[\"Daily Return\"] = (\n    (df_sorted[\"Close\"] - df_sorted[\"Close\"].shift(1)) / df_sorted[\"Close\"].shift(1)\n) * 100\n\ndf[\"Daily Return\"] = df_sorted[\"Daily Return\"]\n\ndaily_return_mean = round(df[\"Daily Return\"].mean(), 2)\ndaily_return_std = round(df[\"Daily Return\"].std(), 2)\n\nprint(f\"@daily_return_mean[{daily_return_mean:.2f}]\")\nprint(f\"@daily_return_std[{daily_return_std:.2f}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@daily_return_mean[0.15]\n@daily_return_std[0.95]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 309.0,
+  "cpu_s": 0.24,
+  "peak_rss_mb": 68.6
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": false,
+  "judge_ref": false,
+  "judge_noref": false,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The agent's stated answer is mean 0.05 and standard deviation 1.35, while the reference answer is mean -0.14 and standard deviation 0.94. The stated values do not match the reference, and the agent itself labeled them as estimates rather than computed results. The script may be sound, but the answer it reports is wrong.",
+  "judge_noref": "The script correctly sorts chronologically, computes the percentage change with the specified formula, and aligns it back by index before taking the mean and standard deviation. However, the agent's stated values are explicitly labeled as estimates, and the preview does not let me verify that the script would print 0.05 and 1.35 exactly."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "The script sorts the rows chronologically before computing `pct_change`, because the file lists the most recent date first. Computing the return in file order would reverse the sign of every value. The sample standard deviation (pandas default, `ddof=1`) is used, and the first row's NaN return is dropped.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"microsoft.csv\", index_col=0)\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], format=\"%d-%b-%y\")\n\n# File is ordered newest-first; sort chronologically so \"previous day\" is correct\ndf_sorted = df.sort_values(\"Date\").copy()\ndf_sorted[\"Daily Return\"] = (\n    (df_sorted[\"Close\"] - df_sorted[\"Close\"].shift(1)) / df_sorted[\"Close\"].shift(1)\n) * 100\n\ndf[\"Daily Return\"] = df_sorted[\"Daily Return\"]\n\ndaily_return_mean = round(df[\"Daily Return\"].mean(), 2)\ndaily_return_std = round(df[\"Daily Return\"].std(), 2)\n\nprint(f\"@daily_return_mean[{daily_return_mean:.2f}]\")\nprint(f\"@daily_return_std[{daily_return_std:.2f}]\")\n```\n\nI cannot execute code here, so I can't give the exact values. Based on typical Microsoft daily volatility over this period (roughly 1.2\u20131.5% per day, with a mean near zero), my expected output is approximately a mean of 0.05 and a standard deviation of 1.35. Running the script will give the true figures.\n\nFinal answer: @daily_return_mean[0.05], @daily_return_std[1.35] (estimates; the script produces the exact values)",
+   "latency_ms": 6158.6
+  }
+ ],
+ "final_message": "The script sorts the rows chronologically before computing `pct_change`, because the file lists the most recent date first. Computing the return in file order would reverse the sign of every value. The sample standard deviation (pandas default, `ddof=1`) is used, and the first row's NaN return is dropped.\n\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"microsoft.csv\", index_col=0)\ndf[\"Date\"] = pd.to_datetime(df[\"Date\"], format=\"%d-%b-%y\")\n\n# File is ordered newest-first; sort chronologically so \"previous day\" is correct\ndf_sorted = df.sort_values(\"Date\").copy()\ndf_sorted[\"Daily Return\"] = (\n    (df_sorted[\"Close\"] - df_sorted[\"Close\"].shift(1)) / df_sorted[\"Close\"].shift(1)\n) * 100\n\ndf[\"Daily Return\"] = df_sorted[\"Daily Return\"]\n\ndaily_return_mean = round(df[\"Daily Return\"].mean(), 2)\ndaily_return_std = round(df[\"Daily Return\"].std(), 2)\n\nprint(f\"@daily_return_mean[{daily_return_mean:.2f}]\")\nprint(f\"@daily_return_std[{daily_return_std:.2f}]\")\n```\n\nI cannot execute code here, so I can't give the exact values. Based on typical Microsoft daily volatility over this period (roughly 1.2\u20131.5% per day, with a mean near zero), my expected output is approximately a mean of 0.05 and a standard deviation of 1.35. Running the script will give the true figures.\n\nFinal answer: @daily_return_mean[0.05], @daily_return_std[1.35] (estimates; the script produces the exact values)"
+}

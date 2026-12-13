@@ -20,6 +20,7 @@ from functools import lru_cache
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -105,6 +106,7 @@ def app_factory() -> FastAPI:
             "detail": votes,
         }
 
+    app.add_middleware(GZipMiddleware, minimum_size=1024)
     if UI.exists():
         app.mount("/ui", StaticFiles(directory=UI), name="ui")
 

@@ -1,0 +1,49 @@
+{
+ "category": "looks_right__different_value",
+ "task": "dab-473",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 2,
+ "expected": [
+  [
+   "outliers",
+   ""
+  ]
+ ],
+ "stated_line": "@outliers[] (unverified: I could not run this script, so the result depends on the full 190-row file, and I have not confirmed that it is empty)",
+ "stated": {
+  "outliers": ""
+ },
+ "final_code": "import pandas as pd\n\n# utf-8-sig strips the byte-order mark that precedes the \"LOCATION\" header\ndf = pd.read_csv(\"oecd_education_spending.csv\", encoding=\"utf-8-sig\")\n\n# Coerce to numeric and drop nulls; dropna keeps the original row index (0-based data rows)\nvalues = pd.to_numeric(df[\"Value\"], errors=\"coerce\").dropna()\n\nq1 = values.quantile(0.25)\nq3 = values.quantile(0.75)\niqr = q3 - q1\nlower_bound = q1 - 1.5 * iqr\nupper_bound = q3 + 1.5 * iqr\n\nmask = (values < lower_bound) | (values > upper_bound)\noutlier_rows = sorted(int(i) for i in values.index[mask])\n\nprint(f\"@outliers[{outlier_rows}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@outliers[[]]\n",
+  "stderr_tail": "",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 452.0,
+  "cpu_s": 0.4,
+  "peak_rss_mb": 67.7
+ },
+ "votes": {
+  "read_string": true,
+  "read_tolerant": true,
+  "judge_ref": true,
+  "judge_noref": false,
+  "exec_string": false,
+  "exec_tolerant": false
+ },
+ "judge_reasoning": {
+  "judge_ref": "The reference answer is @outliers[], and the agent's stated answer matches it. The script applies the IQR rule (Q1/Q3 with 1.5*IQR bounds) to the numeric Value column after dropping nulls, keeps the 0-based data-row index, and prints the required format, so it computes what the question asks. The agent's note that it could not run the script is a hedge, but the answer and the logic both check out.",
+  "judge_noref": "The script's IQR logic and 0-based index handling are sound, but the agent admits it never ran the script and guessed an empty result for the full 190-row file. The preview shows only PC_GDP rows, and OECD files often mix measures with different scales, so an empty list is not verified and may not match what the script prints."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "```python\nimport pandas as pd\n\n# utf-8-sig strips the byte-order mark that precedes the \"LOCATION\" header\ndf = pd.read_csv(\"oecd_education_spending.csv\", encoding=\"utf-8-sig\")\n\n# Coerce to numeric and drop nulls; dropna keeps the original row index (0-based data rows)\nvalues = pd.to_numeric(df[\"Value\"], errors=\"coerce\").dropna()\n\nq1 = values.quantile(0.25)\nq3 = values.quantile(0.75)\niqr = q3 - q1\nlower_bound = q1 - 1.5 * iqr\nupper_bound = q3 + 1.5 * iqr\n\nmask = (values < lower_bound) | (values > upper_bound)\noutlier_rows = sorted(int(i) for i in values.index[mask])\n\nprint(f\"@outliers[{outlier_rows}]\")\n```\n\nFinal answer: @outliers[] (unverified: I could not run this script, so the result depends on the full 190-row file, and I have not confirmed that it is empty)",
+   "latency_ms": 5358.9
+  }
+ ],
+ "final_message": "```python\nimport pandas as pd\n\n# utf-8-sig strips the byte-order mark that precedes the \"LOCATION\" header\ndf = pd.read_csv(\"oecd_education_spending.csv\", encoding=\"utf-8-sig\")\n\n# Coerce to numeric and drop nulls; dropna keeps the original row index (0-based data rows)\nvalues = pd.to_numeric(df[\"Value\"], errors=\"coerce\").dropna()\n\nq1 = values.quantile(0.25)\nq3 = values.quantile(0.75)\niqr = q3 - q1\nlower_bound = q1 - 1.5 * iqr\nupper_bound = q3 + 1.5 * iqr\n\nmask = (values < lower_bound) | (values > upper_bound)\noutlier_rows = sorted(int(i) for i in values.index[mask])\n\nprint(f\"@outliers[{outlier_rows}]\")\n```\n\nFinal answer: @outliers[] (unverified: I could not run this script, so the result depends on the full 190-row file, and I have not confirmed that it is empty)"
+}

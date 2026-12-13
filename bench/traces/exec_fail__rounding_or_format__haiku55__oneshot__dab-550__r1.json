@@ -1,0 +1,59 @@
+{
+ "category": "exec_fail__rounding_or_format",
+ "task": "dab-550",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "oneshot",
+ "repeat": 1,
+ "expected": [
+  [
+   "distribution_type",
+   "\"Non-Normal\""
+  ],
+  [
+   "min_max_scaler_scale",
+   "\"0-1\""
+  ],
+  [
+   "missing_values_handled",
+   "\"Yes\""
+  ]
+ ],
+ "stated_line": "@missing_values_handled[Yes] @min_max_scaler_scale[0-1] @distribution_type[Non-Normal]",
+ "stated": {
+  "missing_values_handled": "Yes",
+  "min_max_scaler_scale": "0-1",
+  "distribution_type": "Non-Normal"
+ },
+ "final_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nfrom scipy.stats import skew, kurtosis\n\ndf = pd.read_csv(\"abalone.csv\")\n\n# Column names as they appear in the file\nnum_cols = [\"Length\", \"Diameter\", \"Height\", \"Whole weight\", \"Shucked weight\",\n            \"Viscera weight\", \"Shell weight\"]\n\n# 1. Handle missing values: fill numeric columns with their column median\nmissing_before = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nfor col in num_cols + [\"Rings\"]:\n    if df[col].isna().any():\n        df[col] = df[col].fillna(df[col].median())\nmissing_after = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nmissing_handled = \"Yes\" if missing_after == 0 else \"No\"\n\n# 2. Min-max scaling to [0, 1]\nscaler = MinMaxScaler(feature_range=(0, 1))\nscaled = pd.DataFrame(scaler.fit_transform(df[num_cols]), columns=num_cols)\nmn, mx = scaled.min().min(), scaled.max().max()\nscale_range = \"0-1\" if (np.isclose(mn, 0) and np.isclose(mx, 1)) else f\"{mn:.0f}-{mx:.0f}\"\n\n# 3. Distribution analysis via skewness and kurtosis (excess kurtosis)\nnormal_flags = []\nfor col in num_cols:\n    x = scaled[col].values\n    s = skew(x)\n    k = kurtosis(x, fisher=True)\n    is_normal = (-0.5 <= s <= 0.5) and (-2 <= k <= 2)\n    normal_flags.append(is_normal)\n\ndistribution_type = \"Normal\" if all(normal_flags) else \"Non-Normal\"\n\nprint(f\"@missing_values_handled[{missing_handled}]\")\nprint(f\"@min_max_scaler_scale[{scale_range}]\")\nprint(f\"@distribution_type[{distribution_type}]\")",
+ "code_source": "final_message",
+ "exec": {
+  "ran": true,
+  "stdout": "@missing_values_handled[Yes]\n@min_max_scaler_scale[0-1]\n@distribution_type[Non-Normal]\n",
+  "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+  "exit_code": 0,
+  "killed_by": null,
+  "wall_ms": 1703.4,
+  "cpu_s": 1.58,
+  "peak_rss_mb": 139.3
+ },
+ "votes": {
+  "read_string": false,
+  "read_tolerant": true,
+  "judge_ref": true,
+  "judge_noref": true,
+  "exec_string": false,
+  "exec_tolerant": true
+ },
+ "judge_reasoning": {
+  "judge_ref": "The script fills missing values with column medians, scales the seven columns with sklearn's MinMaxScaler to (0, 1), and checks skewness and excess kurtosis per column, labeling the data Non-Normal if any column fails. The column names match the header, and the stated answer (Yes, 0-1, Non-Normal) matches the reference. Abalone variables such as Length are clearly left-skewed (skewness beyond -0.5), so the Non-Normal label is consistent with the computation.",
+  "judge_noref": "Min-max scaling is linear, so skewness and kurtosis are unchanged from the raw columns. Length's skewness is about -0.64 in the standard abalone data, outside the [-0.5, 0.5] band, so the script's all-variables check yields Non-Normal. The script prints Yes (no missing values remain), 0-1 (scaled min and max are 0 and 1), and Non-Normal, matching the stated answer."
+ },
+ "steps": [
+  {
+   "type": "model",
+   "text": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nfrom scipy.stats import skew, kurtosis\n\ndf = pd.read_csv(\"abalone.csv\")\n\n# Column names as they appear in the file\nnum_cols = [\"Length\", \"Diameter\", \"Height\", \"Whole weight\", \"Shucked weight\",\n            \"Viscera weight\", \"Shell weight\"]\n\n# 1. Handle missing values: fill numeric columns with their column median\nmissing_before = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nfor col in num_cols + [\"Rings\"]:\n    if df[col].isna().any():\n        df[col] = df[col].fillna(df[col].median())\nmissing_after = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nmissing_handled = \"Yes\" if missing_after == 0 else \"No\"\n\n# 2. Min-max scaling to [0, 1]\nscaler = MinMaxScaler(feature_range=(0, 1))\nscaled = pd.DataFrame(scaler.fit_transform(df[num_cols]), columns=num_cols)\nmn, mx = scaled.min().min(), scaled.max().max()\nscale_range = \"0-1\" if (np.isclose(mn, 0) and np.isclose(mx, 1)) else f\"{mn:.0f}-{mx:.0f}\"\n\n# 3. Distribution analysis via skewness and kurtosis (excess kurtosis)\nnormal_flags = []\nfor col in num_cols:\n    x = scaled[col].values\n    s = skew(x)\n    k = kurtosis(x, fisher=True)\n    is_normal = (-0.5 <= s <= 0.5) and (-2 <= k <= 2)\n    normal_flags.append(is_normal)\n\ndistribution_type = \"Normal\" if all(normal_flags) else \"Non-Normal\"\n\nprint(f\"@missing_values_handled[{missing_handled}]\")\nprint(f\"@min_max_scaler_scale[{scale_range}]\")\nprint(f\"@distribution_type[{distribution_type}]\")\n```\n\nFinal answer: @missing_values_handled[Yes] @min_max_scaler_scale[0-1] @distribution_type[Non-Normal]",
+   "latency_ms": 6896.0
+  }
+ ],
+ "final_message": "```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nfrom scipy.stats import skew, kurtosis\n\ndf = pd.read_csv(\"abalone.csv\")\n\n# Column names as they appear in the file\nnum_cols = [\"Length\", \"Diameter\", \"Height\", \"Whole weight\", \"Shucked weight\",\n            \"Viscera weight\", \"Shell weight\"]\n\n# 1. Handle missing values: fill numeric columns with their column median\nmissing_before = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nfor col in num_cols + [\"Rings\"]:\n    if df[col].isna().any():\n        df[col] = df[col].fillna(df[col].median())\nmissing_after = int(df[num_cols + [\"Rings\"]].isna().sum().sum())\nmissing_handled = \"Yes\" if missing_after == 0 else \"No\"\n\n# 2. Min-max scaling to [0, 1]\nscaler = MinMaxScaler(feature_range=(0, 1))\nscaled = pd.DataFrame(scaler.fit_transform(df[num_cols]), columns=num_cols)\nmn, mx = scaled.min().min(), scaled.max().max()\nscale_range = \"0-1\" if (np.isclose(mn, 0) and np.isclose(mx, 1)) else f\"{mn:.0f}-{mx:.0f}\"\n\n# 3. Distribution analysis via skewness and kurtosis (excess kurtosis)\nnormal_flags = []\nfor col in num_cols:\n    x = scaled[col].values\n    s = skew(x)\n    k = kurtosis(x, fisher=True)\n    is_normal = (-0.5 <= s <= 0.5) and (-2 <= k <= 2)\n    normal_flags.append(is_normal)\n\ndistribution_type = \"Normal\" if all(normal_flags) else \"Non-Normal\"\n\nprint(f\"@missing_values_handled[{missing_handled}]\")\nprint(f\"@min_max_scaler_scale[{scale_range}]\")\nprint(f\"@distribution_type[{distribution_type}]\")\n```\n\nFinal answer: @missing_values_handled[Yes] @min_max_scaler_scale[0-1] @distribution_type[Non-Normal]"
+}
