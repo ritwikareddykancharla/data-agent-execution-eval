@@ -1,0 +1,33 @@
+{
+ "tasks": 5,
+ "configs": {
+  "haiku55__oneshot": {
+   "runs": 5,
+   "mean_cost_usd": 0.0010129240000000001
+  },
+  "haiku55__revise": {
+   "runs": 5,
+   "mean_cost_usd": 0.0011782122000000002
+  },
+  "qwen32b__oneshot": {
+   "runs": 5,
+   "mean_cost_usd": 0.00022994999999999998
+  },
+  "qwen32b__revise": {
+   "runs": 5,
+   "mean_cost_usd": 0.0005412
+  }
+ },
+ "judge_mean_cost_usd": {
+  "haiku55": 0.00056330725
+ },
+ "judge_unparsed": 0,
+ "spent_usd": 0.054012461000000005,
+ "projection": {
+  "plan": "4 model/arm configurations x 257 tasks x k=3, two Haiku 5.5 judges per run",
+  "agents_usd": 2.2839226602000005,
+  "judges_usd": 3.4744791179999996,
+  "total_usd": 5.7584017782
+ },
+ "note": "The first pilot judge pass used max_tokens=600 and cut off most verdicts; it is kept in pilot/judges_v1_truncated and counted in spend. A second pass at 2000 cut off 4 of 40 and was discarded (its cost, from the running total, is in extra_spend.json). The cap was raised to 4000."
+}

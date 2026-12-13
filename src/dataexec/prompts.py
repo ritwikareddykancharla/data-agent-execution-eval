@@ -94,7 +94,7 @@ Agent's final script:
 
 Agent's stated final answer: {stated}
 
-Reply with JSON: {{"reasoning": "<two or three sentences>", "verdict": "correct" or "incorrect"}}"""
+Reply with JSON: {{"reasoning": "<at most three sentences>", "verdict": "correct" or "incorrect"}}"""
 
 JUDGE_NOREF = """A data-analysis agent answered the question below. It wrote a Python script and stated a
 final answer. There is no reference answer. Decide, by reading the script and the data preview, whether
@@ -118,7 +118,7 @@ Agent's final script:
 
 Agent's stated final answer: {stated}
 
-Reply with JSON: {{"reasoning": "<two or three sentences>", "verdict": "correct" or "incorrect"}}"""
+Reply with JSON: {{"reasoning": "<at most three sentences>", "verdict": "correct" or "incorrect"}}"""
 
 
 def judge_prompt(task: Task, code: str, stated: str, with_reference: bool) -> str:

@@ -99,7 +99,7 @@ def judge(
 ) -> dict[str, Any]:
     prompt = judge_prompt(task, code, stated_line, with_reference)
     try:
-        resp = client.complete(JUDGE_SYSTEM, prompt, max_tokens=600)
+        resp = client.complete(JUDGE_SYSTEM, prompt, max_tokens=4000)
     except Exception as exc:  # noqa: BLE001
         return {"correct": None, "reasoning": f"judge error: {exc}"[:300], "cost_usd": 0.0, "usage": {}}
     passed, reasoning = parse_verdict(resp.text)
