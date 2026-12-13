@@ -29,7 +29,7 @@
  "exec": {
   "ran": true,
   "stdout": "Length: skewness=-0.640, kurtosis=0.063, normal=False\nDiameter: skewness=-0.609, kurtosis=-0.047, normal=False\nHeight: skewness=3.128, kurtosis=75.933, normal=False\nWhole weight: skewness=0.531, kurtosis=-0.025, normal=False\nShucked weight: skewness=0.719, kurtosis=0.593, normal=False\nViscera weight: skewness=0.592, kurtosis=0.082, normal=False\nShell weight: skewness=0.621, kurtosis=0.530, normal=False\nMissing values before handling: 0\n@missing_values_handled[Yes]\n@min_max_scaler_scale[0-1]\n@distribution_type[Non-Normal]\n",
-  "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+  "stderr_tail": "/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
   "exit_code": 0,
   "killed_by": null,
   "wall_ms": 2154.9,
@@ -63,7 +63,7 @@
    "exit_code": 0,
    "killed_by": null,
    "stdout": "(4177, 9)\n{'Sex': 0, 'Length': 0, 'Diameter': 0, 'Height': 0, 'Whole weight': 0, 'Shucked weight': 0, 'Viscera weight': 0, 'Shell weight': 0, 'Rings': 0}\n{'Length': 0, 'Diameter': 0, 'Height': 0, 'Whole weight': 0, 'Shucked weight': 0, 'Viscera weight': 0, 'Shell weight': 0}\n[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]\nLength -0.64 0.063\nDiameter -0.609 -0.047\nHeight 3.128 75.933\nWhole weight 0.531 -0.025\nShucked weight 0.719 0.593\nViscera weight 0.592 0.082\nShell weight 0.621 0.53\n",
-   "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+   "stderr_tail": "/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
    "wall_ms": 3208.0
   },
   {

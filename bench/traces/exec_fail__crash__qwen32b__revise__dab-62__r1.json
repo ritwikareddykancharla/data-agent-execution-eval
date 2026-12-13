@@ -25,7 +25,7 @@
  "exec": {
   "ran": true,
   "stdout": "",
-  "stderr_tail": "  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/generic.py\", line 6434, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/accessor.py\", line 231, in __get__\n    return self._accessor(obj)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 194, in __init__\n    self._inferred_dtype = self._validate(data)\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 248, in _validate\n    raise AttributeError(\nAttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?",
+  "stderr_tail": "  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/generic.py\", line 6434, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/accessor.py\", line 231, in __get__\n    return self._accessor(obj)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 194, in __init__\n    self._inferred_dtype = self._validate(data)\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 248, in _validate\n    raise AttributeError(\nAttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?",
   "exit_code": 1,
   "killed_by": null,
   "wall_ms": 574.8,
@@ -59,7 +59,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "    return self._accessor(obj)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 194, in __init__\n    self._inferred_dtype = self._validate(data)\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 248, in _validate\n    raise AttributeError(\nAttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?",
+   "stderr_tail": "    return self._accessor(obj)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 194, in __init__\n    self._inferred_dtype = self._validate(data)\n                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/strings/accessor.py\", line 248, in _validate\n    raise AttributeError(\nAttributeError: Can only use .str accessor with string values, not floating. Did you mean: 'std'?",
    "wall_ms": 377.0
   },
   {

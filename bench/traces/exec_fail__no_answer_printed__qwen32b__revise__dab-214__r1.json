@@ -59,7 +59,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "    neg_length_corr = calculate_pearson('neg', 'length')\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-vjwubzmv/main.py\", line 12, in calculate_pearson\n    corr, _ = pearsonr(df_abc[column1], df_abc[column2])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/scipy/stats/_stats_py.py\", line 4696, in pearsonr\n    raise ValueError('`x` and `y` must have length at least 2.')\nValueError: `x` and `y` must have length at least 2.",
+   "stderr_tail": "    neg_length_corr = calculate_pearson('neg', 'length')\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-vjwubzmv/main.py\", line 12, in calculate_pearson\n    corr, _ = pearsonr(df_abc[column1], df_abc[column2])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/scipy/stats/_stats_py.py\", line 4696, in pearsonr\n    raise ValueError('`x` and `y` must have length at least 2.')\nValueError: `x` and `y` must have length at least 2.",
    "wall_ms": 1405.0
   },
   {

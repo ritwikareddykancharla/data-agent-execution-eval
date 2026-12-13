@@ -19,7 +19,7 @@
  "exec": {
   "ran": true,
   "stdout": "@prediction_accuracy[0.76]\n",
-  "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+  "stderr_tail": "/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
   "exit_code": 0,
   "killed_by": null,
   "wall_ms": 4641.7,
@@ -53,7 +53,7 @@
    "exit_code": 0,
    "killed_by": null,
    "stdout": "@rows_used[713]\n@prediction_accuracy[0.76]\n",
-   "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+   "stderr_tail": "/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
    "wall_ms": 4273.7
   },
   {

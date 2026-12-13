@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13 20:45:16",
+ "generated_at": "2026-12-13 21:28:28",
  "grader_labels": {
   "read_string": "String match on stated answer (DABench official)",
   "read_tolerant": "Tolerant match on stated answer",

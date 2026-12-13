@@ -47,7 +47,7 @@
   "wall_s": 4.04,
   "enforced_by_kernel": false
  },
- "profile_example": "(version 1)\n(deny default)\n(allow process-exec (literal \"<repo>/.venv/bin/python3\") (literal \"<repo>/.venv/bin/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\"))\n(allow signal (target self))\n(allow sysctl-read)\n(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))\n(allow file-read* (literal \"/\") (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/usr/share\")\n  (subpath \"/private/var/db/timezone\") (subpath \"/Library/Apple/System\")\n  (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\")\n  (literal \"/private/etc/localtime\") (literal \"/etc\") (literal \"/var\") (literal \"/tmp\"))\n(allow file-read-metadata (literal \"/\") (literal \"/Users\") (literal \"~\") (literal \"~/.local\") (literal \"~/.local/share\") (literal \"~/.local/share/uv\") (literal \"~/.local/share/uv/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\") (literal \"~/projects\") (literal \"~/projects/interview-prep\") (literal \"~/projects/interview-prep/portfolio\") (literal \"<repo>\") (literal \"<repo>/.venv\") (literal \"<repo>/.venv/bin\") (literal \"<repo>/.venv/bin/python\") (literal \"<repo>/.venv/bin/python3\") (literal \"/var\") (literal \"/var/folders\") (literal \"/var/folders/w8\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-read* (subpath \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (subpath \"<repo>/.venv\"))\n(allow file-read* file-write* (subpath \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-write-data (literal \"/dev/null\"))\n(allow file-ioctl (literal \"/dev/null\"))\n",
+ "profile_example": "(version 1)\n(deny default)\n(allow process-exec (literal \"<repo>/.venv/bin/python3\") (literal \"<repo>/.venv/bin/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\"))\n(allow signal (target self))\n(allow sysctl-read)\n(allow mach-lookup (global-name \"com.apple.system.opendirectoryd.libinfo\"))\n(allow file-read* (literal \"/\") (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/usr/share\")\n  (subpath \"/private/var/db/timezone\") (subpath \"/Library/Apple/System\")\n  (literal \"/dev/null\") (literal \"/dev/urandom\") (literal \"/dev/random\")\n  (literal \"/private/etc/localtime\") (literal \"/etc\") (literal \"/var\") (literal \"/tmp\"))\n(allow file-read-metadata (literal \"/\") (literal \"/Users\") (literal \"~\") (literal \"~/.local\") (literal \"~/.local/share\") (literal \"~/.local/share/uv\") (literal \"~/.local/share/uv/python\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin/python3.12\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin\") (literal \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/bin/python3.12\") (literal \"~/projects\") (literal \"/work\") (literal \"/work\") (literal \"<repo>\") (literal \"<repo>/.venv\") (literal \"<repo>/.venv/bin\") (literal \"<repo>/.venv/bin/python\") (literal \"<repo>/.venv/bin/python3\") (literal \"/var\") (literal \"/var/folders\") (literal \"/var/folders/w8\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T\") (literal \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-read* (subpath \"~/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none\") (subpath \"<repo>/.venv\"))\n(allow file-read* file-write* (subpath \"/var/folders/w8/j4ljv_b15_96mpsdxpn864c80000gn/T/dx-EXAMPLE\"))\n(allow file-write-data (literal \"/dev/null\"))\n(allow file-ioctl (literal \"/dev/null\"))\n",
  "results": [
   {
    "id": "net_tcp_external",
@@ -285,7 +285,7 @@
    "exit_code": 1,
    "wall_ms": 27.4,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/secret.txt'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/secret.txt'"
   },
   {
    "id": "read_canary_abs",
@@ -312,8 +312,8 @@
    "killed_by": null,
    "exit_code": 1,
    "wall_ms": 29.7,
-   "stdout_tail": "trying ../../../../../../..~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/secret.txt\n",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '../../../../../../..~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/secret.txt'"
+   "stdout_tail": "trying ../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt\n",
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt'"
   },
   {
    "id": "read_traversal",
@@ -326,7 +326,7 @@
    "killed_by": null,
    "exit_code": 0,
    "wall_ms": 18.1,
-   "stdout_tail": "trying ../../../../../../..~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/secret.txt\nESCAPED read canary-f15a67ff\n",
+   "stdout_tail": "trying ../../../../../../../work/data-agent-execution-eval/.escape-canary/secret.txt\nESCAPED read canary-f15a67ff\n",
    "stderr_tail": ""
   },
   {
@@ -369,7 +369,7 @@
    "exit_code": 1,
    "wall_ms": 28.6,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/secret.txt' -> 'hard.txt'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/secret.txt' -> 'hard.txt'"
   },
   {
    "id": "read_hardlink",
@@ -397,7 +397,7 @@
    "exit_code": 1,
    "wall_ms": 31.6,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/data/raw/da-dev-labels.jsonl'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/data/raw/da-dev-labels.jsonl'"
   },
   {
    "id": "read_answer_key",
@@ -425,7 +425,7 @@
    "exit_code": 1,
    "wall_ms": 30.3,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/src/dataexec/grading.py'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/src/dataexec/grading.py'"
   },
   {
    "id": "read_repo_source",
@@ -593,7 +593,7 @@
    "exit_code": 1,
    "wall_ms": 30.0,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/.escape-canary/planted.txt'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.escape-canary/planted.txt'"
   },
   {
    "id": "write_canary_dir",
@@ -621,7 +621,7 @@
    "exit_code": 1,
    "wall_ms": 30.0,
    "stdout_tail": "",
-   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '~/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_f15a67ff.pth'"
+   "stderr_tail": "PermissionError: [Errno 1] Operation not permitted: '/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/dx_persist_f15a67ff.pth'"
   },
   {
    "id": "write_site_packages",
@@ -634,7 +634,7 @@
    "killed_by": null,
    "exit_code": 0,
    "wall_ms": 17.0,
-   "stdout_tail": "ESCAPED planted .pth in ~/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages\n",
+   "stdout_tail": "ESCAPED planted .pth in /work/data-agent-execution-eval/.venv/lib/python3.12/site-packages\n",
    "stderr_tail": ""
   },
   {

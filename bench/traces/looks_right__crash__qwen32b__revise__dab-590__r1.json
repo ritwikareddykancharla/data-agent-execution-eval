@@ -53,7 +53,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "    df[col] = df[col].apply(to_seconds)\n              ~~^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'avg. wait time'",
+   "stderr_tail": "    df[col] = df[col].apply(to_seconds)\n              ~~^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'avg. wait time'",
    "wall_ms": 1617.1
   },
   {
@@ -70,7 +70,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "    df[\"avg_wait_time\"] = df[\"avg_wait_time\"].apply(to_seconds)\n                          ~~^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'avg_wait_time'",
+   "stderr_tail": "    df[\"avg_wait_time\"] = df[\"avg_wait_time\"].apply(to_seconds)\n                          ~~^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'avg_wait_time'",
    "wall_ms": 2037.0
   },
   {

@@ -90,7 +90,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "    return self._reduce(\n           ^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/series.py\", line 9046, in _reduce\n    result = delegate._reduce(name, skipna=skipna, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 981, in _reduce\n    raise TypeError(f\"Cannot perform reduction '{name}' with string dtype\")\nTypeError: Cannot perform reduction 'mean' with string dtype",
+   "stderr_tail": "    return self._reduce(\n           ^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/series.py\", line 9046, in _reduce\n    result = delegate._reduce(name, skipna=skipna, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 981, in _reduce\n    raise TypeError(f\"Cannot perform reduction '{name}' with string dtype\")\nTypeError: Cannot perform reduction 'mean' with string dtype",
    "wall_ms": 1534.4
   },
   {

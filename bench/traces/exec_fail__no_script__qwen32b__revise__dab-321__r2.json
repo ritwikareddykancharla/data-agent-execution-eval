@@ -49,7 +49,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py\", line 187, in astype_array\n    values = values.astype(dtype, copy=copy)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 953, in astype\n    values = arr.astype(dtype)\n             ^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: ''",
+   "stderr_tail": "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py\", line 187, in astype_array\n    values = values.astype(dtype, copy=copy)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 953, in astype\n    values = arr.astype(dtype)\n             ^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: ''",
    "wall_ms": 534.1
   },
   {
@@ -66,7 +66,7 @@
    "exit_code": 1,
    "killed_by": null,
    "stdout": "",
-   "stderr_tail": "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py\", line 187, in astype_array\n    values = values.astype(dtype, copy=copy)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 953, in astype\n    values = arr.astype(dtype)\n             ^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: ''",
+   "stderr_tail": "                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/dtypes/astype.py\", line 187, in astype_array\n    values = values.astype(dtype, copy=copy)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/pandas/core/arrays/string_.py\", line 953, in astype\n    values = arr.astype(dtype)\n             ^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: ''",
    "wall_ms": 522.8
   },
   {

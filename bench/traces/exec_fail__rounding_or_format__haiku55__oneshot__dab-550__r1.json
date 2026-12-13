@@ -29,7 +29,7 @@
  "exec": {
   "ran": true,
   "stdout": "@missing_values_handled[Yes]\n@min_max_scaler_scale[0-1]\n@distribution_type[Non-Normal]\n",
-  "stderr_tail": "/Users/ritwika/projects/interview-prep/portfolio/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
+  "stderr_tail": "/work/data-agent-execution-eval/.venv/lib/python3.12/site-packages/joblib/_multiprocessing_helpers.py:44: UserWarning: [Errno 1] Operation not permitted.  joblib will operate in serial mode\n  warnings.warn(\"%s.  joblib will operate in serial mode\" % (e,))",
   "exit_code": 0,
   "killed_by": null,
   "wall_ms": 1703.4,
