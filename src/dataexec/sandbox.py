@@ -133,6 +133,11 @@ def _python_paths() -> tuple[str, list[str], list[str]]:
     """The interpreter to run, every path in its symlink chain, and the directories it reads."""
     exe = os.path.abspath(sys.executable)  # the venv's python, so pyvenv.cfg is found
     chain = _symlink_chain(exe)
+    # Framework builds (python.org installer, GitHub's macOS runners) re-exec into
+    # Python.app inside the framework; it is the same interpreter, so allow it too.
+    app = os.path.join(sys.base_prefix, "Resources", "Python.app", "Contents", "MacOS", "Python")
+    if os.path.exists(app):
+        chain = list(dict.fromkeys([*chain, *_symlink_chain(app)]))
     reads = sorted({_real(sys.base_prefix), os.path.abspath(sys.base_prefix), _real(sys.prefix)})
     return exe, chain, reads
 
