@@ -227,6 +227,7 @@ def main() -> None:
         "model_labels": {SHORT.get(m, m): lab for m, lab in MODEL_LABELS.items()},
         "main_judge": main_judge,
         "judges": judges_seen,
+        "dataset": _dataset(),
         "configs": [],
         "paired": [],
         "prices": {
@@ -310,7 +311,7 @@ def main() -> None:
             float(np.mean([r["votes"]["exec_string"]["correct"] for r in rs if r["repeat"] == i])) for i in range(k)
         ]
         out["configs"].append(cfg)
-        # traces: up to 4 per category per config, first repeat first, deterministic order
+        # traces: up to 3 per category per config, first repeat first, deterministic order
         ordered = sorted(rs, key=lambda r: (r["repeat"], int(r["task"].split("-")[1])))
         for r in ordered:
             rp, ep = r["votes"]["read_string"]["correct"], r["votes"]["exec_string"]["correct"]
@@ -324,7 +325,7 @@ def main() -> None:
                     continue
                 cat = "exec_fail__" + f
             key = f"{cat}|{model_s}|{arm}"
-            if len(traces[key]) < 2:
+            if len(traces[key]) < 3 and all(t["task"] != r["task"] for t in traces[key]):
                 traces[key].append(trace_record(r, cat, main_judge))
     # paired comparisons on the same tasks
     for (model_s, _arm) in sorted(runs):
@@ -376,6 +377,24 @@ def main() -> None:
     out["traces"] = index
     (RESULTS / "results.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(f"wrote {RESULTS / 'results.json'} ({len(out['configs'])} configs, {len(index)} traces)")
+
+
+def _dataset() -> dict[str, Any]:
+    from bench.download_data import COMMIT
+
+    from dataexec.paths import CHECKSUMS
+    from dataexec.tasks import load_tasks
+
+    sums = json.loads(CHECKSUMS.read_text()) if CHECKSUMS.exists() else {}
+    tasks = load_tasks()
+    return {
+        "name": "InfiAgent-DABench, validation split",
+        "commit": COMMIT,
+        "tasks": len(tasks),
+        "tables": len({t.file_name for t in tasks}),
+        "files_checksummed": len(sums.get("files", sums)),
+        "licence": "Apache-2.0",
+    }
 
 
 def summarize_audit(audit: dict[str, Any], runs: dict[tuple[str, str], list[dict[str, Any]]]) -> dict[str, Any]:

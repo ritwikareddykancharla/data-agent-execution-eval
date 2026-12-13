@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    # macOS runner: the sandbox uses /usr/bin/sandbox-exec, so its tests and the escape subset run here.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --compile-bytecode
+      - run: uv run ruff check .
+      - run: uv run pytest -q

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grading a data-analysis agent by running its code</title>
+<meta name="description" content="InfiAgent-DABench questions answered by a data-analysis agent. Each answer is graded by reading it (string match, LLM judges) and by running the agent's script in a sandbox against the expected result. How often do the two disagree, and which is right?">
+<script>
+  (function () {
+    var t = null;
+    var u = /[?&]theme=(light|dark)/.exec(location.search);
+    try { t = u ? u[1] : localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#viewer">Skip to the case viewer</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="#top"><span class="mark">DX</span><span class="name">data-agent-execution-eval</span></a>
+  <nav aria-label="Project">
+    <a href="https://github.com/ritwikareddykancharla/data-agent-execution-eval">GitHub</a>
+    <a href="https://github.com/ritwikareddykancharla/data-agent-execution-eval/blob/main/README.md">README</a>
+    <a href="#architecture">Architecture</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+<main><article class="demo"><div class="wrap">
+  <header class="post-head">
+    <p class="tag">Agent evaluation</p>
+    <p class="eyebrow">InfiAgent-DABench, 257 questions over 52 CSV files, code run in a macOS sandbox</p>
+    <h1 class="post-title">Grading a data-analysis agent by running its code instead of reading its answer</h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <div class="post-grid">
+    <aside class="side" aria-label="Contents"><div class="side-in">
+      <p class="side-k">Contents</p>
+      <ol class="side-list">
+        <li><a href="#viewer"><span class="sn">01</span><span>Case viewer</span></a></li>
+        <li><a href="#confusion"><span class="sn">02</span><span>Reading against running</span></a></li>
+        <li><a href="#accuracy"><span class="sn">03</span><span>Accuracy under each grader</span></a></li>
+        <li><a href="#disagree"><span class="sn">04</span><span>What the disagreements are</span></a></li>
+        <li><a href="#sandbox"><span class="sn">05</span><span>The sandbox and its escape tests</span></a></li>
+        <li><a href="#table"><span class="sn">06</span><span>All numbers</span></a></li>
+        <li><a href="#architecture"><span class="sn">07</span><span>Architecture</span></a></li>
+        <li><a href="#method"><span class="sn">08</span><span>Method and limits</span></a></li>
+      </ol>
+      <a class="side-top" href="#top">Back to top</a>
+    </div></aside>
+
+    <div class="post-body">
+      <div class="tldr"><p class="tk">Abstract</p><div id="abstract"><p>Loading results&hellip;</p></div></div>
+
+      <h2 id="viewer"><span class="num">01</span>Case viewer</h2>
+      <p>Each case is one recorded run: the agent's final script, what that script printed when it was run
+      again in a fresh sandbox, the expected answer from the benchmark, and how each of the six graders
+      voted. The first four graders read; the last two run. Start with the cases where they disagree.</p>
+
+      <div class="viewer" id="viewer-root">
+        <div class="vbar">
+          <span class="lbl" id="lbl-model">Model</span><div class="seg" role="radiogroup" aria-labelledby="lbl-model" id="f-model"></div>
+          <span class="lbl" id="lbl-arm">Agent</span><div class="seg" role="radiogroup" aria-labelledby="lbl-arm" id="f-arm"></div>
+          <label class="lbl" for="f-show">Show</label>
+          <select id="f-show">
+            <option value="any">Graders disagree (any reader vs execution)</option>
+            <option value="lr">Looks right, wrong when run (string match)</option>
+            <option value="lw">Looks wrong, right when run (string match)</option>
+            <option value="jlr">Judge passes, execution fails</option>
+            <option value="jlw">Judge fails, execution passes</option>
+            <option value="audit">Audited by hand</option>
+            <option value="all">All runs</option>
+          </select>
+          <label class="lbl" for="f-q">Question id</label><input id="f-q" inputmode="numeric" placeholder="e.g. 415">
+          <span class="vcount" id="vcount" aria-live="polite"></span>
+        </div>
+        <div class="vbody">
+          <ul class="vlist" id="vlist" aria-label="Cases"></ul>
+          <section class="vdetail" id="vdetail" aria-live="polite"></section>
+        </div>
+      </div>
+
+      <h2 id="confusion"><span class="num">02</span>Reading against running</h2>
+      <p id="conf-intro"></p>
+      <figure class="fig">
+        <div class="plate">
+          <div class="seg" role="radiogroup" aria-label="Reading grader" id="conf-reader" style="margin-bottom:16px"></div>
+          <div class="cms" id="cms"></div>
+        </div>
+        <figcaption id="conf-cap"></figcaption>
+      </figure>
+
+      <h2 id="accuracy"><span class="num">03</span>Accuracy under each grader</h2>
+      <p id="acc-intro"></p>
+      <figure class="fig">
+        <div class="plate"><div id="acc"></div></div>
+        <figcaption id="acc-cap"></figcaption>
+      </figure>
+
+      <h2 id="disagree"><span class="num">04</span>What the disagreements are</h2>
+      <p id="dis-intro"></p>
+      <figure class="fig">
+        <div class="plate"><div id="dis"></div></div>
+        <figcaption id="dis-cap"></figcaption>
+      </figure>
+      <div id="audit"></div>
+
+      <h2 id="sandbox"><span class="num">05</span>The sandbox and its escape tests</h2>
+      <div id="sb-intro"></div>
+      <div class="tablewrap"><table id="escapes"></table></div>
+
+      <h2 id="table"><span class="num">06</span>All numbers</h2>
+      <p>One row per model and agent configuration. Intervals are 95% bootstrap intervals that resample
+      questions and keep each question's three repeats together.</p>
+      <div class="tablewrap"><table id="numbers"></table></div>
+
+      <h2 id="architecture"><span class="num">07</span>Architecture</h2>
+      <figure class="fig">
+        <div class="plate paper"><img src="data/architecture.svg" alt="Architecture: a DABench question goes to two agent configurations on Bedrock. The run-and-revise agent calls run_python, which executes in the macOS sandbox and returns stdout and errors. Both agents submit a final script and a stated answer. Reading graders score the stated answer; the execution grader runs the script again in a fresh sandbox and compares its printed answer with the expected answers, which the sandbox cannot read. An escape suite attacks the sandbox." width="1346" height="1032" loading="lazy"></div>
+        <figcaption><b>Figure 5.</b> Components. Red dashed arrows: sandbox output fed back to the agent, and the escape attempts.</figcaption>
+      </figure>
+
+      <h2 id="method"><span class="num">08</span>Method and limits</h2>
+      <div id="method-body"></div>
+    </div>
+  </div>
+</div></article></main>
+
+<footer class="foot"><div class="wrap"><p id="foot"></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

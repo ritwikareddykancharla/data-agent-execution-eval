@@ -1,0 +1,9 @@
+# Unbuilt: Docker is not installed on the machine this was written on.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data:ro   # python -m bench.download_data writes the DABench files here
+    environment:
+      DX_MAX_SANDBOXES: "4"
